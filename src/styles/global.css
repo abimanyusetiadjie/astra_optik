@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  /* Color Palette — Modern Flagship Optical Retail (Gallery White × Charcoal × Deep Navy) */
+  /* Color Palette — 70% OWNDAYS Monochrome Precision × 20% Saturdays Editorial × 10% Melawai Trust */
   --color-canvas: #FFFFFF;
-  --color-surface: #F5F5F3;
-  --color-surface-alt: #F0F2F5;
+  --color-surface: #F4F4F4;
+  --color-surface-alt: #FAFAFA;
   --color-pure: #FFFFFF;
-  --color-ink-dark: #0F172A;
-  --color-primary: #111315;
-  --color-secondary: #595D66;
-  --color-accent-primary: #14213D;
-  --color-accent-hover: #0C1528;
+  --color-ink-dark: #111111;
+  --color-primary: #111111;
+  --color-secondary: #666666;
+  --color-accent-primary: #000000;
+  --color-accent-hover: #262626;
   --color-accent-warm: #8B6B43;
-  --color-border-subtle: #E5E7EB;
+  --color-border-subtle: #E5E5E5;
   --color-whatsapp: #15803D;
 
-  /* Typography */
+  /* Typography — Crisp Japanese Optical Precision Sans */
   --font-serif: "DM Serif Display", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif;
 }
@@ -24,16 +24,16 @@
   color-scheme: light;
 
   --bg-canvas: #FFFFFF;
-  --bg-surface: #F5F5F3;
-  --bg-surface-alt: #F0F2F5;
+  --bg-surface: #F4F4F4;
+  --bg-surface-alt: #FAFAFA;
   --bg-pure: #FFFFFF;
-  --bg-dark: #0F172A;
-  --text-primary: #111315;
-  --text-secondary: #595D66;
-  --accent-primary: #14213D;
-  --accent-hover: #0C1528;
+  --bg-dark: #111111;
+  --text-primary: #111111;
+  --text-secondary: #666666;
+  --accent-primary: #000000;
+  --accent-hover: #262626;
   --accent-warm: #8B6B43;
-  --border-subtle: #E5E7EB;
+  --border-subtle: #E5E5E5;
   --whatsapp-green: #15803D;
 
   --font-serif: "DM Serif Display", Georgia, serif;
@@ -62,17 +62,17 @@
   h1,
   h2 {
     color: var(--text-primary);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
   h3 {
     font-family: var(--font-sans);
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   ::selection {
-    background-color: rgba(20, 33, 61, 0.14);
+    background-color: rgba(0, 0, 0, 0.12);
     color: var(--text-primary);
   }
 
@@ -88,11 +88,11 @@
 
 .eyebrow-label {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent-primary);
+  color: var(--text-secondary);
 }
 
 .price-tabular {

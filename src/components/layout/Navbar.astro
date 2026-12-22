@@ -10,7 +10,7 @@ const { currentPath = '/' } = Astro.props;
 const navLinks = [
   { label: 'Kacamata', href: '/#koleksi', matchPath: '/koleksi', shapeFilter: 'all' },
   { label: 'Sunglasses', href: '/#koleksi', matchPath: '', shapeFilter: 'sunglasses' },
-  { label: 'Paket Lensa', href: '/lensa-dan-layanan', matchPath: '/lensa-dan-layanan', shapeFilter: '' },
+  { label: 'Sistem Lensa', href: '/lensa-dan-layanan', matchPath: '/lensa-dan-layanan', shapeFilter: '' },
   { label: 'Gerai & Lokasi', href: '/#lokasi', matchPath: '', shapeFilter: '' },
 ] as const;
 
@@ -20,16 +20,13 @@ function isLinkActive(matchPath: string): boolean {
 }
 ---
 
-<!-- Top Flagship Utility Announcement Bar (Ala Optik Melawai × Saturdays) -->
-<div class="bg-ink-dark text-white">
-  <div class="mx-auto flex max-w-7xl items-center justify-center px-4 py-2 text-center text-[11px] font-medium tracking-[0.02em] text-white/90 sm:text-xs">
+<!-- Top OWNDAYS Monochrome Promise Bar -->
+<div class="bg-accent-primary text-white">
+  <div class="mx-auto flex max-w-7xl items-center justify-center px-4 py-2 text-center text-[11px] font-medium tracking-[0.06em] text-white/95">
     <span class="truncate">
-      Gratis Periksa Mata di Gerai {storeConfig.cityArea}
-      <span class="mx-2 text-white/40" aria-hidden="true">·</span>
-      100% Original &amp; Kartu Garansi Resmi
+      HARGA TRANSPARAN · GRATIS CEK MATA PRESISI
       <span class="hidden sm:inline">
-        <span class="mx-2 text-white/40" aria-hidden="true">·</span>
-        Terima Ganti Lensa Frame Lama
+        {' '}· 100% ORIGINAL BERGARANSI · BISA GANTI LENSA FRAME LAMA
       </span>
     </span>
   </div>
@@ -38,13 +35,13 @@ function isLinkActive(matchPath: string): boolean {
 <header
   id="site-navbar"
   data-scrolled="false"
-  class="sticky top-0 z-40 w-full border-b border-border-subtle bg-pure transition-shadow duration-200 data-[scrolled=true]:shadow-[0_2px_16px_rgba(15,23,42,0.06)]"
+  class="sticky top-0 z-40 w-full border-b border-border-subtle bg-pure transition-shadow duration-200 data-[scrolled=true]:shadow-[0_2px_14px_rgba(0,0,0,0.06)]"
 >
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:h-[72px] md:px-8">
-    <!-- Wordmark Flagship (Kiri) -->
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:h-[70px] md:px-8">
+    <!-- Wordmark Geometris Tegas (Ala OWNDAYS) -->
     <a
       href="/"
-      class="group inline-flex min-h-[40px] items-center gap-2.5 text-primary transition-opacity hover:opacity-80"
+      class="group inline-flex min-h-[40px] items-center gap-2.5 text-primary transition-opacity hover:opacity-75"
       aria-label={`${storeConfig.brandName} — Beranda`}
     >
       <svg
@@ -53,19 +50,19 @@ function isLinkActive(matchPath: string): boolean {
         viewBox="0 0 26 14"
         fill="none"
         aria-hidden="true"
-        class="shrink-0 text-accent-primary"
+        class="shrink-0 text-primary"
       >
-        <rect x="1.5" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="1.8" />
-        <rect x="15" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="1.8" />
-        <path d="M11 6.2H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        <rect x="1.5" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="2" />
+        <rect x="15" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="2" />
+        <path d="M11 6.2H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
       </svg>
-      <span class="font-sans text-[16px] font-bold tracking-[-0.02em] text-primary sm:text-[19px]">
+      <span class="font-sans text-[15px] font-bold tracking-[0.04em] text-primary uppercase sm:text-[17px]">
         {storeConfig.brandName}
       </span>
     </a>
 
-    <!-- Navigasi Kategori Retail (Tengah — Tepat 4 Tautan) -->
-    <nav aria-label="Navigasi utama" class="hidden md:flex md:items-center md:gap-8">
+    <!-- Navigasi Utama (Tepat 4 Tautan — Tanpa Search/Cart/Login) -->
+    <nav aria-label="Navigasi utama" class="hidden md:flex md:items-center md:gap-9">
       {
         navLinks.map((item) => {
           const active = isLinkActive(item.matchPath);
@@ -75,17 +72,17 @@ function isLinkActive(matchPath: string): boolean {
               data-nav-shape-filter={item.shapeFilter || undefined}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'relative inline-flex min-h-[40px] items-center text-[14px] font-medium transition-colors',
+                'relative inline-flex min-h-[40px] items-center text-[13px] tracking-[0.06em] uppercase transition-colors',
                 active
-                  ? 'text-accent-primary font-semibold'
-                  : 'text-secondary hover:text-primary',
+                  ? 'font-bold text-primary'
+                  : 'font-medium text-secondary hover:text-primary',
               ]}
             >
               {item.label}
               {active && (
                 <span
                   aria-hidden="true"
-                  class="absolute right-0 bottom-0 left-0 h-[2px] bg-accent-primary"
+                  class="absolute right-0 bottom-0 left-0 h-[2px] bg-primary"
                 />
               )}
             </a>
@@ -94,13 +91,13 @@ function isLinkActive(matchPath: string): boolean {
       }
     </nav>
 
-    <!-- Aksi Kanan: CTA Booking + Menu Mobile -->
+    <!-- Aksi Kanan: CTA Hitam Tegas + Menu Mobile -->
     <div class="flex shrink-0 items-center gap-2">
       <button
         type="button"
         data-open-booking
         aria-label="Booking Cek Mata"
-        class="inline-flex min-h-[40px] cursor-pointer items-center justify-center whitespace-nowrap rounded-sm bg-accent-primary px-3.5 py-2 text-xs font-semibold tracking-[0.01em] text-white transition-colors hover:bg-accent-hover sm:px-5 sm:text-[13px]"
+        class="inline-flex min-h-[40px] cursor-pointer items-center justify-center whitespace-nowrap rounded-none bg-accent-primary px-3.5 py-2 text-[11px] font-bold tracking-[0.08em] text-white uppercase transition-colors hover:bg-accent-hover sm:px-5 sm:text-xs"
       >
         <span class="sm:hidden">Booking</span>
         <span class="hidden sm:inline">Booking Cek Mata</span>
@@ -112,7 +109,7 @@ function isLinkActive(matchPath: string): boolean {
         aria-label="Buka menu navigasi"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
-        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-sm border border-border-subtle text-primary transition-colors hover:bg-surface md:hidden"
+        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-border-subtle text-primary transition-colors hover:bg-surface md:hidden"
       >
         <svg
           data-menu-icon-open
@@ -121,7 +118,7 @@ function isLinkActive(matchPath: string): boolean {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="1.8"
+          stroke-width="1.9"
           stroke-linecap="round"
           stroke-linejoin="round"
           aria-hidden="true"
@@ -137,7 +134,7 @@ function isLinkActive(matchPath: string): boolean {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="1.8"
+          stroke-width="1.9"
           stroke-linecap="round"
           stroke-linejoin="round"
           aria-hidden="true"
@@ -167,8 +164,8 @@ function isLinkActive(matchPath: string): boolean {
               data-nav-shape-filter={item.shapeFilter || undefined}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'flex min-h-[48px] items-center justify-between text-[15px] font-medium transition-colors',
-                active ? 'text-accent-primary font-semibold' : 'text-primary hover:text-accent-primary',
+                'flex min-h-[48px] items-center justify-between text-xs tracking-[0.1em] uppercase transition-colors',
+                active ? 'font-bold text-primary' : 'font-semibold text-secondary hover:text-primary',
               ]}
             >
               <span>{item.label}</span>
@@ -184,7 +181,7 @@ function isLinkActive(matchPath: string): boolean {
         type="button"
         data-open-booking
         data-mobile-nav-link
-        class="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-sm bg-accent-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+        class="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center bg-accent-primary px-5 py-2.5 text-xs font-bold tracking-[0.1em] text-white uppercase transition-colors hover:bg-accent-hover"
       >
         Booking Cek Mata Gratis
       </button>

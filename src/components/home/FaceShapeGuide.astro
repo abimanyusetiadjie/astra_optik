@@ -8,48 +8,48 @@ import { faceShapeGuides } from '../../data/content';
 >
   <div class="mx-auto max-w-7xl px-5 md:px-8">
     <div class="max-w-xl space-y-2">
-      <p class="eyebrow-label">Panduan Bentuk Wajah</p>
+      <p class="eyebrow-label">FACE SHAPE GUIDE</p>
       <h2
         id="face-guide-heading"
-        class="font-sans text-2xl font-bold tracking-[-0.02em] text-primary md:text-[34px]"
+        class="font-sans text-2xl font-extrabold tracking-[-0.025em] text-primary md:text-[34px]"
       >
-        Temukan Siluet Frame yang Paling Selaras
+        Panduan Bentuk Wajah &amp; Rekomendasi Frame
       </h2>
       <p class="text-[15px] leading-relaxed text-secondary">
-        Pilih bentuk wajah di bawah untuk langsung menyaring frame yang paling seimbang di katalog
-        atas.
+        Pilih bentuk wajah di bawah untuk langsung menyaring siluet frame yang paling seimbang di
+        katalog atas.
       </p>
     </div>
 
     <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {
         faceShapeGuides.map((guide) => (
-          <article class="flex flex-col justify-between rounded-sm border border-border-subtle bg-pure p-6 transition-colors hover:border-accent-primary/40">
+          <article class="flex flex-col justify-between border border-border-subtle bg-pure p-6 transition-colors hover:border-primary">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
-                <div class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-surface text-accent-primary">
+                <div class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-surface text-primary">
                   {guide.shape === 'bulat' && (
                     <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
                       <circle cx="18" cy="18" r="11.5" stroke="currentColor" stroke-width="1.6" />
-                      <path d="M11 16.5H15.5M20.5 16.5H25" stroke="#8B6B43" stroke-width="1.5" stroke-linecap="round" />
+                      <path d="M11 16.5H15.5M20.5 16.5H25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.55" />
                     </svg>
                   )}
                   {guide.shape === 'oval' && (
                     <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
                       <ellipse cx="18" cy="18" rx="9.5" ry="12.5" stroke="currentColor" stroke-width="1.6" />
-                      <path d="M12 16.5H15.5M20.5 16.5H24" stroke="#8B6B43" stroke-width="1.5" stroke-linecap="round" />
+                      <path d="M12 16.5H15.5M20.5 16.5H24" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.55" />
                     </svg>
                   )}
                   {guide.shape === 'kotak' && (
                     <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
                       <path d="M8.5 11.5C8.5 8.5 11 6.5 18 6.5C25 6.5 27.5 8.5 27.5 11.5V23.5C27.5 26.8 24.8 29 18 29C11.2 29 8.5 26.8 8.5 23.5V11.5Z" stroke="currentColor" stroke-width="1.6" />
-                      <path d="M11.5 16.5H15.5M20.5 16.5H24.5" stroke="#8B6B43" stroke-width="1.5" stroke-linecap="round" />
+                      <path d="M11.5 16.5H15.5M20.5 16.5H24.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.55" />
                     </svg>
                   )}
                   {guide.shape === 'hati' && (
                     <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
                       <path d="M8 14C8 9.2 12 6.5 18 6.5C24 6.5 28 9.2 28 14C28 20.5 22.8 27 18 29.5C13.2 27 8 20.5 8 14Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
-                      <path d="M11.5 16H15.5M20.5 16H24.5" stroke="#8B6B43" stroke-width="1.5" stroke-linecap="round" />
+                      <path d="M11.5 16H15.5M20.5 16H24.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.55" />
                     </svg>
                   )}
                 </div>
@@ -66,7 +66,7 @@ import { faceShapeGuides } from '../../data/content';
 
               <div class="flex flex-wrap gap-1.5">
                 {guide.recommendedLabels.map((recLabel) => (
-                  <span class="rounded-xs bg-surface px-2.5 py-1 text-[11px] font-semibold text-primary">
+                  <span class="bg-surface px-2.5 py-1 text-[11px] font-semibold text-primary">
                     {recLabel}
                   </span>
                 ))}
@@ -79,7 +79,7 @@ import { faceShapeGuides } from '../../data/content';
               <button
                 type="button"
                 data-face-shape-trigger={guide.shape}
-                class="inline-flex min-h-[42px] w-full cursor-pointer items-center justify-between rounded-sm border border-border-subtle bg-pure px-4 py-2 text-xs font-semibold text-primary transition-colors hover:border-accent-primary hover:bg-accent-primary hover:text-white"
+                class="inline-flex min-h-[42px] w-full cursor-pointer items-center justify-between border border-primary bg-pure px-4 py-2 text-[11px] font-bold tracking-[0.08em] text-primary uppercase transition-colors hover:bg-primary hover:text-white"
               >
                 <span>Lihat Frame Cocok</span>
                 <span aria-hidden="true">↑</span>

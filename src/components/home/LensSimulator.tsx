@@ -127,12 +127,12 @@ const SIMULATED_LENSES: readonly SimulatedLensCard[] = [
     tintClassByEnv: {
       indoor: 'bg-[#FAF3E3]/18',
       screen: 'bg-[#F5E7C6]/35',
-      sunlight: 'bg-[#111315]/76',
+      sunlight: 'bg-[#111111]/78',
     },
     sheenClassByEnv: {
       indoor: 'from-white/45 via-transparent to-sky-200/20',
       screen: 'from-amber-200/30 via-transparent to-sky-300/25',
-      sunlight: 'from-white/28 via-transparent to-slate-900/30',
+      sunlight: 'from-white/28 via-transparent to-black/30',
     },
     statusByEnv: {
       indoor: {
@@ -171,10 +171,10 @@ function EnvironmentIcon({ env }: { env: LightingEnvironment }) {
 function SceneBackdrop({ env }: { env: LightingEnvironment }) {
   if (env === 'indoor') {
     return (
-      <div className="absolute inset-0 bg-gradient-to-b from-[#F4F5F7] via-[#ECEEF2] to-[#E2E5EB]">
-        <div className="absolute top-3 left-5 h-7 w-14 rounded-xs bg-white/75" />
-        <div className="absolute right-5 bottom-4 left-5 h-2 rounded-full bg-slate-400/35" />
-        <div className="absolute right-7 bottom-8 left-7 h-1.5 rounded-full bg-slate-400/25" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#F4F4F4] via-[#ECECEC] to-[#E2E2E2]">
+        <div className="absolute top-3 left-5 h-7 w-14 bg-white/80" />
+        <div className="absolute right-5 bottom-4 left-5 h-2 rounded-full bg-neutral-400/35" />
+        <div className="absolute right-7 bottom-8 left-7 h-1.5 rounded-full bg-neutral-400/25" />
       </div>
     );
   }
@@ -187,7 +187,7 @@ function SceneBackdrop({ env }: { env: LightingEnvironment }) {
           <div className="h-2 w-full rounded-full bg-[#1E40AF]/25" />
           <div className="h-2 w-4/5 rounded-full bg-[#1E40AF]/25" />
         </div>
-        <div className="absolute right-5 bottom-4 h-7 w-11 rounded-xs border border-[#1E40AF]/35 bg-white/40" />
+        <div className="absolute right-5 bottom-4 h-7 w-11 border border-[#1E40AF]/35 bg-white/40" />
       </div>
     );
   }
@@ -195,7 +195,7 @@ function SceneBackdrop({ env }: { env: LightingEnvironment }) {
   return (
     <div className="absolute inset-0 bg-gradient-to-b from-[#FDE8B2] via-[#F6D38C] to-[#D6C6A8]">
       <div className="absolute top-3 right-5 h-9 w-9 rounded-full bg-[#FFF7DA] shadow-[0_0_24px_8px_rgba(255,244,200,0.9)]" />
-      <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-slate-700/30 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-neutral-700/30 to-transparent" />
     </div>
   );
 }
@@ -209,12 +209,12 @@ export default function LensSimulator() {
   };
 
   return (
-    <div className="mt-10 rounded-sm border border-border-subtle bg-pure p-6 md:mt-12 md:p-9">
+    <div className="mt-10 border border-border-subtle bg-pure p-6 md:mt-12 md:p-9">
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div className="max-w-xl space-y-1.5">
-          <p className="eyebrow-label">Simulasi Lensa Interaktif</p>
-          <h3 className="font-sans text-xl font-bold leading-snug text-primary md:text-2xl">
-            Bandingkan Reaksi Lensa di Tiga Kondisi Cahaya
+          <p className="eyebrow-label">SIMULASI LENSA INTERAKTIF</p>
+          <h3 className="font-sans text-xl font-extrabold leading-snug text-primary md:text-2xl">
+            Uji Reaksi Lensa di Tiga Kondisi Cahaya
           </h3>
           <p className="text-sm leading-relaxed text-secondary">{activeEnvOption.description}</p>
         </div>
@@ -233,10 +233,10 @@ export default function LensSimulator() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setEnvironment(option.id)}
-                className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
                   isSelected
                     ? 'border-accent-primary bg-accent-primary text-white'
-                    : 'border-border-subtle bg-pure text-primary hover:border-accent-primary/50 hover:bg-surface'
+                    : 'border-border-subtle bg-pure text-primary hover:border-primary hover:bg-surface'
                 }`}
               >
                 <EnvironmentIcon env={option.id} />
@@ -251,12 +251,11 @@ export default function LensSimulator() {
         {SIMULATED_LENSES.map((lens) => {
           const state = lens.statusByEnv[environment];
           const addonPrice = getAddonPrice(lens.packageId);
-          const isDarkened = environment === 'sunlight' && lens.packageId === 'bluechromic';
 
           return (
             <div
               key={lens.packageId}
-              className="flex flex-col justify-between rounded-sm border border-border-subtle bg-surface/65 p-5"
+              className="flex flex-col justify-between border border-border-subtle bg-surface/65 p-5"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
@@ -264,16 +263,16 @@ export default function LensSimulator() {
                     <h4 className="text-[15px] font-bold text-primary">{lens.shortTitle}</h4>
                     <p className="text-xs text-secondary">{lens.subtitle}</p>
                   </div>
-                  <span className="price-tabular shrink-0 text-xs font-bold text-accent-primary">
+                  <span className="price-tabular shrink-0 text-xs font-extrabold text-primary">
                     {formatAddonRupiah(addonPrice)}
                   </span>
                 </div>
 
-                <div className="relative mt-5 flex h-36 items-center justify-center overflow-hidden rounded-sm border border-border-subtle">
+                <div className="relative mt-5 flex h-36 items-center justify-center overflow-hidden border border-border-subtle">
                   <SceneBackdrop env={environment} />
 
                   <div className="relative z-10 flex items-center justify-center">
-                    <div className="relative h-24 w-28 overflow-hidden rounded-[44%_44%_48%_48%] border-[2.5px] border-primary/90 shadow-sm">
+                    <div className="relative h-24 w-28 overflow-hidden rounded-[44%_44%_48%_48%] border-[2.5px] border-primary shadow-sm">
                       <div
                         className={`absolute inset-0 transition-colors duration-700 ${lens.tintClassByEnv[environment]}`}
                       />
@@ -281,13 +280,7 @@ export default function LensSimulator() {
                         className={`absolute inset-0 bg-gradient-to-br transition-opacity duration-700 ${lens.sheenClassByEnv[environment]}`}
                       />
                       <div className="relative z-10 flex h-full items-end justify-center pb-2.5">
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-[0.06em] uppercase transition-colors duration-500 ${
-                            isDarkened
-                              ? 'bg-pure/95 text-primary'
-                              : 'bg-pure/90 text-primary'
-                          }`}
-                        >
+                        <span className="rounded-full bg-pure/95 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.06em] text-primary uppercase">
                           {state.badge}
                         </span>
                       </div>
@@ -302,14 +295,14 @@ export default function LensSimulator() {
                 <div className="space-y-1">
                   <div className="flex justify-between text-secondary">
                     <dt>Filter Sinar Biru</dt>
-                    <dd className="price-tabular font-semibold text-primary">
+                    <dd className="price-tabular font-bold text-primary">
                       {state.blueFilterLevel}%
                     </dd>
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-border-subtle">
                     <div
                       style={{ width: `${state.blueFilterLevel}%` }}
-                      className="h-full rounded-full bg-accent-primary transition-all duration-500"
+                      className="h-full rounded-full bg-primary transition-all duration-500"
                     />
                   </div>
                 </div>
@@ -317,14 +310,14 @@ export default function LensSimulator() {
                 <div className="space-y-1">
                   <div className="flex justify-between text-secondary">
                     <dt>Redam Silau Matahari</dt>
-                    <dd className="price-tabular font-semibold text-primary">
+                    <dd className="price-tabular font-bold text-primary">
                       {state.sunGlareLevel}%
                     </dd>
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-border-subtle">
                     <div
                       style={{ width: `${state.sunGlareLevel}%` }}
-                      className="h-full rounded-full bg-accent-warm transition-all duration-500"
+                      className="h-full rounded-full bg-secondary transition-all duration-500"
                     />
                   </div>
                 </div>

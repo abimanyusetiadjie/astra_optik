@@ -1,7 +1,7 @@
 ---
 const categories = [
   {
-    eyebrow: '01 · Optik Harian',
+    eyebrow: '01 · OPTIK HARIAN',
     title: 'Kacamata Optik',
     subtitle: 'Acetate klasik hingga beta-titanium ringan',
     href: '/#koleksi',
@@ -10,7 +10,7 @@ const categories = [
     alt: 'Model mengenakan kacamata optik modern bergaya minimalis',
   },
   {
-    eyebrow: '02 · Proteksi UV',
+    eyebrow: '02 · PROTEKSI UV',
     title: 'Sunglasses',
     subtitle: 'Polarized & bisa pasang lensa minus berwarna',
     href: '/#koleksi',
@@ -19,8 +19,8 @@ const categories = [
     alt: 'Model mengenakan sunglasses klasik anti-silau',
   },
   {
-    eyebrow: '03 · Transparan',
-    title: 'Paket Lensa',
+    eyebrow: '03 · SIMPLE PRICING',
+    title: 'Sistem Lensa',
     subtitle: 'CRMC, Blueray, Bluechromic & High-Index 1.67',
     href: '/lensa-dan-layanan',
     shapeFilter: '',
@@ -28,7 +28,7 @@ const categories = [
     alt: 'Close-up kejernihan lensa optik dan bingkai metal modern',
   },
   {
-    eyebrow: '04 · Layanan Gerai',
+    eyebrow: '04 · LAYANAN GERAI',
     title: 'Ganti Lensa Saja',
     subtitle: 'Pakai frame lama kesayangan, gratis cuci ultrasonik',
     href: '/lensa-dan-layanan#ganti-lensa',
@@ -43,32 +43,32 @@ const categories = [
   <div class="mx-auto max-w-7xl px-5 md:px-8">
     <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
       <div class="space-y-1.5">
-        <p class="eyebrow-label">Belanja Berdasarkan Kebutuhan</p>
+        <p class="eyebrow-label">KATEGORI PILIHAN</p>
         <h2
           id="category-showcase-heading"
-          class="font-sans text-2xl font-bold tracking-[-0.02em] text-primary md:text-[32px]"
+          class="font-sans text-2xl font-extrabold tracking-[-0.025em] text-primary md:text-[32px]"
         >
-          Temukan Kategori Pilihan Anda
+          Temukan Gaya &amp; Lensa yang Tepat
         </h2>
       </div>
 
       <a
         href="#koleksi"
-        class="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-accent-primary underline decoration-accent-primary/30 underline-offset-4 transition-colors hover:decoration-accent-primary"
+        class="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-bold tracking-[0.08em] text-primary uppercase underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
       >
-        <span>Jelajahi Semua Koleksi</span>
+        <span>Lihat Semua Koleksi</span>
         <span aria-hidden="true">→</span>
       </a>
     </div>
 
-    <!-- 4 Kartu Foto Kategori Besar (Ala Optik Melawai × Saturdays) -->
+    <!-- 4 Kartu Foto Lookbook Kategori (20% Saturdays Lifestyle) -->
     <div class="mt-8 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
       {
         categories.map((cat) => (
           <a
             href={cat.href}
             data-nav-shape-filter={cat.shapeFilter || undefined}
-            class="group relative block aspect-[4/5] overflow-hidden rounded-sm bg-surface"
+            class="group relative block aspect-[4/5] overflow-hidden bg-surface"
           >
             <img
               src={cat.image}
@@ -82,21 +82,21 @@ const categories = [
 
             <div
               aria-hidden="true"
-              class="absolute inset-0 bg-gradient-to-t from-[#0B1220]/85 via-[#0B1220]/20 to-transparent"
+              class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"
             />
 
             <div class="absolute inset-x-0 bottom-0 p-4 text-white sm:p-6">
-              <p class="text-[10px] font-bold tracking-[0.14em] text-white/80 uppercase">
+              <p class="text-[10px] font-bold tracking-[0.14em] text-white/75 uppercase">
                 {cat.eyebrow}
               </p>
               <h3 class="mt-1 font-sans text-base font-bold text-white sm:text-xl">
                 {cat.title}
               </h3>
-              <p class="mt-1 hidden text-xs leading-relaxed text-slate-200 sm:block">
+              <p class="mt-1 hidden text-xs leading-relaxed text-neutral-200 sm:block">
                 {cat.subtitle}
               </p>
-              <span class="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-white transition-transform duration-200 group-hover:translate-x-1">
-                <span>Selengkapnya</span>
+              <span class="mt-2.5 inline-flex items-center gap-1 text-[11px] font-bold tracking-[0.08em] text-white uppercase transition-transform duration-200 group-hover:translate-x-1">
+                <span>Eksplorasi</span>
                 <span aria-hidden="true">→</span>
               </span>
             </div>

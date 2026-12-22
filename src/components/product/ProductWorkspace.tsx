@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from 'react';
 import { Check, MessageCircle, Store } from 'lucide-react';
 import { storeConfig } from '../../data/store';
-import { formatAddonRupiah, formatRupiah } from '../../lib/format';
+import { formatAddonRupiah, formatDimensions, formatRupiah } from '../../lib/format';
 import { buildProductOrderUrl, buildTryInStoreUrl } from '../../lib/whatsapp';
 import type { FrameProduct, LensPackage } from '../../types/optical';
 
@@ -100,9 +100,9 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
             {/* ========== KOLOM KIRI: GALERI PRODUK (6 KOLOM) ========== */}
             <div className="space-y-3.5 lg:sticky lg:top-24 lg:col-span-6">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-surface">
+              <div className="relative aspect-[4/3] overflow-hidden bg-surface">
                 {frame.badge && (
-                  <span className="absolute top-4 left-4 z-10 rounded-xs bg-pure/95 px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-primary uppercase shadow-xs">
+                  <span className="absolute top-4 left-4 z-10 bg-primary px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-white uppercase">
                     {frame.badge}
                   </span>
                 )}
@@ -119,7 +119,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                   }`}
                 />
 
-                <span className="absolute right-4 bottom-3 rounded-xs bg-pure/90 px-2.5 py-1 text-[11px] font-semibold text-primary">
+                <span className="absolute right-4 bottom-3 bg-pure/92 px-2.5 py-1 text-[11px] font-bold text-primary">
                   {activeGalleryItem.label} · {activeVariant.name}
                 </span>
               </div>
@@ -139,10 +139,10 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setSelectedView(item.id)}
-                      className={`group flex cursor-pointer flex-col overflow-hidden rounded-sm border bg-pure transition-colors ${
+                      className={`group flex cursor-pointer flex-col overflow-hidden border bg-pure transition-colors ${
                         isActive
-                          ? 'border-accent-primary ring-1 ring-accent-primary'
-                          : 'border-border-subtle hover:border-accent-primary/50'
+                          ? 'border-primary ring-1 ring-primary'
+                          : 'border-border-subtle hover:border-primary/50'
                       }`}
                     >
                       <div className="aspect-[4/3] w-full overflow-hidden bg-surface">
@@ -159,8 +159,8 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                         />
                       </div>
                       <span
-                        className={`py-2 text-center text-[11px] font-semibold ${
-                          isActive ? 'text-accent-primary' : 'text-secondary group-hover:text-primary'
+                        className={`py-2 text-center text-[11px] font-bold tracking-[0.04em] uppercase ${
+                          isActive ? 'text-primary' : 'text-secondary group-hover:text-primary'
                         }`}
                       >
                         {item.label}
@@ -171,7 +171,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
               </div>
             </div>
 
-            {/* ========== KOLOM KANAN: INFO, SWATCH & LIVE LENS ESTIMATOR (6 KOLOM) ========== */}
+            {/* ========== KOLOM KANAN: OWNDAYS STEP-BY-STEP CONFIGURATOR (6 KOLOM) ========== */}
             <div className="space-y-8 lg:col-span-6">
               {/* Breadcrumb */}
               <nav aria-label="Breadcrumb" className="text-xs text-secondary">
@@ -188,36 +188,46 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                     </a>
                   </li>
                   <li aria-hidden="true" className="text-border-subtle">/</li>
-                  <li aria-current="page" className="font-semibold text-primary">
+                  <li aria-current="page" className="font-bold text-primary">
                     {frame.brand}
                   </li>
                 </ol>
               </nav>
 
-              {/* Header Produk */}
+              {/* Header Produk & Quick Spec Tag */}
               <div className="space-y-3 border-b border-border-subtle pb-6">
-                <p className="eyebrow-label">{frame.brand}</p>
-                <h1 className="font-sans text-[28px] font-bold leading-[1.15] tracking-[-0.02em] text-primary sm:text-[36px]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="eyebrow-label">{frame.brand}</p>
+                  <span className="price-tabular bg-surface px-2.5 py-1 text-[11px] font-semibold text-primary">
+                    {formatDimensions(frame.dimensions)} · {frame.dimensions.weightGrams}g
+                  </span>
+                </div>
+
+                <h1 className="font-sans text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] text-primary sm:text-[36px]">
                   {frame.modelName}
                 </h1>
                 <p className="text-[15px] leading-relaxed text-secondary">
                   {frame.shortDescription}
                 </p>
                 <div className="flex items-baseline gap-2 pt-1">
-                  <span className="price-tabular text-2xl font-bold text-primary">
+                  <span className="price-tabular text-2xl font-extrabold text-primary">
                     {formatRupiah(frame.basePrice)}
                   </span>
                   <span className="text-xs text-secondary">Harga frame saja</span>
                 </div>
               </div>
 
-              {/* Pemilih Varian Warna */}
+              {/* STEP 01: Pemilih Varian Warna */}
               <div className="space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-sm text-secondary">
-                    Warna:{' '}
-                    <strong className="font-bold text-primary">{activeVariant.name}</strong>
-                  </p>
+                  <div className="flex items-center gap-2">
+                    <span className="bg-primary px-2 py-0.5 text-[10px] font-bold tracking-[0.1em] text-white uppercase">
+                      STEP 01
+                    </span>
+                    <p className="text-sm font-bold text-primary">
+                      Pilih Warna: <span className="font-semibold text-secondary">{activeVariant.name}</span>
+                    </p>
+                  </div>
 
                   <span
                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
@@ -261,13 +271,13 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                         aria-pressed={isSelected}
                         className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
                           isSelected
-                            ? 'border-accent-primary bg-pure text-primary ring-1 ring-accent-primary'
-                            : 'border-border-subtle bg-surface/60 text-secondary hover:border-accent-primary/50 hover:text-primary'
+                            ? 'border-primary bg-pure text-primary ring-1 ring-primary'
+                            : 'border-border-subtle bg-surface/60 text-secondary hover:border-primary hover:text-primary'
                         }`}
                       >
                         <span
                           style={{ backgroundColor: variant.hex }}
-                          className="h-4 w-4 shrink-0 rounded-full border border-primary/20"
+                          className="h-4 w-4 shrink-0 rounded-full border border-black/20"
                         />
                         <span>{variant.name}</span>
                       </button>
@@ -276,20 +286,26 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                 </div>
               </div>
 
-              {/* Live Lens Price Estimator (Gaya OWNDAYS) */}
+              {/* STEP 02: OWNDAYS Live Lens Price Estimator */}
               <div className="space-y-3.5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <div>
-                    <h2 className="font-sans text-base font-bold text-primary">
-                      Pilih Paket Lensa
-                    </h2>
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <span className="bg-primary px-2 py-0.5 text-[10px] font-bold tracking-[0.1em] text-white uppercase">
+                        STEP 02
+                      </span>
+                      <h2 className="font-sans text-sm font-bold text-primary uppercase tracking-[0.04em]">
+                        Pilih Paket Lensa
+                      </h2>
+                    </div>
                     <p className="text-xs text-secondary">
-                      Estimasi total otomatis diperbarui sesuai lapisan lensa pilihan Anda.
+                      Estimasi total otomatis diperbarui secara real-time sesuai lensa pilihan Anda.
                     </p>
                   </div>
+
                   <a
                     href="/lensa-dan-layanan"
-                    className="text-xs font-semibold text-accent-primary underline decoration-accent-primary/35 underline-offset-4 hover:decoration-accent-primary"
+                    className="text-xs font-bold text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
                   >
                     Panduan Lensa →
                   </a>
@@ -301,10 +317,10 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                     return (
                       <label
                         key={pkg.id}
-                        className={`flex min-h-[56px] cursor-pointer items-start justify-between gap-4 rounded-sm border p-4 transition-colors ${
+                        className={`flex min-h-[56px] cursor-pointer items-start justify-between gap-4 border p-4 transition-colors ${
                           isSelected
-                            ? 'border-[1.5px] border-accent-primary bg-surface-alt/70'
-                            : 'border-border-subtle bg-pure hover:border-accent-primary/45'
+                            ? 'border-[1.5px] border-primary bg-surface/80'
+                            : 'border-border-subtle bg-pure hover:border-primary/50'
                         }`}
                       >
                         <input
@@ -321,7 +337,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                             aria-hidden="true"
                             className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
                               isSelected
-                                ? 'border-accent-primary bg-accent-primary text-white'
+                                ? 'border-primary bg-primary text-white'
                                 : 'border-border-subtle bg-pure'
                             }`}
                           >
@@ -331,20 +347,20 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                           <div className="space-y-1">
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="text-sm font-bold text-primary">{pkg.name}</span>
-                              <span className="rounded-xs bg-surface px-2 py-0.5 text-[10px] font-bold tracking-[0.06em] text-accent-primary uppercase">
+                              <span className="bg-surface px-2 py-0.5 text-[10px] font-bold tracking-[0.06em] text-secondary uppercase">
                                 {pkg.shortTag}
                               </span>
                             </div>
                             <p className="text-xs leading-relaxed text-secondary">{pkg.summary}</p>
                             {isSelected && pkg.prescriptionLimit && (
-                              <p className="pt-0.5 text-[11px] font-semibold text-accent-primary">
+                              <p className="pt-0.5 text-[11px] font-bold text-primary">
                                 Jangkauan resep standar: {pkg.prescriptionLimit}
                               </p>
                             )}
                           </div>
                         </div>
 
-                        <span className="price-tabular shrink-0 text-sm font-bold text-primary">
+                        <span className="price-tabular shrink-0 text-sm font-extrabold text-primary">
                           {formatAddonRupiah(pkg.addonPrice)}
                         </span>
                       </label>
@@ -353,8 +369,8 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                 </div>
               </div>
 
-              {/* Blok Ringkasan Harga Real-Time */}
-              <div className="space-y-4 rounded-sm border border-border-subtle bg-surface p-5 sm:p-6">
+              {/* Blok Ringkasan Simple Pricing Real-Time */}
+              <div className="space-y-4 border border-primary bg-surface p-5 sm:p-6">
                 <dl className="space-y-2.5 text-sm">
                   <div className="flex items-baseline justify-between gap-4">
                     <dt className="text-secondary">
@@ -373,8 +389,10 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                   </div>
 
                   <div className="flex items-baseline justify-between gap-4 border-t border-border-subtle pt-3">
-                    <dt className="text-base font-bold text-primary">Estimasi Total</dt>
-                    <dd className="price-tabular text-2xl font-bold text-accent-primary">
+                    <dt className="text-base font-extrabold text-primary uppercase tracking-[0.04em]">
+                      Estimasi Total
+                    </dt>
+                    <dd className="price-tabular text-2xl font-extrabold text-primary">
                       {formatRupiah(estimatedTotal)}
                     </dd>
                   </div>
@@ -386,7 +404,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                     href={orderUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 rounded-sm bg-accent-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+                    className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 bg-accent-primary px-6 py-3 text-xs font-bold tracking-[0.1em] text-white uppercase transition-colors hover:bg-accent-hover"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
                     <span>Pesan / Tanya Resep via WhatsApp</span>
@@ -396,15 +414,15 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                     href={tryInStoreUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-sm border border-border-subtle bg-pure px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-surface-alt"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 border border-primary bg-pure px-6 py-3 text-xs font-bold tracking-[0.08em] text-primary uppercase transition-colors hover:bg-surface"
                   >
-                    <Store className="h-4 w-4 shrink-0 text-accent-primary" strokeWidth={1.8} aria-hidden="true" />
+                    <Store className="h-4 w-4 shrink-0 text-primary" strokeWidth={1.8} aria-hidden="true" />
                     <span>Coba Langsung di Toko (Reservasi)</span>
                   </a>
                 </div>
 
                 <p className="text-center text-xs leading-relaxed text-secondary">
-                  Pemeriksaan mata presisi gratis &amp; garansi adaptasi resep 14 hari di gerai{' '}
+                  Gratis periksa mata presisi &amp; garansi adaptasi resep 14 hari di gerai{' '}
                   {storeConfig.cityArea}.
                 </p>
               </div>
@@ -417,12 +435,14 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
       <div
         role="region"
         aria-label="Ringkasan harga dan aksi cepat WhatsApp"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-border-subtle bg-pure px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(15,23,42,0.08)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-border-subtle bg-pure px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.08)] md:hidden"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[11px] font-medium text-secondary">Estimasi Total</p>
-            <p className="price-tabular truncate text-base font-bold text-primary">
+            <p className="text-[10px] font-bold tracking-[0.1em] text-secondary uppercase">
+              Estimasi Total
+            </p>
+            <p className="price-tabular truncate text-base font-extrabold text-primary">
               {formatRupiah(estimatedTotal)}
             </p>
             <p className="truncate text-[11px] text-secondary">
@@ -434,7 +454,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
             href={orderUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm bg-accent-primary px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 whitespace-nowrap bg-accent-primary px-4 py-2.5 text-xs font-bold tracking-[0.06em] text-white uppercase transition-colors hover:bg-accent-hover"
           >
             <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
             <span>Tanya via WA</span>
