@@ -1,0 +1,32 @@
+---
+import { brandPartners } from '../../data/content';
+---
+
+<section
+  aria-label="Merek frame dan lensa resmi"
+  class="border-y border-border-subtle bg-surface/65 py-10 md:py-12"
+>
+  <div class="mx-auto max-w-6xl px-5 md:px-8">
+    <p class="eyebrow-label text-center">
+      Tersedia Merek Frame &amp; Lensa Original Pilihan
+    </p>
+
+    <ul class="mt-7 grid grid-cols-2 items-center gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
+      {
+        brandPartners.map((partner) => (
+          <li class="flex items-center justify-center">
+            <img
+              src={partner.logoSvgPath}
+              alt={`${partner.name} — ${partner.category === 'lens' ? 'Lensa Resmi' : 'Frame Original'}`}
+              width="150"
+              height="40"
+              loading="lazy"
+              decoding="async"
+              class="h-8 w-auto max-w-[136px] object-contain opacity-70 transition-opacity duration-200 hover:opacity-100 md:h-9"
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

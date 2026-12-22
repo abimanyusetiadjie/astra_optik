@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import BrandStrip from '../components/home/BrandStrip.astro';
+import CuratedCatalog from '../components/home/CuratedCatalog';
+import LensPackagesSection from '../components/home/LensPackagesSection.astro';
+import StoreExperience from '../components/home/StoreExperience.astro';
+import FaceShapeGuide from '../components/home/FaceShapeGuide.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import StoreLocation from '../components/home/StoreLocation.astro';
+import { sortedCuratedFrames } from '../data/frames';
+import { storeConfig } from '../data/store';
+
+const pageTitle = `${storeConfig.brandName} — Butik Optik Lokal Multi-Brand ${storeConfig.cityArea}`;
+const pageDescription = `${storeConfig.tagline}. Jelajahi koleksi frame original terkurasi, simulasi perbandingan lensa transparan, dan jadwalkan periksa mata gratis di gerai ${storeConfig.cityArea}.`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage="/images/hero/hero-editorial.webp"
+>
+  <!-- 1. Hero Section (Editorial Statis) -->
+  <Hero />
+
+  <!-- 2. Official Brand Strip -->
+  <BrandStrip />
+
+  <!-- 3. Koleksi Terkurasi (#koleksi) -->
+  <CuratedCatalog client:visible frames={sortedCuratedFrames} />
+
+  <!-- 4. Transparansi Paket Lensa & Simulasi Interaktif (#paket-lensa) -->
+  <LensPackagesSection />
+
+  <!-- 5. Pengalaman Optik & Layanan Lokal (#layanan) -->
+  <StoreExperience />
+
+  <!-- 6. Panduan Singkat Bentuk Wajah -->
+  <FaceShapeGuide />
+
+  <!-- 7. Bukti Sosial (Testimoni Google Maps) -->
+  <Testimonials />
+
+  <!-- 8. Lokasi Gerai, Jam Buka & CTA Akhir (#lokasi) -->
+  <StoreLocation />
+</BaseLayout>

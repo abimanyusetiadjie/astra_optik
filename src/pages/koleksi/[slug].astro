@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductWorkspace from '../../components/product/ProductWorkspace';
+import FrameDimensionSvg from '../../components/product/FrameDimensionSvg.astro';
+import FitIndicator from '../../components/product/FitIndicator.astro';
+import { curatedFrames, getRelatedFrames } from '../../data/frames';
+import { lensPackages } from '../../data/lenses';
+import { storeConfig } from '../../data/store';
+import { formatRupiah } from '../../lib/format';
+import type { FrameProduct } from '../../types/optical';
+
+export function getStaticPaths() {
+  return curatedFrames.map((frame) => ({
+    params: { slug: frame.slug },
+    props: { frame },
+  }));
+}
+
+interface Props {
+  frame: FrameProduct;
+}
+
+const { frame } = Astro.props;
+const defaultVariant = frame.variants.find((v) => v.inStock) ?? frame.variants[0];
+const relatedFrames = getRelatedFrames(frame.slug, 3);
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? Astro.url.origin;
+const productUrl = new URL(`/koleksi/${frame.slug}`, siteOrigin).toString();
+const maxLensAddon = Math.max(...lensPackages.map((pkg) => pkg.addonPrice));
+const hasAnyStock = frame.variants.some((v) => v.inStock);
+
+const productImages = defaultVariant
+  ? [defaultVariant.frontImage, defaultVariant.angleImage, defaultVariant.detailImage]
+      .filter((img): img is string => Boolean(img))
+      .map((img) => new URL(img, siteOrigin).toString())
+  : [];
+
+const productSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: `${frame.brand} ${frame.modelName}`,
+  description: frame.shortDescription,
+  sku: frame.id,
+  brand: {
+    '@type': 'Brand',
+    name: frame.brand,
+  },
+  material: frame.material,
+  image: productImages,
+  offers: {
+    '@type': 'AggregateOffer',
+    url: productUrl,
+    priceCurrency: 'IDR',
+    lowPrice: frame.basePrice,
+    highPrice: frame.basePrice + maxLensAddon,
+    offerCount: lensPackages.length,
+    availability: hasAnyStock
+      ? 'https://schema.org/InStock'
+      : 'https://schema.org/LimitedAvailability',
+    seller: {
+      '@type': 'Optician',
+      name: storeConfig.brandName,
+    },
+  },
+};
+
+const pageTitle = `${frame.brand} ${frame.modelName} — Harga Frame & Paket Lensa`;
+const pageDescription = `${frame.shortDescription} Harga frame mulai ${formatRupiah(frame.basePrice)} di ${storeConfig.brandName} ${storeConfig.cityArea}. Hitung estimasi total paket lensa dan konsultasi resep via WhatsApp.`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage={defaultVariant?.frontImage ?? '/favicon.svg'}
+  productSchema={productSchema}
+>
+  <!-- 1. Interactive Product Gallery, Color Swatch & Live Lens Price Estimator -->
+  <ProductWorkspace client:load frame={frame} lenses={lensPackages} />
+
+  <!-- 2. Spesifikasi Dimensi (Gaya JINS) & Profil Fit (Gaya Warby Parker) -->
+  <div class="border-t border-border-subtle bg-surface/60 py-14 md:py-20">
+    <div class="mx-auto max-w-6xl px-5 md:px-8">
+      <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
+        <div class="lg:col-span-7">
+          <FrameDimensionSvg
+            dimensions={frame.dimensions}
+            material={frame.material}
+            hingeType={frame.hingeType}
+          />
+        </div>
+
+        <div class="flex lg:col-span-5">
+          <FitIndicator
+            fit={frame.fit}
+            recommendedFaces={frame.recommendedFaces}
+            lensWidthMm={frame.dimensions.lensWidthMm}
+            bridgeMm={frame.dimensions.bridgeMm}
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Koleksi Terkurasi Lainnya (3 Frame Terkait) -->
+  <section
+    aria-labelledby="related-frames-heading"
+    class="border-t border-border-subtle bg-canvas py-16 pb-28 md:py-24 md:pb-24"
+  >
+    <div class="mx-auto max-w-6xl px-5 md:px-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div class="space-y-2">
+          <p class="eyebrow-label">Rekomendasi Kurasi</p>
+          <h2
+            id="related-frames-heading"
+            class="font-serif text-[26px] leading-[1.2] text-primary md:text-[34px]"
+          >
+            Koleksi Terkurasi Lainnya
+          </h2>
+        </div>
+
+        <a
+          href="/#koleksi"
+          class="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-accent-primary underline decoration-accent-warm/60 underline-offset-4 transition-colors hover:text-accent-hover"
+        >
+          <span>Lihat Semua Frame</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-3">
+        {
+          relatedFrames.map((item) => {
+            const previewVariant = item.variants.find((v) => v.inStock) ?? item.variants[0];
+            if (!previewVariant) return null;
+            return (
+              <article class="group flex flex-col">
+                <a
+                  href={`/koleksi/${item.slug}`}
+                  aria-label={`Lihat detail ${item.brand} ${item.modelName}`}
+                  class="relative block aspect-[4/3] overflow-hidden rounded-md bg-surface p-6 sm:p-8"
+                >
+                  {item.badge && (
+                    <span class="absolute top-3 left-3 z-10 rounded-sm bg-canvas/90 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-primary uppercase">
+                      {item.badge}
+                    </span>
+                  )}
+
+                  <img
+                    src={previewVariant.frontImage}
+                    alt={`${item.brand} ${item.modelName} warna ${previewVariant.name} tampak depan`}
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-contain transition-opacity duration-300 group-hover:opacity-0"
+                  />
+
+                  <img
+                    src={previewVariant.angleImage}
+                    alt={`${item.brand} ${item.modelName} warna ${previewVariant.name} sudut serong`}
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                    aria-hidden="true"
+                    class="absolute inset-0 h-full w-full object-contain p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:p-8"
+                  />
+                </a>
+
+                <div class="mt-4 space-y-2.5">
+                  <div class="space-y-1">
+                    <p class="text-[11px] font-semibold tracking-[0.12em] text-accent-warm uppercase">
+                      {item.brand}
+                    </p>
+                    <h3 class="text-[17px] font-medium text-primary">
+                      <a
+                        href={`/koleksi/${item.slug}`}
+                        class="transition-colors hover:text-accent-primary"
+                      >
+                        {item.modelName}
+                      </a>
+                    </h3>
+                  </div>
+
+                  <div class="flex items-center gap-2" aria-label="Varian warna tersedia">
+                    {item.variants.map((variant) => (
+                      <span
+                        title={variant.name}
+                        style={`background-color: ${variant.hex};`}
+                        class="h-3.5 w-3.5 rounded-full border border-primary/15"
+                      />
+                    ))}
+                    <span class="text-xs text-secondary">{item.variants.length} warna</span>
+                  </div>
+
+                  <div class="flex items-baseline justify-between border-t border-border-subtle/80 pt-3">
+                    <div class="flex items-baseline gap-2">
+                      <span class="price-tabular text-base font-semibold text-primary">
+                        {formatRupiah(item.basePrice)}
+                      </span>
+                      <span class="text-xs text-secondary">Frame saja</span>
+                    </div>
+
+                    <a
+                      href={`/koleksi/${item.slug}`}
+                      class="text-xs font-medium text-accent-primary transition-colors hover:text-accent-hover"
+                    >
+                      Detail →
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

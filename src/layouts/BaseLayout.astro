@@ -1,0 +1,182 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/layout/Navbar.astro';
+import Footer from '../components/layout/Footer.astro';
+import BookingModal from '../components/layout/BookingModal';
+import { storeConfig } from '../data/store';
+import { curatedFrames } from '../data/frames';
+import { lensPackages } from '../data/lenses';
+import { formatRupiah } from '../lib/format';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  productSchema?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description = `${storeConfig.tagline}. Kunjungi gerai ${storeConfig.brandName} di ${storeConfig.cityArea} untuk koleksi frame original, harga paket lensa jujur, dan pemeriksaan mata gratis.`,
+  ogImage = '/favicon.svg',
+  productSchema,
+} = Astro.props;
+
+const fullTitle = title.includes(storeConfig.brandName)
+  ? title
+  : `${title} | ${storeConfig.brandName}`;
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? Astro.url.origin;
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const resolvedOgImage = ogImage.startsWith('http')
+  ? ogImage
+  : new URL(ogImage, siteOrigin).toString();
+
+const minFramePrice = Math.min(...curatedFrames.map((frame) => frame.basePrice));
+const maxFramePrice = Math.max(...curatedFrames.map((frame) => frame.basePrice));
+const maxLensAddon = Math.max(...lensPackages.map((pkg) => pkg.addonPrice));
+const dynamicPriceRange = `${formatRupiah(minFramePrice)} - ${formatRupiah(maxFramePrice + maxLensAddon)}`;
+
+function mapIndonesianDaysToSchema(daysLabel: string): string[] {
+  const normalized = daysLabel.toLowerCase();
+  if (normalized.includes('senin') && normalized.includes('sabtu')) {
+    return ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  }
+  if (normalized.includes('senin') && normalized.includes('jumat')) {
+    return ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+  }
+  if (normalized.includes('minggu')) {
+    return ['Sunday'];
+  }
+  if (normalized.includes('sabtu')) {
+    return ['Saturday'];
+  }
+  return ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+}
+
+function parseOpeningHoursRange(hoursLabel: string): { opens: string; closes: string } {
+  const matches = hoursLabel.match(/\d{1,2}[.:]\d{2}/g);
+  if (matches && matches.length >= 2) {
+    return {
+      opens: matches[0].replace('.', ':'),
+      closes: matches[1].replace('.', ':'),
+    };
+  }
+  return { opens: '09:30', closes: '20:30' };
+}
+
+const openingHoursSpecification = storeConfig.openingHours.map((slot) => {
+  const { opens, closes } = parseOpeningHoursRange(slot.hours);
+  return {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: mapIndonesianDaysToSchema(slot.days),
+    opens,
+    closes,
+  };
+});
+
+const sameAsLinks: string[] = [];
+if (storeConfig.instagramHandle) {
+  sameAsLinks.push(`https://instagram.com/${storeConfig.instagramHandle.replace(/^@/, '')}`);
+}
+
+const localBusinessSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': ['Optician', 'LocalBusiness'],
+  name: storeConfig.brandName,
+  description: storeConfig.tagline,
+  url: siteOrigin,
+  image: resolvedOgImage,
+  telephone: `+${storeConfig.whatsappNumber.replace(/\D/g, '')}`,
+  priceRange: dynamicPriceRange,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: storeConfig.address,
+    addressLocality: storeConfig.cityArea,
+    addressCountry: 'ID',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: storeConfig.coordinates.lat,
+    longitude: storeConfig.coordinates.lng,
+  },
+  hasMap: storeConfig.googleMapsUrl,
+  openingHoursSpecification,
+  ...(sameAsLinks.length > 0 ? { sameAs: sameAsLinks } : {}),
+};
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FAF8F5" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+
+    <!-- Open Graph & Social -->
+    <meta
+      property="og:type"
+      content={productSchema?.['@type'] === 'Product' ? 'product' : 'website'}
+    />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content={storeConfig.brandName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+
+    <!-- Google Fonts: DM Serif Display & Plus Jakarta Sans (Optimal Preconnect + Swap) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data: Optician / LocalBusiness -->
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(localBusinessSchema)}
+    />
+
+    <!-- Structured Data: Optional Product Schema (PDP) -->
+    {
+      productSchema && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(productSchema)}
+        />
+      )
+    }
+  </head>
+  <body class="min-h-screen bg-canvas font-sans text-primary antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-accent-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-canvas"
+    >
+      Langsung ke konten utama
+    </a>
+
+    <Navbar currentPath={Astro.url.pathname} />
+
+    <main id="main-content" class="min-h-[70vh]">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <BookingModal client:idle />
+  </body>
+</html>

@@ -1,0 +1,89 @@
+---
+import { upgradeLensPackages } from '../../data/lenses';
+import { formatAddonRupiah } from '../../lib/format';
+import LensSimulator from './LensSimulator';
+---
+
+<section
+  id="paket-lensa"
+  class="scroll-mt-20 border-t border-border-subtle bg-canvas py-16 md:py-24"
+>
+  <div class="mx-auto max-w-6xl px-5 md:px-8">
+    <!-- Header Seksi -->
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div class="max-w-xl space-y-2.5">
+        <p class="eyebrow-label">Transparansi Paket Lensa</p>
+        <h2 class="font-serif text-[28px] leading-[1.2] text-primary md:text-[38px]">
+          Estimasi Lensa Jelas Sebelum Anda Datang
+        </h2>
+        <p class="text-[15px] leading-[1.65] text-secondary">
+          Tanpa biaya tersembunyi di kasir. Semua paket sudah termasuk pemeriksaan refraksi,
+          pemasangan presisi, dan kartu garansi resmi pabrikan.
+        </p>
+      </div>
+
+      <a
+        href="/lensa-dan-layanan"
+        class="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 text-sm font-medium text-accent-primary underline decoration-accent-warm/60 underline-offset-4 transition-colors hover:text-accent-hover"
+      >
+        <span>Lihat Detail &amp; Ganti Lensa Frame Lama</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <!-- 4 Kartu Paket Lensa -->
+    <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        upgradeLensPackages.map((pkg) => {
+          const isPopular = pkg.id === 'blueray';
+          return (
+            <article
+              class:list={[
+                'flex flex-col justify-between rounded-md border bg-pure p-6',
+                isPopular ? 'border-accent-primary/45' : 'border-border-subtle',
+              ]}
+            >
+              <div class="space-y-4">
+                <div class="space-y-1.5">
+                  <p class="eyebrow-label">{pkg.shortTag}</p>
+                  <h3 class="text-[18px] font-semibold leading-snug text-primary">{pkg.name}</h3>
+                </div>
+
+                <div class="border-y border-border-subtle/80 py-3">
+                  <p class="text-xs text-secondary">Mulai dari</p>
+                  <p class="price-tabular mt-0.5 text-xl font-semibold text-accent-primary">
+                    {formatAddonRupiah(pkg.addonPrice)}
+                  </p>
+                </div>
+
+                <p class="text-sm leading-relaxed text-secondary">{pkg.summary}</p>
+
+                <ul class="space-y-2 pt-1 text-xs leading-relaxed text-secondary">
+                  {pkg.features.slice(0, 3).map((feature) => (
+                    <li class="flex items-start gap-2">
+                      <span
+                        aria-hidden="true"
+                        class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-warm"
+                      />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="mt-6 border-t border-border-subtle/80 pt-4">
+                <p class="text-[11px] font-semibold tracking-[0.06em] text-primary uppercase">
+                  Cocok untuk
+                </p>
+                <p class="mt-1 text-xs leading-relaxed text-secondary">{pkg.idealFor}</p>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <!-- Simulasi Lensa Interaktif Ringan -->
+    <LensSimulator client:visible />
+  </div>
+</section>

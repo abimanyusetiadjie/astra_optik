@@ -1,0 +1,115 @@
+---
+import type { FaceShape, FrameFit } from '../../types/optical';
+
+interface Props {
+  fit: FrameFit;
+  recommendedFaces: FaceShape[];
+  lensWidthMm: number;
+  bridgeMm: number;
+}
+
+const { fit, recommendedFaces, lensWidthMm, bridgeMm } = Astro.props;
+
+const FIT_SEGMENTS: readonly { id: FrameFit; label: string }[] = [
+  { id: 'narrow', label: 'Sempit' },
+  { id: 'medium', label: 'Sedang' },
+  { id: 'wide', label: 'Lebar' },
+];
+
+const FIT_DESCRIPTIONS: Record<FrameFit, string> = {
+  narrow:
+    'Proporsi bingkai lebih ramping, nyaman untuk struktur wajah tirus hingga sedang agar tidak mudah melorot di pangkal hidung.',
+  medium:
+    'Ukuran paling seimbang dan serbaguna untuk mayoritas lebar wajah dewasa, dengan tekanan gagang yang pas dan stabil.',
+  wide:
+    'Memberi bukaan pelipis lebih lega agar gagang tidak menekan sisi kepala saat digunakan berjam-jam.',
+};
+
+const FACE_LABELS: Record<FaceShape, string> = {
+  bulat: 'Wajah Bulat',
+  oval: 'Wajah Oval',
+  kotak: 'Wajah Kotak',
+  hati: 'Wajah Hati',
+};
+
+const approxFrontWidthMm = lensWidthMm * 2 + bridgeMm + 16;
+---
+
+<section
+  aria-labelledby="fit-indicator-heading"
+  class="flex flex-col justify-between rounded-md border border-border-subtle bg-pure p-6 md:p-8"
+>
+  <div class="space-y-6">
+    <div class="space-y-1">
+      <p class="eyebrow-label">Kecocokan Ukuran</p>
+      <h2 id="fit-indicator-heading" class="font-serif text-[24px] leading-snug text-primary md:text-[28px]">
+        Profil Fit &amp; Bentuk Wajah
+      </h2>
+    </div>
+
+    <!-- Bar 3 Segmen ala Warby Parker -->
+    <div class="space-y-3">
+      <div class="flex items-baseline justify-between text-xs text-secondary">
+        <span>Kategori Lebar Frame</span>
+        <span class="price-tabular font-medium text-primary">
+          Est. Lebar Total ±{approxFrontWidthMm} mm
+        </span>
+      </div>
+
+      <div
+        role="img"
+        aria-label={`Kategori ukuran frame: ${FIT_SEGMENTS.find((seg) => seg.id === fit)?.label ?? fit}`}
+        class="grid grid-cols-3 gap-2"
+      >
+        {
+          FIT_SEGMENTS.map((segment) => {
+            const isActive = segment.id === fit;
+            return (
+              <div class="space-y-2 text-center">
+                <div
+                  class:list={[
+                    'h-2.5 rounded-full transition-colors',
+                    isActive ? 'bg-accent-primary' : 'bg-surface',
+                  ]}
+                />
+                <span
+                  class:list={[
+                    'block text-xs',
+                    isActive ? 'font-semibold text-accent-primary' : 'font-normal text-secondary',
+                  ]}
+                >
+                  {segment.label}
+                </span>
+              </div>
+            );
+          })
+        }
+      </div>
+
+      <p class="text-sm leading-relaxed text-secondary">{FIT_DESCRIPTIONS[fit]}</p>
+    </div>
+
+    <!-- Rekomendasi Bentuk Wajah -->
+    <div class="space-y-3 border-t border-border-subtle pt-5">
+      <p class="text-xs font-semibold tracking-[0.08em] text-accent-warm uppercase">
+        Direkomendasikan untuk Bentuk Wajah
+      </p>
+      <ul class="flex flex-wrap gap-2">
+        {
+          recommendedFaces.map((face) => (
+            <li class="rounded-full border border-border-subtle bg-canvas px-3.5 py-1.5 text-xs font-medium text-primary">
+              {FACE_LABELS[face]}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <!-- Catatan Penyetelan Gerai -->
+  <div class="mt-6 rounded-md bg-surface/80 p-4 text-xs leading-relaxed text-secondary">
+    <strong class="font-semibold text-primary">Fitting Presisi di Gerai:</strong> Setiap pembelian
+    sudah termasuk penyetelan lengkung gagang dan posisi nosepad agar terasa pas mengikuti kontur
+    wajah Anda.
+  </div>
+</section>

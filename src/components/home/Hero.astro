@@ -1,0 +1,127 @@
+---
+import { storeConfig } from '../../data/store';
+import { curatedFrames } from '../../data/frames';
+import { upgradeLensPackages } from '../../data/lenses';
+import { formatRupiah } from '../../lib/format';
+import { buildGeneralConsultUrl } from '../../lib/whatsapp';
+
+const lowestFramePrice = Math.min(...curatedFrames.map((frame) => frame.basePrice));
+const lowestLensPrice = Math.min(...upgradeLensPackages.map((pkg) => pkg.addonPrice));
+const consultWaUrl = buildGeneralConsultUrl();
+---
+
+<section class="relative overflow-hidden bg-canvas py-16 md:py-24">
+  <div class="mx-auto max-w-6xl px-5 md:px-8">
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <!-- Kolom Teks Editorial (Kiri — 7 Kolom) -->
+      <div class="space-y-7 lg:col-span-7">
+        <div class="inline-flex items-center gap-3">
+          <span aria-hidden="true" class="h-[1px] w-7 bg-accent-warm"></span>
+          <p class="eyebrow-label">
+            Butik Optik Multi-Brand · {storeConfig.cityArea}
+          </p>
+        </div>
+
+        <h1 class="font-serif text-[34px] leading-[1.1] tracking-[-0.02em] text-primary sm:text-[46px] lg:text-[54px]">
+          Kacamata Terkurasi, Harga Lensa Jujur sejak Awal.
+        </h1>
+
+        <p class="max-w-xl text-[15px] leading-[1.65] text-secondary sm:text-base">
+          Koleksi frame original pilihan mulai{' '}
+          <span class="price-tabular font-semibold text-primary">
+            {formatRupiah(lowestFramePrice)}
+          </span>{' '}
+          dengan pilihan paket lensa transparan mulai{' '}
+          <span class="price-tabular font-semibold text-primary">
+            +{formatRupiah(lowestLensPrice)}
+          </span>
+          . Dilengkapi pemeriksaan mata presisi gratis dan konsultasi resep tanpa paksaan di gerai{' '}
+          {storeConfig.brandName}.
+        </p>
+
+        <!-- Dual CTA -->
+        <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
+          <a
+            href="#koleksi"
+            class="inline-flex min-h-[48px] items-center justify-center rounded-md bg-accent-primary px-6 py-3 text-sm font-medium text-canvas transition-colors hover:bg-accent-hover"
+          >
+            Lihat Koleksi Terkurasi
+          </a>
+
+          <a
+            href={consultWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-border-subtle bg-pure/80 px-6 py-3 text-sm font-medium text-primary transition-colors hover:bg-surface"
+          >
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="shrink-0 text-whatsapp"
+            >
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            <span>Konsultasi via WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Ringkasan Nilai Tenang -->
+        <dl class="grid grid-cols-3 gap-3 border-t border-border-subtle pt-6 sm:max-w-lg sm:gap-6">
+          <div>
+            <dt class="text-[11px] font-semibold tracking-[0.06em] text-primary uppercase sm:text-xs">
+              100% Original
+            </dt>
+            <dd class="mt-1 text-xs leading-relaxed text-secondary">
+              Frame &amp; lensa resmi bergaransi
+            </dd>
+          </div>
+          <div>
+            <dt class="text-[11px] font-semibold tracking-[0.06em] text-primary uppercase sm:text-xs">
+              Gratis Cek Mata
+            </dt>
+            <dd class="mt-1 text-xs leading-relaxed text-secondary">
+              Refraksi teliti tanpa wajib beli
+            </dd>
+          </div>
+          <div>
+            <dt class="text-[11px] font-semibold tracking-[0.06em] text-primary uppercase sm:text-xs">
+              Servis Gratis
+            </dt>
+            <dd class="mt-1 text-xs leading-relaxed text-secondary">
+              Cuci ultrasonik &amp; stel seumur hidup
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Visual Editorial Statis (Kanan — 5 Kolom) -->
+      <div class="lg:col-span-5">
+        <figure class="space-y-3">
+          <div class="overflow-hidden rounded-md border border-border-subtle bg-surface">
+            <img
+              src="/images/hero/hero-editorial.webp"
+              alt={`Koleksi kacamata terkurasi di ${storeConfig.brandName} ${storeConfig.cityArea}`}
+              width="800"
+              height="1000"
+              loading="eager"
+              fetchpriority="high"
+              decoding="sync"
+              class="aspect-[4/5] w-full object-cover"
+            />
+          </div>
+          <figcaption class="flex items-center justify-between gap-4 text-xs text-secondary">
+            <span>Kurasi Acetate &amp; Beta-Titanium Pilihan</span>
+            <span class="font-medium text-accent-warm">Gerai {storeConfig.cityArea}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

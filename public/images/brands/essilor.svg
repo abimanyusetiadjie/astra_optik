@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 48" fill="none" role="img" aria-label="Essilor">
+  <circle cx="30" cy="24" r="10" stroke="#1E1C1A" stroke-width="1.75"/>
+  <path d="M23 24H37" stroke="#1E1C1A" stroke-width="1.5"/>
+  <circle cx="30" cy="24" r="3.5" fill="#1E1C1A"/>
+  <text x="50" y="30" fill="#1E1C1A" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="0.06em">essilor</text>
+</svg>

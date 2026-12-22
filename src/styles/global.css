@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color Palette — Accessible Luxury (Light Mode Only) */
+  --color-canvas: #FAF8F5;
+  --color-surface: #F2EFE9;
+  --color-pure: #FFFFFF;
+  --color-primary: #1E1C1A;
+  --color-secondary: #6E6A63;
+  --color-accent-primary: #1F3A32;
+  --color-accent-hover: #162B25;
+  --color-accent-warm: #8C6D46;
+  --color-border-subtle: #E5E0D8;
+  --color-whatsapp: #1E7E45;
+
+  /* Typography */
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Design Tokens (docs/design.md) */
+  --bg-canvas: #FAF8F5;
+  --bg-surface: #F2EFE9;
+  --bg-pure: #FFFFFF;
+  --text-primary: #1E1C1A;
+  --text-secondary: #6E6A63;
+  --accent-primary: #1F3A32;
+  --accent-hover: #162B25;
+  --accent-warm: #8C6D46;
+  --border-subtle: #E5E0D8;
+  --whatsapp-green: #1E7E45;
+
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    color: var(--text-primary);
+    font-weight: 400;
+  }
+
+  h3 {
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  ::selection {
+    background-color: rgba(31, 58, 50, 0.14);
+    color: var(--text-primary);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.eyebrow-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+}
+
+.price-tabular {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}

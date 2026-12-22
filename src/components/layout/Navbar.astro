@@ -1,0 +1,248 @@
+---
+import { storeConfig } from '../../data/store';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const navLinks = [
+  { label: 'Koleksi', href: '/#koleksi', matchPath: '/koleksi' },
+  { label: 'Paket Lensa', href: '/lensa-dan-layanan', matchPath: '/lensa-dan-layanan' },
+  { label: 'Layanan', href: '/#layanan', matchPath: '' },
+  { label: 'Lokasi', href: '/#lokasi', matchPath: '' },
+] as const;
+
+function isLinkActive(matchPath: string): boolean {
+  if (!matchPath) return false;
+  return currentPath === matchPath || currentPath.startsWith(`${matchPath}/`);
+}
+---
+
+<header
+  id="site-navbar"
+  data-scrolled="false"
+  class="sticky top-0 z-40 w-full border-b border-border-subtle bg-canvas/95 transition-colors duration-300 data-[scrolled=true]:bg-pure"
+>
+  <div class="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-5 md:h-20 md:px-8">
+    <!-- Wordmark Editorial (Kiri) -->
+    <a
+      href="/"
+      class="group inline-flex min-h-[40px] items-center gap-2.5 text-primary transition-opacity hover:opacity-80"
+      aria-label={`${storeConfig.brandName} — Beranda`}
+    >
+      <svg
+        width="26"
+        height="16"
+        viewBox="0 0 26 16"
+        fill="none"
+        aria-hidden="true"
+        class="shrink-0 text-accent-primary"
+      >
+        <circle cx="7" cy="8.5" r="5" stroke="currentColor" stroke-width="1.5" />
+        <circle cx="19" cy="8.5" r="5" stroke="currentColor" stroke-width="1.5" />
+        <path
+          d="M12 7.5C12.6 6.6 13.4 6.6 14 7.5"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+        <path
+          d="M0.75 7.5H2M24 7.5H25.25"
+          stroke="#8C6D46"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+      </svg>
+      <span class="font-serif text-[18px] tracking-[-0.01em] text-primary sm:text-[22px]">
+        {storeConfig.brandName}
+      </span>
+    </a>
+
+    <!-- Navigasi Utama (Tengah — Tepat 4 Tautan) -->
+    <nav aria-label="Navigasi utama" class="hidden md:flex md:items-center md:gap-8">
+      {
+        navLinks.map((item) => {
+          const active = isLinkActive(item.matchPath);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'relative inline-flex min-h-[40px] items-center text-sm font-medium transition-colors',
+                active
+                  ? 'text-accent-primary'
+                  : 'text-secondary hover:text-primary',
+              ]}
+            >
+              {item.label}
+              {active && (
+                <span
+                  aria-hidden="true"
+                  class="absolute right-0 bottom-1.5 left-0 h-[1.5px] bg-accent-warm"
+                />
+              )}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <!-- Aksi Kanan: CTA Booking + Menu Mobile -->
+    <div class="flex shrink-0 items-center gap-2">
+      <button
+        type="button"
+        data-open-booking
+        aria-label="Booking Cek Mata"
+        class="inline-flex min-h-[40px] cursor-pointer items-center justify-center whitespace-nowrap rounded-md bg-accent-primary px-3.5 py-2 text-xs font-medium tracking-[0.01em] text-canvas transition-colors hover:bg-accent-hover sm:px-5 sm:text-sm"
+      >
+        <span class="sm:hidden">Booking</span>
+        <span class="hidden sm:inline">Booking Cek Mata</span>
+      </button>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-border-subtle text-primary transition-colors hover:bg-surface md:hidden"
+      >
+        <svg
+          data-menu-icon-open
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+        <svg
+          data-menu-icon-close
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="hidden"
+        >
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    hidden
+    class="border-t border-border-subtle bg-pure px-5 pt-4 pb-6 md:hidden"
+  >
+    <nav aria-label="Navigasi mobile" class="flex flex-col divide-y divide-border-subtle/70">
+      {
+        navLinks.map((item) => {
+          const active = isLinkActive(item.matchPath);
+          return (
+            <a
+              href={item.href}
+              data-mobile-nav-link
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'flex min-h-[46px] items-center justify-between text-[15px] font-medium transition-colors',
+                active ? 'text-accent-primary' : 'text-primary hover:text-accent-primary',
+              ]}
+            >
+              <span>{item.label}</span>
+              <span aria-hidden="true" class="text-xs text-accent-warm">→</span>
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="mt-5 space-y-3 border-t border-border-subtle pt-5">
+      <button
+        type="button"
+        data-open-booking
+        data-mobile-nav-link
+        class="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-md bg-accent-primary px-5 py-2.5 text-sm font-medium text-canvas transition-colors hover:bg-accent-hover"
+      >
+        Booking Cek Mata Gratis
+      </button>
+      <p class="text-center text-xs text-secondary">
+        Gerai {storeConfig.cityArea} · {storeConfig.openingHours[0]?.days} {storeConfig.openingHours[0]?.hours}
+      </p>
+    </div>
+  </div>
+</header>
+
+<script>
+  const navbar = document.getElementById('site-navbar');
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const iconOpen = toggleBtn?.querySelector('[data-menu-icon-open]');
+  const iconClose = toggleBtn?.querySelector('[data-menu-icon-close]');
+
+  function syncNavbarScroll() {
+    if (!navbar) return;
+    const isScrolled = window.scrollY > 12;
+    navbar.setAttribute('data-scrolled', isScrolled ? 'true' : 'false');
+  }
+
+  function setDrawerOpen(open: boolean) {
+    if (!drawer || !toggleBtn) return;
+    drawer.hidden = !open;
+    toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggleBtn.setAttribute(
+      'aria-label',
+      open ? 'Tutup menu navigasi' : 'Buka menu navigasi'
+    );
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+  }
+
+  syncNavbarScroll();
+  window.addEventListener('scroll', syncNavbarScroll, { passive: true });
+
+  toggleBtn?.addEventListener('click', () => {
+    const currentlyOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setDrawerOpen(!currentlyOpen);
+  });
+
+  document.querySelectorAll('[data-mobile-nav-link]').forEach((el) => {
+    el.addEventListener('click', () => setDrawerOpen(false));
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const trigger = target.closest('[data-open-booking]');
+    if (!trigger) return;
+
+    const purpose = trigger.getAttribute('data-booking-purpose');
+    window.dispatchEvent(
+      new CustomEvent('open-booking-modal', {
+        detail: purpose ? { purpose } : undefined,
+      })
+    );
+  });
+
+  window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggleBtn?.getAttribute('aria-expanded') === 'true') {
+      setDrawerOpen(false);
+    }
+  });
+</script>

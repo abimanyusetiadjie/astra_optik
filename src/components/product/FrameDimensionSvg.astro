@@ -1,0 +1,259 @@
+---
+import type { FrameDimensions } from '../../types/optical';
+import { formatDimensions } from '../../lib/format';
+
+interface Props {
+  dimensions: FrameDimensions;
+  material: string;
+  hingeType: string;
+}
+
+const { dimensions, material, hingeType } = Astro.props;
+const { lensWidthMm, bridgeMm, templeMm, weightGrams } = dimensions;
+---
+
+<section
+  aria-labelledby="dimensions-heading"
+  class="rounded-md border border-border-subtle bg-pure p-6 md:p-8"
+>
+  <div class="flex flex-wrap items-baseline justify-between gap-3">
+    <div class="space-y-1">
+      <p class="eyebrow-label">Spesifikasi Dimensi Presisi</p>
+      <h2 id="dimensions-heading" class="font-serif text-[24px] leading-snug text-primary md:text-[28px]">
+        Ukuran &amp; Konstruksi Frame
+      </h2>
+    </div>
+    <span class="price-tabular rounded-sm bg-surface px-3 py-1 text-xs font-semibold text-primary">
+      {formatDimensions(dimensions)}
+    </span>
+  </div>
+
+  <!-- Diagram Teknis Garis Tipis (Gaya JINS — Zero JS) -->
+  <div class="mt-6 rounded-md border border-border-subtle/80 bg-canvas px-4 py-6 sm:px-6">
+    <svg
+      viewBox="0 0 640 216"
+      fill="none"
+      role="img"
+      aria-label={`Diagram ukuran frame: Lebar Lensa ${lensWidthMm} mm, Bridge ${bridgeMm} mm, Panjang Gagang ${templeMm} mm`}
+      class="mx-auto h-auto w-full max-w-[600px]"
+    >
+      <!-- ========== TAMPAK DEPAN (KIRI) ========== -->
+      <g>
+        <!-- Garis Dimensi Lebar Lensa -->
+        <line x1="42" y1="36" x2="152" y2="36" stroke="#8C6D46" stroke-width="1.2" />
+        <line x1="42" y1="30" x2="42" y2="42" stroke="#8C6D46" stroke-width="1.2" />
+        <line x1="152" y1="30" x2="152" y2="42" stroke="#8C6D46" stroke-width="1.2" />
+        <line x1="42" y1="44" x2="42" y2="70" stroke="#E5E0D8" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="152" y1="44" x2="152" y2="70" stroke="#E5E0D8" stroke-width="1" stroke-dasharray="3 3" />
+
+        <text
+          x="97"
+          y="22"
+          text-anchor="middle"
+          fill="#1E1C1A"
+          font-family="'Plus Jakarta Sans', sans-serif"
+          font-size="12"
+          font-weight="600"
+        >
+          {lensWidthMm} mm
+        </text>
+        <text
+          x="97"
+          y="53"
+          text-anchor="middle"
+          fill="#6E6A63"
+          font-family="'Plus Jakarta Sans', sans-serif"
+          font-size="10"
+        >
+          Lebar Lensa
+        </text>
+
+        <!-- Garis Dimensi Bridge -->
+        <line x1="158" y1="36" x2="202" y2="36" stroke="#1F3A32" stroke-width="1.2" />
+        <line x1="158" y1="30" x2="158" y2="42" stroke="#1F3A32" stroke-width="1.2" />
+        <line x1="202" y1="30" x2="202" y2="42" stroke="#1F3A32" stroke-width="1.2" />
+        <line x1="158" y1="44" x2="158" y2="86" stroke="#E5E0D8" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="202" y1="44" x2="202" y2="86" stroke="#E5E0D8" stroke-width="1" stroke-dasharray="3 3" />
+
+        <text
+          x="180"
+          y="22"
+          text-anchor="middle"
+          fill="#1F3A32"
+          font-family="'Plus Jakarta Sans', sans-serif"
+          font-size="12"
+          font-weight="600"
+        >
+          {bridgeMm} mm
+        </text>
+        <text
+          x="180"
+          y="53"
+          text-anchor="middle"
+          fill="#6E6A63"
+          font-family="'Plus Jakarta Sans', sans-serif"
+          font-size="10"
+        >
+          Bridge
+        </text>
+
+        <!-- Sketsa Tampak Depan Kacamata -->
+        <rect
+          x="42"
+          y="72"
+          width="110"
+          height="84"
+          rx="26"
+          stroke="#6E6A63"
+          stroke-width="1.75"
+        />
+        <rect
+          x="49"
+          y="79"
+          width="96"
+          height="70"
+          rx="20"
+          stroke="#6E6A63"
+          stroke-width="0.9"
+          stroke-opacity="0.45"
+        />
+        <rect
+          x="208"
+          y="72"
+          width="110"
+          height="84"
+          rx="26"
+          stroke="#6E6A63"
+          stroke-width="1.75"
+        />
+        <rect
+          x="215"
+          y="79"
+          width="96"
+          height="70"
+          rx="20"
+          stroke="#6E6A63"
+          stroke-width="0.9"
+          stroke-opacity="0.45"
+        />
+        <!-- Bridge & Endpieces -->
+        <path
+          d="M152 98 C164 86, 196 86, 208 98"
+          stroke="#6E6A63"
+          stroke-width="1.75"
+          stroke-linecap="round"
+        />
+        <path
+          d="M158 112 C167 104, 193 104, 202 112"
+          stroke="#6E6A63"
+          stroke-width="1.1"
+          stroke-linecap="round"
+          stroke-opacity="0.65"
+        />
+        <path d="M28 92 H42 M318 92 H332" stroke="#6E6A63" stroke-width="2" stroke-linecap="round" />
+
+        <text
+          x="180"
+          y="188"
+          text-anchor="middle"
+          fill="#6E6A63"
+          font-family="'Plus Jakarta Sans', sans-serif"
+          font-size="10.5"
+          letter-spacing="0.08em"
+        >
+          TAMPAK DEPAN
+        </text>
+      </g>
+
+      <!-- Garis Pemisah Vertikal Halus -->
+      <line x1="364" y1="30" x2="364" y2="192" stroke="#E5E0D8" stroke-width="1" />
+
+      <!-- ========== TAMPAK SAMPING (KANAN) ========== -->
+      <g>
+        <!-- Sketsa Tampak Samping & Panjang Gagang -->
+        <!-- Front Rim Profile -->
+        <path
+          d="M402 74 C407 74, 412 88, 412 114 C412 138, 408 152, 403 152 C398 152, 395 138, 395 114 C395 88, 397 74, 402 74 Z"
+          stroke="#6E6A63"
+          stroke-width="1.75"
+        />
+        <!-- Engsel -->
+        <rect x="411" y="88" width="16" height="8" rx="2" stroke="#6E6A63" stroke-width="1.4" />
+        <!-- Gagang Samping dengan Lekukan Telinga -->
+        <path
+          d="M427 92 L566 92 C584 92, 594 100, 600 118 L609 144 C611 149, 606 153, 601 151 L593 145 L586 116 C582 104, 574 100, 560 100 L427 100"
+          stroke="#6E6A63"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <!-- Garis Dimensi Panjang Gagang -->
+        <line x1="411" y1="54" x2="608" y2="54" stroke="#8C6D46" stroke-width="1.2" />
+        <line x1="411" y1="48" x2="411" y2="60" stroke="#8C6D46" stroke-width="1.2" />
+        <line x1="608" y1="48" x2="608" y2="60" stroke="#8C6D46" stroke-width="1.2" />
+        <line x1="411" y1="62" x2="411" y2="85" stroke="#E5E0D8" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="608" y1="62" x2="608" y2="140" stroke="#E5E0D8" stroke-width="1" stroke-dasharray="3 3" />
+
+        <text
+          x="510"
+          y="40"
+          text-anchor="middle"
+          fill="#1E1C1A"
+          font-family="'Plus Jakarta Sans', sans-serif"
+          font-size="12"
+          font-weight="600"
+        >
+          {templeMm} mm
+        </text>
+        <text
+          x="510"
+          y="72"
+          text-anchor="middle"
+          fill="#6E6A63"
+          font-family="'Plus Jakarta Sans', sans-serif"
+          font-size="10"
+        >
+          Panjang Gagang
+        </text>
+
+        <text
+          x="505"
+          y="188"
+          text-anchor="middle"
+          fill="#6E6A63"
+          font-family="'Plus Jakarta Sans', sans-serif"
+          font-size="10.5"
+          letter-spacing="0.08em"
+        >
+          TAMPAK SAMPING
+        </text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 3 Kotak Ringkas Spesifikasi -->
+  <dl class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+    <div class="rounded-md border border-border-subtle bg-canvas px-4 py-3.5">
+      <dt class="text-[11px] font-semibold tracking-[0.08em] text-secondary uppercase">Berat</dt>
+      <dd class="price-tabular mt-1 text-sm font-semibold text-primary">
+        {weightGrams}g <span class="text-xs font-normal text-secondary">(tanpa lensa)</span>
+      </dd>
+    </div>
+
+    <div class="rounded-md border border-border-subtle bg-canvas px-4 py-3.5">
+      <dt class="text-[11px] font-semibold tracking-[0.08em] text-secondary uppercase">Material</dt>
+      <dd class="mt-1 text-sm font-semibold text-primary">{material}</dd>
+    </div>
+
+    <div class="rounded-md border border-border-subtle bg-canvas px-4 py-3.5">
+      <dt class="text-[11px] font-semibold tracking-[0.08em] text-secondary uppercase">Engsel</dt>
+      <dd class="mt-1 text-sm font-semibold text-primary">{hingeType}</dd>
+    </div>
+  </dl>
+
+  <!-- Catatan Mikro Edukatif -->
+  <p class="mt-4 text-xs leading-relaxed text-secondary">
+    Tips: Bandingkan dengan 3 angka (misal <span class="price-tabular font-medium text-primary">52 □ 18 - 142</span>) yang tercetak di bagian dalam gagang kacamata lama Anda.
+  </p>
+</section>
