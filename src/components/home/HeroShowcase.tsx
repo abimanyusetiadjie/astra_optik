@@ -130,7 +130,7 @@ export default function HeroShowcase() {
                 aria-hidden={idx !== activeIndex}
                 className="relative min-w-full shrink-0"
               >
-                <div className="relative h-[430px] w-full sm:h-[500px] lg:h-[580px] xl:h-[620px]">
+                <div className="relative h-[460px] w-full sm:h-[500px] lg:h-[580px] xl:h-[620px]">
                   {isFirst ? (
                     <img
                       src={slide.image}
@@ -153,33 +153,33 @@ export default function HeroShowcase() {
                     />
                   )}
 
-                  {/* Subtle Japanese Editorial Contrast Gradient (Left Side Readable) */}
+                  {/* Mobile Bottom-Up Contrast Gradient -> Desktop Left-to-Right Editorial Gradient */}
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-r from-black/68 via-black/32 to-black/5"
+                    className="absolute inset-0 bg-gradient-to-t from-black/84 via-black/42 to-black/10 sm:bg-gradient-to-r sm:from-black/68 sm:via-black/32 sm:to-black/5"
                   />
 
-                  {/* Slide Content */}
-                  <div className="absolute inset-0 mx-auto flex max-w-[1296px] items-center px-6 sm:px-10 md:px-14">
-                    <div className="max-w-xl space-y-4 text-white">
-                      <p className="text-[11px] font-medium tracking-[0.18em] text-white/85 uppercase">
+                  {/* Slide Content (Bottom-Aligned on Mobile so Model Face Stays Clear; Vertically Centered on sm+) */}
+                  <div className="absolute inset-0 mx-auto flex max-w-[1296px] items-end px-5 pb-7 sm:items-center sm:px-10 sm:pb-0 md:px-14">
+                    <div className="w-full max-w-xl space-y-3 text-white sm:space-y-4">
+                      <p className="text-[10.5px] font-medium tracking-[0.16em] text-white/85 uppercase sm:text-[11px] sm:tracking-[0.18em]">
                         {slide.eyebrow}
                       </p>
 
-                      <HeadingTag className="font-sans text-[28px] font-light leading-[1.18] tracking-[0.02em] text-white sm:text-[40px] lg:text-[48px]">
+                      <HeadingTag className="font-sans text-[25px] font-light leading-[1.18] tracking-[0.02em] text-white sm:text-[40px] lg:text-[48px]">
                         {slide.title}
                       </HeadingTag>
 
-                      <p className="max-w-md text-[14px] font-light leading-relaxed text-white/88 sm:text-[15px]">
+                      <p className="max-w-md text-[13px] font-light leading-relaxed text-white/88 sm:text-[15px]">
                         {slide.subtitle}
                       </p>
 
-                      <div className="flex flex-wrap items-center gap-3 pt-2">
+                      <div className="flex flex-col gap-2.5 pt-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 sm:pt-2">
                         <a
                           href={slide.ctaHref}
                           onClick={() => handleSlideCta(slide)}
                           tabIndex={idx === activeIndex ? 0 : -1}
-                          className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white bg-white px-7 py-2.5 text-[13px] font-medium tracking-[0.03em] text-primary transition-colors hover:bg-transparent hover:text-white"
+                          className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-white bg-white px-6 py-2.5 text-[12.5px] font-medium tracking-[0.03em] text-primary transition-colors hover:bg-transparent hover:text-white sm:w-auto sm:px-7 sm:text-[13px]"
                         >
                           {slide.ctaLabel} <span aria-hidden="true" className="ml-1.5">›</span>
                         </a>
@@ -190,7 +190,7 @@ export default function HeroShowcase() {
                             window.dispatchEvent(new CustomEvent('open-booking-modal'))
                           }
                           tabIndex={idx === activeIndex ? 0 : -1}
-                          className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full border border-white/75 bg-black/35 px-6 py-2.5 text-[13px] font-normal tracking-[0.03em] text-white transition-colors hover:bg-white hover:text-primary"
+                          className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-full border border-white/75 bg-black/35 px-6 py-2.5 text-[12.5px] font-normal tracking-[0.03em] text-white transition-colors hover:bg-white hover:text-primary sm:w-auto sm:text-[13px]"
                         >
                           Booking Cek Mata Gratis
                         </button>
@@ -227,7 +227,7 @@ export default function HeroShowcase() {
       <div
         role="tablist"
         aria-label="Navigasi slide utama"
-        className="flex items-center justify-center gap-1.5 bg-canvas py-4"
+        className="flex items-center justify-center gap-1 bg-canvas py-2.5 sm:gap-1.5 sm:py-4"
       >
         {HERO_SLIDES.map((slide, idx) => {
           const isActive = idx === activeIndex;

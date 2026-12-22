@@ -125,7 +125,7 @@ export default function RankingShowcase({ frames }: RankingShowcaseProps) {
                   setMainTab(tab.id);
                   trackRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
                 }}
-                className={`relative flex min-h-[48px] cursor-pointer items-center justify-center px-2 py-3 text-center text-[12px] leading-snug tracking-[0.02em] transition-colors sm:text-[14px] md:text-[15px] ${
+                className={`relative flex min-h-[46px] cursor-pointer items-center justify-center px-1.5 py-2.5 text-center text-[11px] leading-tight tracking-[0.01em] transition-colors sm:min-h-[48px] sm:px-2 sm:py-3 sm:text-[14px] sm:leading-snug sm:tracking-[0.02em] md:text-[15px] ${
                   isActive
                     ? 'font-medium text-primary after:absolute after:inset-x-0 after:-bottom-[1px] after:h-[3px] after:bg-primary'
                     : 'font-normal text-[#AAAAB4] hover:text-primary'
@@ -189,7 +189,7 @@ export default function RankingShowcase({ frames }: RankingShowcaseProps) {
 
           <div
             ref={trackRef}
-            className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 lg:gap-6"
+            className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-5 pb-2 sm:mx-0 sm:gap-5 sm:px-0 lg:gap-6"
           >
             {displayedFrames.map((frame, index) => {
               const activeVariantId = selectedVariantByFrame[frame.id] ?? frame.variants[0]?.id;
@@ -202,7 +202,7 @@ export default function RankingShowcase({ frames }: RankingShowcaseProps) {
               return (
                 <article
                   key={`${mainTab}-${audienceTab}-${frame.id}`}
-                  className="group w-[78vw] max-w-[300px] shrink-0 snap-start sm:w-[44vw] sm:max-w-[310px] lg:w-[calc(25%-18px)] lg:max-w-none"
+                  className="group w-[68vw] max-w-[248px] shrink-0 snap-start sm:w-[44vw] sm:max-w-[310px] lg:w-[calc(25%-18px)] lg:max-w-none"
                 >
                   {/* Ranking Number + Studio/Model Image */}
                   <div className="relative">
@@ -309,9 +309,8 @@ export default function RankingShowcase({ frames }: RankingShowcaseProps) {
           </div>
         </div>
 
-        {/* Centered OWNDAYS Pill CTA (.c-btn--primary .c-btn--rd) */}
-        <div className="mt-10 flex justify-center">
-          <a href="#search-frame" className="ow-btn-pill min-w-[240px]">
+        <div className="mt-8 flex justify-center sm:mt-10">
+          <a href="#search-frame" className="ow-btn-pill w-full max-w-[280px] sm:w-auto sm:min-w-[240px]">
             <span>Baca lebih lanjut</span>
             <span aria-hidden="true">›</span>
           </a>

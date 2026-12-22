@@ -20,7 +20,8 @@
   --color-accent-warm: #8B6B43;
   --color-border-subtle: #E5E5E5;
   --color-border-mid: #CCCCCC;
-  --color-whatsapp: #15803D;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-hover: #1EBE57;
 
   --font-serif: "DM Serif Display", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -43,7 +44,7 @@
   --accent-warm: #8B6B43;
   --border-subtle: #E5E5E5;
   --border-mid: #CCCCCC;
-  --whatsapp-green: #15803D;
+  --whatsapp-green: #25D366;
 
   --font-serif: "DM Serif Display", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -225,10 +226,39 @@ input[type="range"].owndays-range::-moz-range-thumb {
   cursor: pointer;
 }
 
+@keyframes waPulseHalo {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+.wa-fab-pulse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: #25D366;
+  animation: waPulseHalo 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+  .wa-fab-pulse::before {
+    animation: none !important;
+    display: none !important;
   }
 }

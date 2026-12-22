@@ -119,14 +119,14 @@ export default function StyleLookbook({ frames }: StyleLookbookProps) {
                       aria-hidden="true"
                       className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"
                     />
-                    <div className="absolute inset-x-0 bottom-0 p-3.5 text-white sm:p-4">
-                      <p className="text-[10px] font-medium tracking-[0.14em] text-white/80 uppercase">
+                    <div className="absolute inset-x-0 bottom-0 p-2.5 text-white sm:p-4">
+                      <p className="truncate text-[9.5px] font-medium tracking-[0.12em] text-white/80 uppercase sm:text-[10px] sm:tracking-[0.14em]">
                         {entry.persona}
                       </p>
-                      <p className="mt-0.5 truncate text-[13.5px] font-semibold text-white">
+                      <p className="mt-0.5 truncate text-[12px] font-semibold text-white sm:text-[13.5px]">
                         {frame.brand} {frame.modelName}
                       </p>
-                      <p className="price-tabular mt-0.5 text-xs text-white/90">
+                      <p className="price-tabular mt-0.5 text-[11px] text-white/90 sm:text-xs">
                         {formatRupiah(frame.basePrice)}
                       </p>
                     </div>
@@ -160,7 +160,7 @@ export default function StyleLookbook({ frames }: StyleLookbookProps) {
 
             <a
               href={`/koleksi/${selectedFrame.slug}`}
-              className="ow-btn-pill !min-h-[42px] shrink-0 !px-5 !py-2 !text-xs"
+              className="ow-btn-pill !min-h-[42px] w-full shrink-0 !px-5 !py-2 !text-xs sm:w-auto"
             >
               <span>Lihat Frame &amp; Pilih Lensa</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

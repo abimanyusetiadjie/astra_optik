@@ -111,11 +111,11 @@ export default function DetailsMatter() {
               DETAILS MATTER
             </h2>
 
-            {/* Material Tabs */}
+            {/* Material Tabs — Horizontal Single-Row Scroll on Mobile, Wrap on sm+ */}
             <div
               role="tablist"
               aria-label="Pilih kategori material kacamata"
-              className="mt-6 flex flex-wrap gap-2"
+              className="no-scrollbar -mx-6 mt-5 flex gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:mt-6 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
             >
               {MATERIAL_PILLARS.map((item) => {
                 const isSelected = item.id === active.id;
@@ -126,7 +126,7 @@ export default function DetailsMatter() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveId(item.id)}
-                    className={`min-h-[40px] cursor-pointer rounded-full border px-4 py-1.5 text-xs font-medium transition-colors ${
+                    className={`min-h-[40px] shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-4 py-1.5 text-xs font-medium transition-colors ${
                       isSelected
                         ? 'border-primary bg-primary text-white'
                         : 'border-border-subtle bg-pure text-secondary hover:border-primary hover:text-primary'

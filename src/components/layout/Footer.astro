@@ -8,177 +8,132 @@ const replaceLensWaUrl = buildLensReplaceUrl();
 const instagramUrl = storeConfig.instagramHandle
   ? `https://instagram.com/${storeConfig.instagramHandle.replace(/^@/, '')}`
   : undefined;
+
+interface FooterLinkItem {
+  label: string;
+  href?: string;
+  external?: boolean;
+  shapeFilter?: string;
+  openBooking?: boolean;
+}
+
+interface FooterColumn {
+  title: string;
+  links: readonly FooterLinkItem[];
+}
+
+const footerColumns: readonly FooterColumn[] = [
+  {
+    title: 'Mencari produk',
+    links: [
+      { label: 'Kacamata', href: '/#search-frame', shapeFilter: 'all' },
+      { label: 'Kacamata hitam', href: '/#search-frame', shapeFilter: 'sunglasses' },
+      { label: 'Lensa', href: '/lensa-dan-layanan' },
+      { label: 'Brand populer', href: '/#brands' },
+    ],
+  },
+  {
+    title: 'Tentang pembelian',
+    links: [
+      { label: 'Garansi konsumen', href: '/lensa-dan-layanan#merek-lensa' },
+      { label: 'Private & Home Try-On', href: '/#try-on' },
+      { label: 'Layanan Penggantian Lensa', href: '/lensa-dan-layanan#ganti-lensa' },
+      { label: 'Simulasi Ketipisan Lensa', href: '/lensa-dan-layanan#simulasi-lensa' },
+    ],
+  },
+  {
+    title: `Tentang ${storeConfig.brandName}`,
+    links: [
+      { label: 'Mencari Toko', href: '/#shops' },
+      { label: 'Layanan Gerai', href: '/#services' },
+      { label: 'Informasi & Ulasan', href: '/#information' },
+    ],
+  },
+  {
+    title: 'Dukungan',
+    links: [
+      { label: 'FAQ', href: '/lensa-dan-layanan#faq' },
+      { label: 'Booking Cek Mata Gratis', openBooking: true },
+      { label: 'Konsultasi Resep via WA', href: replaceLensWaUrl, external: true },
+    ],
+  },
+];
 ---
 
-<!-- Light Gray Multi-Column Footer (#f4f4f4) -->
+<!-- Light Gray Multi-Column Footer (#f4f4f4) — Collapsed Accordion on Mobile, Always-Open 5 Columns on Desktop -->
 <footer class="border-t border-border-subtle bg-surface text-primary">
-  <div class="mx-auto max-w-[1296px] px-5 pt-12 pb-10 md:px-8 md:pt-14">
-    <!-- Desktop 5-Column Grid / Mobile Accordion Columns -->
+  <div class="mx-auto max-w-[1296px] px-4 pt-8 pb-10 sm:px-5 md:px-8 md:pt-14">
     <div class="grid grid-cols-1 gap-0 divide-y divide-border-subtle md:grid-cols-12 md:gap-8 md:divide-y-0">
-      <!-- Kolom 1: Mencari produk -->
-      <div class="py-3 md:col-span-2 md:py-0">
-        <details open class="group md:open">
-          <summary class="flex min-h-[40px] cursor-pointer list-none items-center justify-between text-[13px] font-medium text-primary md:cursor-default [&::-webkit-details-marker]:hidden">
-            <span>Mencari produk</span>
-            <span aria-hidden="true" class="text-sm text-muted transition-transform group-open:rotate-45 md:hidden">+</span>
-          </summary>
-          <ul class="mt-2 space-y-1 pb-2 text-[12px] text-secondary md:mt-3.5 md:space-y-2 md:pb-0">
-            <li>
-              <a
-                href="/#search-frame"
-                data-nav-shape-filter="all"
-                class="inline-flex min-h-[32px] items-center transition-colors hover:text-primary"
-              >
-                Kacamata
-              </a>
-            </li>
-            <li>
-              <a
-                href="/#search-frame"
-                data-nav-shape-filter="sunglasses"
-                class="inline-flex min-h-[32px] items-center transition-colors hover:text-primary"
-              >
-                Kacamata hitam
-              </a>
-            </li>
-            <li>
-              <a
-                href="/lensa-dan-layanan"
-                class="inline-flex min-h-[32px] items-center transition-colors hover:text-primary"
-              >
-                Lensa
-              </a>
-            </li>
-            <li>
-              <a
-                href="/#brands"
-                class="inline-flex min-h-[32px] items-center transition-colors hover:text-primary"
-              >
-                Brand populer
-              </a>
-            </li>
-          </ul>
-        </details>
-      </div>
+      {
+        footerColumns.map((col) => (
+          <div class="py-1 md:col-span-2 md:py-0">
+            {/* Desktop Always-Visible Column */}
+            <div class="hidden md:block">
+              <p class="text-[13px] font-medium text-primary">{col.title}</p>
+              <ul class="mt-3.5 space-y-2 text-[12px] text-secondary">
+                {col.links.map((item) => (
+                  <li>
+                    {item.openBooking ? (
+                      <button
+                        type="button"
+                        data-open-booking
+                        class="inline-flex min-h-[32px] cursor-pointer items-center text-left transition-colors hover:text-primary"
+                      >
+                        {item.label}
+                      </button>
+                    ) : (
+                      <a
+                        href={item.href}
+                        data-nav-shape-filter={item.shapeFilter}
+                        target={item.external ? '_blank' : undefined}
+                        rel={item.external ? 'noopener noreferrer' : undefined}
+                        class="inline-flex min-h-[32px] items-center transition-colors hover:text-primary"
+                      >
+                        {item.label}
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-      <!-- Kolom 2: Tentang pembelian & layanan -->
-      <div class="py-3 md:col-span-2 md:py-0">
-        <details open class="group">
-          <summary class="flex min-h-[40px] cursor-pointer list-none items-center justify-between text-[13px] font-medium text-primary md:cursor-default [&::-webkit-details-marker]:hidden">
-            <span>Tentang pembelian</span>
-            <span aria-hidden="true" class="text-sm text-muted transition-transform group-open:rotate-45 md:hidden">+</span>
-          </summary>
-          <ul class="mt-2 space-y-1 pb-2 text-[12px] text-secondary md:mt-3.5 md:space-y-2 md:pb-0">
-            <li>
-              <a
-                href="/lensa-dan-layanan#merek-lensa"
-                class="inline-flex min-h-[32px] items-center transition-colors hover:text-primary"
-              >
-                Garansi konsumen
-              </a>
-            </li>
-            <li>
-              <a
-                href="/#try-on"
-                class="inline-flex min-h-[32px] items-center transition-colors hover:text-primary"
-              >
-                Private &amp; Home Try-On
-              </a>
-            </li>
-            <li>
-              <a
-                href="/lensa-dan-layanan#ganti-lensa"
-                class="inline-flex min-h-[32px] items-center transition-colors hover:text-primary"
-              >
-                Layanan Penggantian Lensa
-              </a>
-            </li>
-            <li>
-              <a
-                href="/lensa-dan-layanan#simulasi-lensa"
-                class="inline-flex min-h-[32px] items-center transition-colors hover:text-primary"
-              >
-                Simulasi Ketipisan Lensa
-              </a>
-            </li>
-          </ul>
-        </details>
-      </div>
-
-      <!-- Kolom 3: Tentang Gerai -->
-      <div class="py-3 md:col-span-2 md:py-0">
-        <details open class="group">
-          <summary class="flex min-h-[40px] cursor-pointer list-none items-center justify-between text-[13px] font-medium text-primary md:cursor-default [&::-webkit-details-marker]:hidden">
-            <span>Tentang {storeConfig.brandName}</span>
-            <span aria-hidden="true" class="text-sm text-muted transition-transform group-open:rotate-45 md:hidden">+</span>
-          </summary>
-          <ul class="mt-2 space-y-1 pb-2 text-[12px] text-secondary md:mt-3.5 md:space-y-2 md:pb-0">
-            <li>
-              <a
-                href="/#shops"
-                class="inline-flex min-h-[32px] items-center transition-colors hover:text-primary"
-              >
-                Mencari Toko
-              </a>
-            </li>
-            <li>
-              <a
-                href="/#services"
-                class="inline-flex min-h-[32px] items-center transition-colors hover:text-primary"
-              >
-                Layanan Gerai
-              </a>
-            </li>
-            <li>
-              <a
-                href="/#information"
-                class="inline-flex min-h-[32px] items-center transition-colors hover:text-primary"
-              >
-                Informasi &amp; Ulasan
-              </a>
-            </li>
-          </ul>
-        </details>
-      </div>
-
-      <!-- Kolom 4: Dukungan -->
-      <div class="py-3 md:col-span-2 md:py-0">
-        <details open class="group">
-          <summary class="flex min-h-[40px] cursor-pointer list-none items-center justify-between text-[13px] font-medium text-primary md:cursor-default [&::-webkit-details-marker]:hidden">
-            <span>Dukungan</span>
-            <span aria-hidden="true" class="text-sm text-muted transition-transform group-open:rotate-45 md:hidden">+</span>
-          </summary>
-          <ul class="mt-2 space-y-1 pb-2 text-[12px] text-secondary md:mt-3.5 md:space-y-2 md:pb-0">
-            <li>
-              <a
-                href="/lensa-dan-layanan#faq"
-                class="inline-flex min-h-[32px] items-center transition-colors hover:text-primary"
-              >
-                FAQ
-              </a>
-            </li>
-            <li>
-              <button
-                type="button"
-                data-open-booking
-                class="inline-flex min-h-[32px] cursor-pointer items-center transition-colors hover:text-primary"
-              >
-                Booking Cek Mata Gratis
-              </button>
-            </li>
-            <li>
-              <a
-                href={replaceLensWaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex min-h-[32px] items-center transition-colors hover:text-primary"
-              >
-                Konsultasi Resep via WA
-              </a>
-            </li>
-          </ul>
-        </details>
-      </div>
+            {/* Mobile Clean Collapsible Accordion */}
+            <details class="group md:hidden">
+              <summary class="flex min-h-[48px] cursor-pointer list-none items-center justify-between text-[13.5px] font-medium text-primary [&::-webkit-details-marker]:hidden">
+                <span>{col.title}</span>
+                <span aria-hidden="true" class="text-base text-muted transition-transform duration-200 group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <ul class="space-y-1 pb-3.5 text-[12.5px] text-secondary">
+                {col.links.map((item) => (
+                  <li>
+                    {item.openBooking ? (
+                      <button
+                        type="button"
+                        data-open-booking
+                        class="inline-flex min-h-[40px] w-full cursor-pointer items-center text-left transition-colors hover:text-primary"
+                      >
+                        {item.label}
+                      </button>
+                    ) : (
+                      <a
+                        href={item.href}
+                        data-nav-shape-filter={item.shapeFilter}
+                        target={item.external ? '_blank' : undefined}
+                        rel={item.external ? 'noopener noreferrer' : undefined}
+                        class="inline-flex min-h-[40px] w-full items-center transition-colors hover:text-primary"
+                      >
+                        {item.label}
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </div>
+        ))
+      }
 
       <!-- Kolom 5: Hubungi Kami & Alamat Gerai -->
       <div class="pt-6 md:col-span-4 md:border-l md:border-border-subtle md:pt-0 md:pl-8">
@@ -225,7 +180,7 @@ const instagramUrl = storeConfig.instagramHandle
     </div>
 
     <!-- Bottom Brand + Copyright Strip -->
-    <div class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-border-subtle pt-6 text-[11px] text-secondary sm:flex-row sm:items-center">
+    <div class="mt-8 flex flex-col items-start justify-between gap-3 border-t border-border-subtle pt-6 text-[11px] text-secondary sm:flex-row sm:items-center md:mt-10">
       <div class="flex items-center gap-2.5">
         <svg width="20" height="11" viewBox="0 0 26 14" fill="none" aria-hidden="true" class="text-primary">
           <rect x="1.5" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="2" />

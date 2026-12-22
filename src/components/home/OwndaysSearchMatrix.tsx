@@ -18,11 +18,11 @@ type MaterialFilter = 'all' | 'acetate' | 'titanium' | 'ultem' | 'metal';
 type ColorFilter = 'all' | 'black' | 'brown' | 'gold' | 'grey' | 'navy' | 'sage' | 'rose';
 type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'lightest';
 
-const SEARCH_TABS: readonly { id: SearchTab; label: string }[] = [
-  { id: 'frames', label: 'Tipe' },
-  { id: 'users', label: 'Ukuran & Wajah' },
-  { id: 'materials', label: 'Bahan' },
-  { id: 'colors', label: 'Warna' },
+const SEARCH_TABS: readonly { id: SearchTab; label: string; mobileLabel: string }[] = [
+  { id: 'frames', label: 'Tipe', mobileLabel: 'Tipe' },
+  { id: 'users', label: 'Ukuran & Wajah', mobileLabel: 'Ukuran' },
+  { id: 'materials', label: 'Bahan', mobileLabel: 'Bahan' },
+  { id: 'colors', label: 'Warna', mobileLabel: 'Warna' },
 ];
 
 const SHAPE_OPTIONS: readonly { id: ShapeFilter; label: string; sub: string }[] = [
@@ -402,11 +402,11 @@ export default function OwndaysSearchMatrix({ frames }: OwndaysSearchMatrixProps
           Mencari kacamata
         </h2>
 
-        {/* Exact OWNDAYS 4-Column Bordered Search Tab Matrix (.p-search__tab) */}
+        {/* 4-Column Single-Row Bordered Search Tab Matrix on Both Mobile & Desktop */}
         <div
           role="tablist"
           aria-label="Filter katalog berdasarkan tipe, ukuran, bahan, atau warna"
-          className="mt-8 grid grid-cols-2 border-t border-l border-[#999999] sm:grid-cols-4 md:mt-10"
+          className="mt-7 grid grid-cols-4 border-t border-l border-[#999999] sm:mt-8 md:mt-10"
         >
           {SEARCH_TABS.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -417,26 +417,27 @@ export default function OwndaysSearchMatrix({ frames }: OwndaysSearchMatrixProps
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative min-h-[48px] cursor-pointer border-r border-b border-[#999999] px-3 py-3 text-center text-[13px] transition-colors ${
+                className={`relative min-h-[46px] cursor-pointer border-r border-b border-[#999999] px-1.5 py-2.5 text-center text-[12px] transition-colors sm:min-h-[48px] sm:px-3 sm:py-3 sm:text-[13px] ${
                   isActive
                     ? 'bg-pure font-medium text-primary after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-primary'
                     : 'bg-surface-alt font-normal text-muted hover:text-primary'
                 }`}
               >
-                {tab.label}
+                <span className="sm:hidden">{tab.mobileLabel}</span>
+                <span className="hidden sm:inline">{tab.label}</span>
               </button>
             );
           })}
         </div>
 
         {/* Tab Panel Content Area */}
-        <div className="border-x border-b border-border-subtle bg-pure px-4 py-6 sm:px-6 md:py-8">
-          {/* TAB 1: TIPE (Wireframe SVG Icon + 2-Line Left-Aligned Copy — Exact OWNDAYS!) */}
+        <div className="border-x border-b border-border-subtle bg-pure px-3.5 py-5 sm:px-6 sm:py-6 md:py-8">
+          {/* TAB 1: TIPE */}
           {activeTab === 'frames' && (
             <div
               role="group"
               aria-label="Pilih tipe bentuk bingkai"
-              className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
+              className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5"
             >
               {SHAPE_OPTIONS.map((opt) => {
                 const isSelected = activeShape === opt.id;
@@ -446,7 +447,7 @@ export default function OwndaysSearchMatrix({ frames }: OwndaysSearchMatrixProps
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => setActiveShape(opt.id)}
-                    className={`flex min-h-[68px] cursor-pointer items-center gap-3 border px-3.5 py-3 text-left transition-all ${
+                    className={`flex min-h-[68px] cursor-pointer flex-col items-start justify-center gap-1.5 border px-3 py-2.5 text-left transition-all sm:flex-row sm:items-center sm:justify-start sm:gap-3 sm:px-3.5 sm:py-3 ${
                       isSelected
                         ? 'border-primary bg-surface text-primary'
                         : 'border-border-subtle bg-pure text-primary hover:border-primary/60 hover:bg-surface-alt'
@@ -455,11 +456,11 @@ export default function OwndaysSearchMatrix({ frames }: OwndaysSearchMatrixProps
                     <span className="shrink-0 text-primary">
                       <FrameSilhouetteSvg shape={opt.id} />
                     </span>
-                    <span className="min-w-0">
-                      <span className="block truncate text-[13px] font-medium text-primary">
+                    <span className="min-w-0 w-full">
+                      <span className="block truncate text-[12.5px] font-medium text-primary sm:text-[13px]">
                         {opt.label}
                       </span>
-                      <span className="block truncate text-[11px] text-secondary">{opt.sub}</span>
+                      <span className="block truncate text-[10.5px] text-secondary sm:text-[11px]">{opt.sub}</span>
                     </span>
                   </button>
                 );
@@ -678,7 +679,7 @@ export default function OwndaysSearchMatrix({ frames }: OwndaysSearchMatrixProps
             </button>
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid grid-cols-2 gap-x-3.5 gap-y-7 sm:mt-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
             {filteredFrames.map((frame) => {
               const activeVariantId = selectedVariantByFrame[frame.id] ?? frame.variants[0]?.id;
               const activeVariant =
@@ -690,7 +691,7 @@ export default function OwndaysSearchMatrix({ frames }: OwndaysSearchMatrixProps
                   {/* Product Studio + Model Hover Container */}
                   <div className="relative aspect-[4/3] overflow-hidden bg-surface-alt">
                     {frame.badge && (
-                      <span className="absolute top-3 left-3 z-10 bg-primary px-2.5 py-1 text-[10px] font-medium tracking-[0.1em] text-white uppercase">
+                      <span className="absolute top-2 left-2 z-10 bg-primary px-2 py-0.5 text-[9px] font-medium tracking-[0.08em] text-white uppercase sm:top-3 sm:left-3 sm:px-2.5 sm:py-1 sm:text-[10px]">
                         {frame.badge}
                       </span>
                     )}
@@ -725,27 +726,27 @@ export default function OwndaysSearchMatrix({ frames }: OwndaysSearchMatrixProps
                       type="button"
                       onClick={() => setQuickViewFrameId(frame.id)}
                       aria-label={`Pratinjau cepat ${frame.brand} ${frame.modelName}`}
-                      className="absolute right-3 bottom-3 z-20 inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-border-subtle bg-pure/95 px-3.5 py-1.5 text-[11px] font-medium text-primary shadow-sm transition-all hover:border-primary hover:bg-primary hover:text-white md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100"
+                      className="absolute right-2 bottom-2 z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border-subtle bg-pure/95 text-primary shadow-sm transition-all hover:border-primary hover:bg-primary hover:text-white sm:right-3 sm:bottom-3 sm:h-auto sm:min-h-[40px] sm:w-auto sm:gap-1.5 sm:px-3.5 sm:py-1.5 sm:text-[11px] sm:font-medium md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100"
                     >
                       <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Lihat Cepat</span>
+                      <span className="hidden sm:inline">Lihat Cepat</span>
                     </button>
                   </div>
 
                   {/* Product Card Meta */}
-                  <div className="mt-4 flex flex-1 flex-col justify-between space-y-3">
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="text-[11px] font-medium tracking-[0.12em] text-muted uppercase">
+                  <div className="mt-3 flex flex-1 flex-col justify-between space-y-2 sm:mt-4 sm:space-y-3">
+                    <div className="space-y-1.5 sm:space-y-2">
+                      <div className="flex items-center justify-between gap-1.5 sm:gap-2">
+                        <p className="truncate text-[10px] font-medium tracking-[0.1em] text-muted uppercase sm:text-[11px] sm:tracking-[0.12em]">
                           {frame.brand}
                         </p>
-                        <span className="price-tabular text-[11px] text-secondary">
+                        <span className="price-tabular hidden text-[11px] text-secondary sm:inline">
                           {frame.dimensions.lensWidthMm}□{frame.dimensions.bridgeMm} ·{' '}
                           {frame.dimensions.weightGrams}g
                         </span>
                       </div>
 
-                      <h3 className="text-[15px] font-medium text-primary">
+                      <h3 className="line-clamp-2 text-[13px] font-medium leading-snug text-primary sm:line-clamp-1 sm:text-[15px]">
                         <a
                           href={`/koleksi/${frame.slug}`}
                           className="transition-opacity hover:opacity-65"
@@ -755,11 +756,11 @@ export default function OwndaysSearchMatrix({ frames }: OwndaysSearchMatrixProps
                       </h3>
 
                       {/* Color Swatch Selector */}
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center justify-between gap-1 sm:gap-2">
                         <div
                           role="group"
                           aria-label={`Varian warna ${frame.brand} ${frame.modelName}`}
-                          className="flex items-center"
+                          className="-ml-1.5 flex items-center"
                         >
                           {frame.variants.map((variant) => {
                             const isSelected = variant.id === activeVariant.id;
@@ -775,11 +776,11 @@ export default function OwndaysSearchMatrix({ frames }: OwndaysSearchMatrixProps
                                 }
                                 aria-label={`Pilih warna ${variant.name}`}
                                 aria-pressed={isSelected}
-                                className="inline-flex h-10 w-9 cursor-pointer items-center justify-center rounded-full"
+                                className="inline-flex h-10 w-8 cursor-pointer items-center justify-center rounded-full sm:w-9"
                               >
                                 <span
                                   style={{ backgroundColor: variant.hex }}
-                                  className={`block h-3.5 w-3.5 rounded-full border border-black/20 ${
+                                  className={`block h-3 w-3 rounded-full border border-black/20 sm:h-3.5 sm:w-3.5 ${
                                     isSelected
                                       ? 'ring-2 ring-primary ring-offset-2 ring-offset-pure'
                                       : ''
@@ -789,22 +790,24 @@ export default function OwndaysSearchMatrix({ frames }: OwndaysSearchMatrixProps
                             );
                           })}
                         </div>
-                        <span className="truncate text-[11px] text-secondary">
+                        <span className="hidden truncate text-[11px] text-secondary sm:inline">
                           {activeVariant.name}
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex items-baseline justify-between border-t border-border-subtle pt-3">
-                      <div>
-                        <span className="price-tabular text-[16px] font-semibold text-primary">
+                    <div className="flex items-baseline justify-between border-t border-border-subtle pt-2.5 sm:pt-3">
+                      <div className="min-w-0">
+                        <span className="price-tabular block text-[14px] font-semibold text-primary sm:inline sm:text-[16px]">
                           {formatRupiah(frame.basePrice)}
                         </span>
-                        <span className="ml-1.5 text-[11px] text-secondary">Frame saja</span>
+                        <span className="hidden text-[11px] text-secondary sm:ml-1.5 sm:inline">
+                          Frame saja
+                        </span>
                       </div>
                       <a
                         href={`/koleksi/${frame.slug}`}
-                        className="inline-flex min-h-[36px] items-center gap-1 text-xs font-medium text-primary hover:underline underline-offset-4"
+                        className="inline-flex min-h-[36px] shrink-0 items-center gap-0.5 text-[11px] font-medium text-primary hover:underline underline-offset-4 sm:gap-1 sm:text-xs"
                       >
                         <span>Detail</span>
                         <span aria-hidden="true">›</span>

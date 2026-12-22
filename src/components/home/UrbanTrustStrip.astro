@@ -2,12 +2,36 @@
 import { storeConfig } from '../../data/store';
 ---
 
-<div class="border-y border-border-subtle bg-surface-cool px-5 py-3.5 text-center">
-  <div class="mx-auto flex max-w-[1152px] flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[12px] text-primary sm:text-[12.5px]">
+<!-- Mobile-Only Signature Compact Value Card (Exact Mobile Architectural Strip: Text Left + Bold Rp0 Right) -->
+<div class="border-y border-border-subtle bg-surface-cool px-4 py-3.5 md:hidden">
+  <a
+    href="/lensa-dan-layanan"
+    class="mx-auto flex max-w-[540px] items-center justify-between gap-3 text-left"
+  >
+    <div class="min-w-0 space-y-0.5">
+      <p class="text-[12.5px] font-semibold leading-snug text-primary">
+        Cek Mata Presisi Gratis Tanpa Syarat
+      </p>
+      <p class="text-[11px] leading-snug text-secondary">
+        Paket lensa transparan mulai +Rp150.000 · Garansi adaptasi 14 hari
+      </p>
+    </div>
+    <div class="flex shrink-0 items-center gap-1.5 pl-2">
+      <span class="price-tabular text-[22px] font-semibold leading-none text-primary">
+        <small class="mr-0.5 text-[11px] font-normal">Rp</small>0
+      </span>
+      <span aria-hidden="true" class="text-sm text-secondary">›</span>
+    </div>
+  </a>
+</div>
+
+<!-- Desktop Urban Hospitality Value Strip (100% Untouched) -->
+<div class="hidden border-y border-border-subtle bg-surface-cool px-5 py-3.5 text-center md:block">
+  <div class="mx-auto flex max-w-[1152px] flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[12.5px] text-primary">
     <span class="font-medium">Gratis Pemeriksaan Mata Presisi</span>
-    <span aria-hidden="true" class="hidden text-border-mid sm:inline">·</span>
+    <span aria-hidden="true" class="text-border-mid">·</span>
     <span class="font-medium">Garansi Adaptasi Resep 14 Hari</span>
-    <span aria-hidden="true" class="hidden text-border-mid sm:inline">·</span>
+    <span aria-hidden="true" class="text-border-mid">·</span>
     <span class="text-secondary">Pembayaran Cashless QRIS &amp; Kartu di Gerai {storeConfig.cityArea}</span>
     <a
       href="/lensa-dan-layanan"
