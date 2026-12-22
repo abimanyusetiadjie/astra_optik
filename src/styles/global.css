@@ -1,22 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  /* Color Palette — 70% OWNDAYS Monochrome Precision × 20% Saturdays Editorial × 10% Melawai Trust */
+  /* Color Palette — Exact OWNDAYS Japanese Minimalist Monochrome System */
   --color-canvas: #FFFFFF;
   --color-surface: #F4F4F4;
-  --color-surface-alt: #FAFAFA;
+  --color-surface-alt: #F7F7F7;
+  --color-surface-mid: #E3E3E3;
   --color-pure: #FFFFFF;
   --color-ink-dark: #111111;
   --color-primary: #111111;
   --color-secondary: #666666;
+  --color-muted: #999999;
   --color-accent-primary: #000000;
-  --color-accent-hover: #262626;
+  --color-accent-hover: #2B2B2B;
   --color-accent-warm: #8B6B43;
   --color-border-subtle: #E5E5E5;
+  --color-border-mid: #CCCCCC;
   --color-whatsapp: #15803D;
 
   --font-serif: "DM Serif Display", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 :root {
@@ -24,19 +27,22 @@
 
   --bg-canvas: #FFFFFF;
   --bg-surface: #F4F4F4;
-  --bg-surface-alt: #FAFAFA;
+  --bg-surface-alt: #F7F7F7;
+  --bg-surface-mid: #E3E3E3;
   --bg-pure: #FFFFFF;
   --bg-dark: #111111;
   --text-primary: #111111;
   --text-secondary: #666666;
+  --text-muted: #999999;
   --accent-primary: #000000;
-  --accent-hover: #262626;
+  --accent-hover: #2B2B2B;
   --accent-warm: #8B6B43;
   --border-subtle: #E5E5E5;
+  --border-mid: #CCCCCC;
   --whatsapp-green: #15803D;
 
   --font-serif: "DM Serif Display", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 @layer base {
@@ -45,6 +51,7 @@
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     font-family: var(--font-sans);
+    letter-spacing: 0.01em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -53,7 +60,7 @@
     margin: 0;
     background-color: var(--bg-canvas);
     color: var(--text-primary);
-    font-size: 1rem;
+    font-size: 0.9375rem;
     line-height: 1.6;
     overflow-x: clip;
   }
@@ -61,13 +68,13 @@
   h1,
   h2 {
     color: var(--text-primary);
-    letter-spacing: -0.025em;
+    letter-spacing: 0.02em;
   }
 
   h3 {
     font-family: var(--font-sans);
     color: var(--text-primary);
-    font-weight: 700;
+    font-weight: 500;
   }
 
   ::selection {
@@ -85,11 +92,19 @@
   }
 }
 
+/* Signature OWNDAYS Centered Section Title (Light Grotesque) */
+.ow-section-title {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
 .eyebrow-label {
   font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-secondary);
 }
@@ -99,13 +114,58 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Signature OWNDAYS Rounded Pill Primary CTA (.c-btn--primary .c-btn--rd) */
+.ow-btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  border-radius: 9999px;
+  border: 1px solid #000000;
+  background-color: #000000;
+  color: #FFFFFF;
+  padding: 0.75rem 2rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: background-color 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.ow-btn-pill:hover {
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+.ow-btn-pill-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  border-radius: 9999px;
+  border: 1px solid #000000;
+  background-color: #FFFFFF;
+  color: #000000;
+  padding: 0.75rem 2rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.ow-btn-pill-outline:hover {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
 /* Smooth Scroll-Reveal Micro-Motion (Zero External Libraries) */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(16px);
   transition:
-    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
@@ -114,50 +174,17 @@
   transform: translateY(0);
 }
 
-/* Hero Progress Bar & Subtle Ken Burns Motion */
-@keyframes heroProgressFill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+/* Clean Scrollbar Hide for Horizontal Ranking/Carousel Tracks */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-.hero-progress-bar {
-  transform-origin: left center;
-  animation: heroProgressFill 6500ms linear forwards;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-.hero-progress-paused {
-  animation-play-state: paused;
-}
-
-@keyframes subtlePulseRing {
-  0% {
-    transform: scale(1);
-    opacity: 0.75;
-  }
-  70% {
-    transform: scale(1.9);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.9);
-    opacity: 0;
-  }
-}
-
-.hotspot-pulse::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 9999px;
-  border: 1.5px solid #ffffff;
-  animation: subtlePulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-/* Custom Crisp Range Slider for OWNDAYS Minus Thickness Simulator */
+/* Custom Crisp Range Slider for Minus Thickness Simulator */
 input[type="range"].owndays-range {
   -webkit-appearance: none;
   appearance: none;
@@ -199,9 +226,5 @@ input[type="range"].owndays-range::-moz-range-thumb {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
-  }
-  .hero-progress-bar,
-  .hotspot-pulse::after {
-    animation: none !important;
   }
 }

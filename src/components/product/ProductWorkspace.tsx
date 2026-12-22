@@ -113,6 +113,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                   alt={activeGalleryItem.alt}
                   width="900"
                   height="675"
+                  loading="lazy"
                   decoding="async"
                   className={`h-full w-full object-cover ${
                     activeGalleryItem.isModelShot ? 'object-top' : 'object-center'
@@ -203,7 +204,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                   </span>
                 </div>
 
-                <h1 className="font-sans text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] text-primary sm:text-[36px]">
+                <h1 className="ow-section-title text-[26px] leading-[1.18] sm:text-[34px]">
                   {frame.modelName}
                 </h1>
                 <p className="text-[15px] leading-relaxed text-secondary">
@@ -398,15 +399,15 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                   </div>
                 </dl>
 
-                {/* 2 Tombol Aksi Konversi WhatsApp */}
+                {/* 2 Tombol Aksi Konversi WhatsApp (OWNDAYS Pill Buttons) */}
                 <div className="space-y-2.5 pt-2">
                   <a
                     href={orderUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[50px] w-full items-center justify-center gap-2.5 bg-accent-primary px-6 py-3 text-xs font-bold tracking-[0.1em] text-white uppercase transition-colors hover:bg-accent-hover"
+                    className="ow-btn-pill w-full !min-h-[50px]"
                   >
-                    <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
+                    <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
                     <span>Pesan / Tanya Resep via WhatsApp</span>
                   </a>
 
@@ -414,9 +415,9 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                     href={tryInStoreUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 border border-primary bg-pure px-6 py-3 text-xs font-bold tracking-[0.08em] text-primary uppercase transition-colors hover:bg-surface"
+                    className="ow-btn-pill-outline w-full !min-h-[48px]"
                   >
-                    <Store className="h-4 w-4 shrink-0 text-primary" strokeWidth={1.8} aria-hidden="true" />
+                    <Store className="h-4 w-4 shrink-0" strokeWidth={1.7} aria-hidden="true" />
                     <span>Coba Langsung di Toko (Reservasi)</span>
                   </a>
                 </div>
@@ -454,9 +455,9 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
             href={orderUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 whitespace-nowrap bg-accent-primary px-4 py-2.5 text-xs font-bold tracking-[0.06em] text-white uppercase transition-colors hover:bg-accent-hover"
+            className="ow-btn-pill !min-h-[44px] shrink-0 whitespace-nowrap !px-4 !py-2 !text-xs"
           >
-            <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
+            <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
             <span>Tanya via WA</span>
           </a>
         </div>

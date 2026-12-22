@@ -1,142 +1,95 @@
 ---
-import { curatedFrames } from '../../data/frames';
 import { upgradeLensPackages } from '../../data/lenses';
-import { formatAddonRupiah, formatRupiah } from '../../lib/format';
+import { formatAddonRupiah } from '../../lib/format';
 import LensSimulator from './LensSimulator';
-
-const minFrame = Math.min(...curatedFrames.map((f) => f.basePrice));
-const minLens = Math.min(...upgradeLensPackages.map((l) => l.addonPrice));
-const maxLens = Math.max(...upgradeLensPackages.map((l) => l.addonPrice));
 ---
 
 <section
-  id="paket-lensa"
-  class="scroll-mt-20 border-y border-border-subtle bg-surface py-16 md:py-24"
+  id="lensa"
+  aria-labelledby="lens-packages-heading"
+  class="scroll-mt-20 border-t border-border-subtle bg-surface-alt py-16 md:py-24"
 >
-  <div class="mx-auto max-w-7xl px-5 md:px-8">
-    <!-- Header Seksi -->
-    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-      <div class="max-w-xl space-y-2">
-        <p class="eyebrow-label">SIMPLE PRICING SYSTEM</p>
-        <h2 class="font-sans text-2xl font-extrabold tracking-[-0.025em] text-primary md:text-[34px]">
-          Sistem Harga Lensa Sederhana &amp; Transparan
-        </h2>
-        <p class="text-[15px] leading-relaxed text-secondary">
-          Tidak ada tebak-tebakan harga di kasir. Semua paket sudah termasuk pemeriksaan mata
-          gratis, pemasangan presisi, dan kartu garansi resmi pabrikan.
-        </p>
-      </div>
-
-      <a
-        href="/lensa-dan-layanan"
-        class="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 text-xs font-bold tracking-[0.08em] text-primary uppercase underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
+  <div data-reveal class="mx-auto max-w-[1152px] px-5 md:px-8">
+    <div class="mx-auto max-w-2xl space-y-3 text-center">
+      <h2
+        id="lens-packages-heading"
+        class="ow-section-title text-[24px] md:text-[30px]"
       >
-        <span>Panduan Lengkap &amp; Ganti Lensa</span>
-        <span aria-hidden="true">→</span>
-      </a>
+        Panduan &amp; Harga Paket Lensa
+      </h2>
+      <p class="text-[14px] leading-relaxed text-secondary">
+        Sistem harga terbuka tanpa biaya pemasangan tersembunyi — cukup tambahkan harga paket lensa
+        pilihan Anda ke harga frame, atau pasang di frame lama Anda.
+      </p>
     </div>
 
-    <!-- OWNDAYS Signature Simple Pricing Formula Banner -->
-    <div class="mt-9 grid grid-cols-1 divide-y divide-border-subtle border border-primary bg-pure md:grid-cols-3 md:divide-x md:divide-y-0">
-      <div class="p-5 sm:p-6">
-        <p class="price-tabular text-[11px] font-bold tracking-[0.14em] text-secondary uppercase">
-          LANGKAH 01 · PILIH FRAME
-        </p>
-        <p class="price-tabular mt-1.5 text-xl font-extrabold text-primary">
-          Mulai {formatRupiah(minFrame)}
-        </p>
-        <p class="mt-1 text-xs leading-relaxed text-secondary">
-          Harga tertera langsung di setiap kartu frame, 100% multi-brand original.
-        </p>
+    <!-- Simple Pricing 3-Step Formula Bar -->
+    <div class="mt-8 grid grid-cols-1 border border-border-subtle bg-pure text-center md:grid-cols-3 md:divide-x md:divide-border-subtle">
+      <div class="px-5 py-4">
+        <p class="text-[11px] font-medium tracking-[0.1em] text-muted uppercase">Langkah 01</p>
+        <p class="mt-1 text-sm font-medium text-primary">Pilih Frame Multi-Brand / Frame Lama</p>
       </div>
-
-      <div class="p-5 sm:p-6">
-        <p class="price-tabular text-[11px] font-bold tracking-[0.14em] text-secondary uppercase">
-          LANGKAH 02 · PILIH LAPISAN LENSA
-        </p>
-        <p class="price-tabular mt-1.5 text-xl font-extrabold text-primary">
-          +{formatRupiah(minLens)} s/d +{formatRupiah(maxLens)}
-        </p>
-        <p class="mt-1 text-xs leading-relaxed text-secondary">
-          Pilih CRMC, Blueray, Bluechromic, atau High-Index 1.67 sesuai kebutuhan.
-        </p>
+      <div class="border-t border-border-subtle px-5 py-4 md:border-t-0">
+        <p class="text-[11px] font-medium tracking-[0.1em] text-muted uppercase">Langkah 02</p>
+        <p class="mt-1 text-sm font-medium text-primary">Pilih Lapisan Lensa (Mulai +Rp150.000)</p>
       </div>
-
-      <div class="bg-ink-dark p-5 text-white sm:p-6">
-        <p class="price-tabular text-[11px] font-bold tracking-[0.14em] text-neutral-300 uppercase">
-          HASIL · TOTAL JUJUR DI AWAL
-        </p>
-        <p class="mt-1.5 text-xl font-extrabold text-white">
-          Tanpa Biaya Tersembunyi
-        </p>
-        <p class="mt-1 text-xs leading-relaxed text-neutral-300">
-          Sudah termasuk cek mata gratis, fitting gagang, &amp; garansi adaptasi 14 hari.
-        </p>
+      <div class="border-t border-border-subtle px-5 py-4 md:border-t-0">
+        <p class="text-[11px] font-medium tracking-[0.1em] text-muted uppercase">Langkah 03</p>
+        <p class="mt-1 text-sm font-medium text-primary">Gratis Cek Mata Presisi &amp; Pasang Rapi</p>
       </div>
     </div>
 
-    <!-- 4 Kartu Paket Lensa (Monochrome Precision) -->
-    <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <!-- 4 Paket Lensa -->
+    <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {
         upgradeLensPackages.map((pkg) => {
           const isPopular = pkg.id === 'blueray';
           return (
             <article
               class:list={[
-                'flex flex-col justify-between border bg-pure p-6',
+                'flex flex-col justify-between border bg-pure p-6 transition-colors hover:border-primary/60',
                 isPopular ? 'border-primary border-t-[3px]' : 'border-border-subtle',
               ]}
             >
-              <div class="space-y-4">
-                <div class="space-y-1.5">
-                  <p
-                    class:list={[
-                      'text-[10px] font-bold tracking-[0.14em] uppercase',
-                      isPopular ? 'text-primary' : 'text-secondary',
-                    ]}
-                  >
-                    {pkg.shortTag}
-                  </p>
-                  <h3 class="text-[18px] font-bold leading-snug text-primary">{pkg.name}</h3>
-                </div>
+              <div class="space-y-3.5">
+                <p class="text-[10.5px] font-medium tracking-[0.12em] text-muted uppercase">
+                  {pkg.shortTag}
+                </p>
+                <h3 class="text-[16px] font-medium leading-snug text-primary">{pkg.name}</h3>
+                <p class="price-tabular text-[22px] font-semibold text-primary">
+                  {formatAddonRupiah(pkg.addonPrice)}
+                </p>
+                <p class="text-xs leading-relaxed text-secondary">{pkg.summary}</p>
 
-                <div class="border-y border-border-subtle py-3.5">
-                  <p class="text-[10px] font-bold tracking-[0.1em] text-secondary uppercase">
-                    Biaya Tambah Mulai
-                  </p>
-                  <p class="price-tabular mt-0.5 text-2xl font-extrabold text-primary">
-                    {formatAddonRupiah(pkg.addonPrice)}
-                  </p>
-                </div>
-
-                <p class="text-sm leading-relaxed text-secondary">{pkg.summary}</p>
-
-                <ul class="space-y-2 pt-1 text-xs leading-relaxed text-secondary">
+                <ul class="space-y-1.5 border-t border-border-subtle pt-3.5 text-xs text-primary">
                   {pkg.features.slice(0, 3).map((feature) => (
                     <li class="flex items-start gap-2">
-                      <span
-                        aria-hidden="true"
-                        class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
-                      />
+                      <span aria-hidden="true" class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" />
                       <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div class="mt-6 border-t border-border-subtle pt-4">
-                <p class="text-[10px] font-bold tracking-[0.1em] text-primary uppercase">
-                  Ideal untuk
+              {pkg.prescriptionLimit && (
+                <p class="price-tabular mt-5 border-t border-border-subtle pt-3 text-[11px] text-secondary">
+                  Batas standar: {pkg.prescriptionLimit}
                 </p>
-                <p class="mt-1 text-xs leading-relaxed text-secondary">{pkg.idealFor}</p>
-              </div>
+              )}
             </article>
           );
         })
       }
     </div>
 
-    <!-- Simulasi Lensa Interaktif Ringan -->
+    <!-- Interactive Minus Thickness & Light Reaction Lab -->
     <LensSimulator client:visible />
+
+    <div class="mt-10 flex justify-center">
+      <a href="/lensa-dan-layanan" class="ow-btn-pill min-w-[260px]">
+        <span>Bandingkan Lengkap &amp; Ganti Lensa</span>
+        <span aria-hidden="true">›</span>
+      </a>
+    </div>
   </div>
 </section>

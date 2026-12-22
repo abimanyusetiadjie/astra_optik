@@ -303,9 +303,9 @@ export default function BookingModal() {
           <div className="space-y-3 border-t border-border-subtle pt-5">
             <button
               type="submit"
-              className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2.5 bg-accent-primary px-5 py-3 text-xs font-bold tracking-[0.08em] text-white uppercase transition-colors hover:bg-accent-hover"
+              className="ow-btn-pill w-full cursor-pointer"
             >
-              <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
+              <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
               <span>Konfirmasi Jadwal via WhatsApp</span>
             </button>
 

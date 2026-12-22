@@ -1,0 +1,58 @@
+---
+import { storeConfig } from '../../data/store';
+---
+
+<!-- Full-Width Editorial Closing Visual Section -->
+<section
+  id="care-promise"
+  aria-labelledby="care-promise-heading"
+  class="relative overflow-hidden bg-ink-dark text-white"
+>
+  <div class="relative mx-auto min-h-[380px] max-w-[1440px] md:min-h-[440px]">
+    <img
+      src="/images/hero/store-experience.webp"
+      alt={`Ruang pemeriksaan mata dan pelayanan optometris di ${storeConfig.brandName}`}
+      width="1000"
+      height="800"
+      loading="lazy"
+      decoding="async"
+      class="absolute inset-0 h-full w-full object-cover object-center opacity-50"
+    />
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 bg-gradient-to-r from-black/82 via-black/58 to-black/25"
+    />
+
+    <div
+      data-reveal
+      class="relative z-10 mx-auto flex min-h-[380px] max-w-[1152px] items-center px-5 py-16 md:min-h-[440px] md:px-8"
+    >
+      <div class="max-w-lg space-y-4">
+        <p class="text-[11px] font-medium tracking-[0.2em] text-white/75 uppercase">
+          OPTICAL CARE PROMISE
+        </p>
+        <h2
+          id="care-promise-heading"
+          class="font-sans text-[28px] font-light leading-tight tracking-[0.03em] text-white md:text-[36px]"
+        >
+          Berbagi penglihatan jernih setiap hari.
+        </h2>
+        <p class="text-[13.5px] font-light leading-[1.8] text-white/85">
+          Di {storeConfig.brandName}, kami percaya setiap orang berhak atas pemeriksaan mata yang
+          jujur, rekomendasi lensa tanpa tekanan upselling, serta perawatan penyetelan dan cuci
+          ultrasonik gratis seumur hidup di gerai {storeConfig.cityArea}.
+        </p>
+        <div class="pt-3">
+          <button
+            type="button"
+            data-open-booking
+            class="inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-full border border-white bg-transparent px-7 py-2.5 text-[13px] font-normal tracking-[0.04em] text-white transition-colors hover:bg-white hover:text-primary"
+          >
+            <span>Jadwalkan Pemeriksaan Mata Gratis</span>
+            <span aria-hidden="true" class="ml-1.5">›</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

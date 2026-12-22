@@ -1,0 +1,126 @@
+---
+import { storeConfig } from '../../data/store';
+
+interface InfoItem {
+  id: string;
+  date: string;
+  category: string;
+  title: string;
+  image: string;
+  href: string;
+  bookingPurpose?: string;
+}
+
+const infoItems: readonly InfoItem[] = [
+  {
+    id: 'info-cek-mata',
+    date: '2026.04.10',
+    category: 'Layanan Gerai',
+    title: `Pemeriksaan mata refraksi objektif & subjektif gratis tanpa syarat di gerai ${storeConfig.cityArea}`,
+    image: '/images/hero/store-experience.webp',
+    href: '#shops',
+    bookingPurpose: 'Cek Mata & Cari Frame',
+  },
+  {
+    id: 'info-ganti-lensa',
+    date: '2026.03.22',
+    category: 'Layanan Lensa',
+    title: 'Layanan ganti lensa memakai frame lama kesayangan — cukup bayar paket lensa tanpa ongkos pasang',
+    image: '/images/categories/cat-ganti-lensa.webp',
+    href: '/lensa-dan-layanan#ganti-lensa',
+  },
+  {
+    id: 'info-garansi',
+    date: '2026.02.18',
+    category: 'Garansi Resmi',
+    title: 'Garansi adaptasi resep 14 hari & kartu garansi keaslian resmi Essilor, Hoya, dan ZEISS',
+    image: '/images/categories/cat-lens.webp',
+    href: '/lensa-dan-layanan#merek-lensa',
+  },
+  {
+    id: 'info-perawatan',
+    date: '2026.01.12',
+    category: 'Perawatan Gratis',
+    title: 'Gratis cuci mesin ultrasonik, penggantian nosepad standar, dan stel gagang seumur hidup',
+    image: '/images/frames/moscot-lemtosh-optical-black-detail.webp',
+    href: '/lensa-dan-layanan#faq',
+  },
+];
+---
+
+<!-- "Information" Dated Grid (ratio 159:91) -->
+<section
+  id="information"
+  aria-labelledby="information-heading"
+  class="scroll-mt-20 border-t border-border-subtle bg-canvas py-16 md:py-24"
+>
+  <div data-reveal class="mx-auto max-w-[1152px] px-5 md:px-8">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 id="information-heading" class="ow-section-title text-[24px] md:text-[30px]">
+        Information
+      </h2>
+      <a
+        href="/lensa-dan-layanan#faq"
+        class="inline-flex min-h-[40px] items-center gap-1 text-xs font-medium text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary sm:text-[13px]"
+      >
+        <span>Daftar layanan &amp; FAQ</span>
+        <span aria-hidden="true">›</span>
+      </a>
+    </div>
+
+    <ul class="mt-8 grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        infoItems.map((item) => (
+          <li>
+            {item.bookingPurpose ? (
+              <button
+                type="button"
+                data-open-booking
+                data-booking-purpose={item.bookingPurpose}
+                class="group block w-full cursor-pointer text-left"
+              >
+                <div class="aspect-[159/91] overflow-hidden bg-surface-alt">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    width="480"
+                    height="275"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <p class="price-tabular mt-3 text-[11.5px] text-secondary">
+                  {item.date} <span class="mx-1 text-border-mid">|</span> {item.category}
+                </p>
+                <h3 class="mt-1.5 text-[13.5px] font-normal leading-[1.65] text-primary transition-opacity group-hover:opacity-65">
+                  {item.title}
+                </h3>
+              </button>
+            ) : (
+              <a href={item.href} class="group block">
+                <div class="aspect-[159/91] overflow-hidden bg-surface-alt">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    width="480"
+                    height="275"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <p class="price-tabular mt-3 text-[11.5px] text-secondary">
+                  {item.date} <span class="mx-1 text-border-mid">|</span> {item.category}
+                </p>
+                <h3 class="mt-1.5 text-[13.5px] font-normal leading-[1.65] text-primary transition-opacity group-hover:opacity-65">
+                  {item.title}
+                </h3>
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

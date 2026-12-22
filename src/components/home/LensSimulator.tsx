@@ -268,7 +268,7 @@ export default function LensSimulator() {
       <div className="flex flex-col justify-between gap-5 border-b border-border-subtle pb-6 lg:flex-row lg:items-end">
         <div className="max-w-xl space-y-1.5">
           <p className="eyebrow-label">INTERACTIVE LENS LAB</p>
-          <h3 className="font-sans text-xl font-extrabold leading-snug text-primary md:text-2xl">
+          <h3 className="ow-section-title text-xl leading-snug md:text-2xl">
             Simulasi Ketipisan Minus &amp; Reaksi Cahaya
           </h3>
           <p className="text-sm leading-relaxed text-secondary">
@@ -282,7 +282,7 @@ export default function LensSimulator() {
             role="tab"
             aria-selected={activeTab === 'thickness'}
             onClick={() => setActiveTab('thickness')}
-            className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2 border px-4 py-2 text-xs font-bold tracking-[0.06em] uppercase transition-colors ${
+            className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
               activeTab === 'thickness'
                 ? 'border-primary bg-primary text-white'
                 : 'border-border-subtle bg-pure text-primary hover:border-primary'
@@ -297,7 +297,7 @@ export default function LensSimulator() {
             role="tab"
             aria-selected={activeTab === 'coating'}
             onClick={() => setActiveTab('coating')}
-            className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2 border px-4 py-2 text-xs font-bold tracking-[0.06em] uppercase transition-colors ${
+            className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
               activeTab === 'coating'
                 ? 'border-primary bg-primary text-white'
                 : 'border-border-subtle bg-pure text-primary hover:border-primary'

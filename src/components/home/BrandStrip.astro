@@ -1,32 +1,98 @@
 ---
 import { brandPartners } from '../../data/content';
+import { sortedCuratedFrames } from '../../data/frames';
+import { storeConfig } from '../../data/store';
+
+const lensPartners = brandPartners.filter((b) => b.category === 'lens');
 ---
 
+<!-- "Brand populer" 3x2 Visual Brand Grid -->
 <section
-  aria-label="Merek frame dan lensa resmi"
-  class="border-y border-border-subtle bg-surface py-10 md:py-12"
+  id="brands"
+  aria-labelledby="popular-brands-heading"
+  class="scroll-mt-20 border-t border-border-subtle bg-canvas py-16 md:py-24"
 >
-  <div class="mx-auto max-w-7xl px-5 md:px-8">
-    <p class="eyebrow-label text-center">
-      Dealer Resmi Merek Frame &amp; Lensa Original Pilihan
-    </p>
+  <div data-reveal class="mx-auto max-w-[1152px] px-5 md:px-8">
+    <h2
+      id="popular-brands-heading"
+      class="ow-section-title text-center text-[24px] md:text-[30px]"
+    >
+      Brand populer
+    </h2>
 
-    <ul class="mt-7 grid grid-cols-2 items-center gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
+    <!-- 3x2 Visual Brand Tiles (Clicking filters or opens flagship frame) -->
+    <ul class="mt-9 grid grid-cols-2 gap-4 sm:gap-5 md:mt-11 md:grid-cols-3">
       {
-        brandPartners.map((partner) => (
-          <li class="flex items-center justify-center">
-            <img
-              src={partner.logoSvgPath}
-              alt={`${partner.name} — ${partner.category === 'lens' ? 'Lensa Resmi' : 'Frame Original'}`}
-              width="150"
-              height="40"
-              loading="lazy"
-              decoding="async"
-              class="h-8 w-auto max-w-[136px] object-contain opacity-80 transition-opacity duration-200 hover:opacity-100 md:h-9"
-            />
-          </li>
-        ))
+        sortedCuratedFrames.map((frame) => {
+          const heroImg = frame.variants[0]?.angleImage ?? frame.variants[0]?.frontImage;
+          return (
+            <li>
+              <a
+                href={`#search-frame`}
+                data-nav-brand-filter={frame.brand}
+                class="group relative block aspect-[16/10] overflow-hidden bg-surface-alt"
+              >
+                <img
+                  src={heroImg}
+                  alt={`Koleksi resmi brand ${frame.brand} di ${storeConfig.brandName}`}
+                  width="640"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10 transition-opacity duration-300 group-hover:from-black/82"
+                />
+                <div class="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
+                  <p class="text-[16px] font-medium tracking-[0.12em] uppercase sm:text-[18px]">
+                    {frame.brand}
+                  </p>
+                  <p class="mt-0.5 truncate text-[11px] font-light text-white/80">
+                    {frame.material}
+                  </p>
+                </div>
+              </a>
+            </li>
+          );
+        })
       }
     </ul>
+
+    <!-- Official Lens Partners Strip -->
+    <div class="mt-10 border-t border-border-subtle pt-8">
+      <p class="text-center text-[11px] font-medium tracking-[0.14em] text-muted uppercase">
+        Merek Lensa Rekanan Resmi Bergaransi
+      </p>
+      <ul class="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-5 sm:gap-x-14">
+        {
+          lensPartners.map((partner) => (
+            <li class="flex items-center justify-center">
+              <img
+                src={partner.logoSvgPath}
+                alt={`Logo lensa resmi ${partner.name}`}
+                width="132"
+                height="34"
+                loading="lazy"
+                decoding="async"
+                class="h-6 w-auto max-w-[115px] object-contain opacity-75 grayscale transition-opacity hover:opacity-100 sm:h-7"
+              />
+            </li>
+          ))
+        }
+        <li class="flex items-center justify-center">
+          <img
+            src="/images/brands/domas.svg"
+            alt="Logo lensa resmi Domas"
+            width="132"
+            height="34"
+            loading="lazy"
+            decoding="async"
+            class="h-6 w-auto max-w-[115px] object-contain opacity-75 grayscale transition-opacity hover:opacity-100 sm:h-7"
+          />
+        </li>
+      </ul>
+    </div>
   </div>
 </section>
