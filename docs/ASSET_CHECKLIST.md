@@ -17,10 +17,14 @@ Panduan serah-terima aset visual untuk mengganti gambar *placeholder* studio den
 
 ---
 
-## 2. Foto Editorial Gerai (`public/images/hero/`)
+## 2. Foto Editorial Gerai & 4 Kategori (`public/images/hero/` & `public/images/categories/`)
 
-- [ ] `public/images/hero/hero-editorial.webp` — Foto utama Hero Homepage (`4:5`, maks. `150 KB`, `loading="eager" fetchpriority="high"`).
-- [ ] `public/images/hero/store-experience.webp` — Foto suasana gerai / ruang pemeriksaan mata & alat refraksi (`4:5`, maks. `150 KB`).
+- [ ] `public/images/hero/hero-editorial.webp` — Foto utama Full-Bleed Hero Homepage (`16:9` / `1600 × 920 px`, maks. `150 KB`, `loading="eager" fetchpriority="high"`).
+- [ ] `public/images/hero/store-experience.webp` — Foto suasana etalase gerai / ruang pemeriksaan mata (`5:4` / `1000 × 800 px`, maks. `150 KB`).
+- [ ] `public/images/categories/cat-optical.webp` — Kartu Kategori 1: Kacamata Optik (`4:5` / `720 × 900 px`, maks. `95 KB`).
+- [ ] `public/images/categories/cat-sunglasses.webp` — Kartu Kategori 2: Sunglasses (`4:5` / `720 × 900 px`, maks. `95 KB`).
+- [ ] `public/images/categories/cat-lens.webp` — Kartu Kategori 3: Paket Lensa (`4:5` / `720 × 900 px`, maks. `95 KB`).
+- [ ] `public/images/categories/cat-ganti-lensa.webp` — Kartu Kategori 4: Ganti Lensa Frame Lama (`4:5` / `720 × 900 px`, maks. `95 KB`).
 
 ---
 

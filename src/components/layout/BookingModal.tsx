@@ -124,9 +124,7 @@ export default function BookingModal() {
     };
   }, [isOpen]);
 
-  const handleClose = () => {
-    setIsOpen(false);
-  };
+  const handleClose = () => setIsOpen(false);
 
   const handleBackdropClick = (event: MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) {
@@ -162,35 +160,33 @@ export default function BookingModal() {
     setIsOpen(false);
   };
 
-  if (!isOpen) {
-    return null;
-  }
+  if (!isOpen) return null;
 
   return (
     <div
       role="presentation"
       onClick={handleBackdropClick}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-primary/45 p-0 sm:items-center sm:p-5"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-ink-dark/55 p-0 sm:items-center sm:p-5"
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descId}
-        className="relative max-h-[92dvh] w-full overflow-y-auto rounded-t-lg border border-border-subtle bg-pure p-6 text-primary sm:max-w-lg sm:rounded-md sm:p-8"
+        className="relative max-h-[92dvh] w-full overflow-y-auto rounded-t-md border border-border-subtle bg-pure p-6 text-primary shadow-2xl sm:max-w-lg sm:rounded-sm sm:p-8"
       >
-        {/* Header Modal */}
         <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-5">
           <div className="space-y-1">
             <p className="eyebrow-label">Reservasi Gerai {storeConfig.cityArea}</p>
             <h2
               id={titleId}
-              className="font-serif text-[26px] leading-[1.2] text-primary sm:text-[30px]"
+              className="font-sans text-2xl font-bold tracking-[-0.02em] text-primary"
             >
-              Booking Cek Mata
+              Booking Cek Mata Gratis
             </h2>
             <p id={descId} className="text-sm text-secondary">
-              Jadwalkan kunjungan ke {storeConfig.brandName} tanpa antre. Pemeriksaan mata gratis.
+              Pilih hari &amp; sesi kunjungan di {storeConfig.brandName} agar langsung dilayani
+              optometris tanpa antre.
             </p>
           </div>
 
@@ -198,17 +194,15 @@ export default function BookingModal() {
             type="button"
             onClick={handleClose}
             aria-label="Tutup modal booking cek mata"
-            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border-subtle text-secondary transition-colors hover:bg-surface hover:text-primary"
+            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-border-subtle text-secondary transition-colors hover:bg-surface hover:text-primary"
           >
-            <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+            <X className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
           </button>
         </div>
 
-        {/* Form Ringkas Ramah HP */}
         <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
-          {/* Nama Lengkap */}
           <div className="space-y-2">
-            <label htmlFor={nameInputId} className="block text-sm font-medium text-primary">
+            <label htmlFor={nameInputId} className="block text-sm font-semibold text-primary">
               Nama Lengkap
             </label>
             <input
@@ -224,7 +218,7 @@ export default function BookingModal() {
                 if (errorMessage) setErrorMessage(null);
               }}
               placeholder="Contoh: Nadia Pramesti"
-              className="min-h-[44px] w-full rounded-md border border-border-subtle bg-canvas px-3.5 py-2.5 text-[15px] text-primary placeholder:text-secondary/65 transition-colors focus:border-accent-primary focus:bg-pure focus:outline-none"
+              className="min-h-[44px] w-full rounded-sm border border-border-subtle bg-surface px-3.5 py-2.5 text-[15px] text-primary placeholder:text-secondary/65 transition-colors focus:border-accent-primary focus:bg-pure focus:outline-none"
             />
             {errorMessage && (
               <p role="alert" className="text-xs font-medium text-accent-warm">
@@ -233,13 +227,12 @@ export default function BookingModal() {
             )}
           </div>
 
-          {/* Pilihan Tanggal */}
           <div className="space-y-2">
             <label
               htmlFor={dateInputId}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
             >
-              <Calendar className="h-4 w-4 text-accent-warm" strokeWidth={1.75} aria-hidden="true" />
+              <Calendar className="h-4 w-4 text-accent-primary" strokeWidth={1.8} aria-hidden="true" />
               <span>Pilihan Tanggal Kunjungan</span>
             </label>
             <input
@@ -250,14 +243,13 @@ export default function BookingModal() {
               required
               value={preferredDate}
               onChange={(event) => setPreferredDate(event.target.value)}
-              className="min-h-[44px] w-full min-w-0 max-w-full rounded-md border border-border-subtle bg-canvas px-3.5 py-2.5 text-[15px] text-primary transition-colors focus:border-accent-primary focus:bg-pure focus:outline-none"
+              className="min-h-[44px] w-full min-w-0 max-w-full rounded-sm border border-border-subtle bg-surface px-3.5 py-2.5 text-[15px] text-primary transition-colors focus:border-accent-primary focus:bg-pure focus:outline-none"
             />
           </div>
 
-          {/* Pill Pilihan Sesi */}
           <fieldset className="space-y-2.5">
-            <legend className="inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-              <Clock className="h-4 w-4 text-accent-warm" strokeWidth={1.75} aria-hidden="true" />
+            <legend className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+              <Clock className="h-4 w-4 text-accent-primary" strokeWidth={1.8} aria-hidden="true" />
               <span>Pilihan Sesi Jam</span>
             </legend>
             <div className="flex flex-wrap gap-2">
@@ -271,8 +263,8 @@ export default function BookingModal() {
                     onClick={() => setSession(option)}
                     className={`min-h-[42px] cursor-pointer rounded-full border px-4 py-2 text-xs font-medium transition-colors sm:text-sm ${
                       isSelected
-                        ? 'border-accent-primary bg-accent-primary text-canvas'
-                        : 'border-border-subtle bg-canvas text-primary hover:border-accent-primary/50 hover:bg-surface'
+                        ? 'border-accent-primary bg-accent-primary text-white'
+                        : 'border-border-subtle bg-pure text-primary hover:border-accent-primary/50 hover:bg-surface'
                     }`}
                   >
                     {option}
@@ -282,9 +274,8 @@ export default function BookingModal() {
             </div>
           </fieldset>
 
-          {/* Pill Keperluan */}
           <fieldset className="space-y-2.5">
-            <legend className="block text-sm font-medium text-primary">
+            <legend className="block text-sm font-semibold text-primary">
               Keperluan Kunjungan
             </legend>
             <div className="flex flex-wrap gap-2">
@@ -298,8 +289,8 @@ export default function BookingModal() {
                     onClick={() => setPurpose(option)}
                     className={`min-h-[42px] cursor-pointer rounded-full border px-4 py-2 text-left text-xs font-medium transition-colors sm:text-sm ${
                       isSelected
-                        ? 'border-accent-primary bg-accent-primary text-canvas'
-                        : 'border-border-subtle bg-canvas text-primary hover:border-accent-primary/50 hover:bg-surface'
+                        ? 'border-accent-primary bg-accent-primary text-white'
+                        : 'border-border-subtle bg-pure text-primary hover:border-accent-primary/50 hover:bg-surface'
                     }`}
                   >
                     {option}
@@ -309,19 +300,17 @@ export default function BookingModal() {
             </div>
           </fieldset>
 
-          {/* Submit CTA WhatsApp */}
           <div className="space-y-3 border-t border-border-subtle pt-5">
             <button
               type="submit"
-              className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-md bg-accent-primary px-5 py-3 text-sm font-medium text-canvas transition-colors hover:bg-accent-hover"
+              className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-sm bg-accent-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
             >
-              <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+              <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
               <span>Konfirmasi Jadwal via WhatsApp</span>
             </button>
 
             <p className="text-center text-xs leading-relaxed text-secondary">
-              Tanpa DP dan tanpa kewajiban membeli. Tim {storeConfig.brandName} akan mengonfirmasi
-              slot kunjungan Anda lewat WhatsApp.
+              Gratis tanpa DP dan tanpa kewajiban membeli · Gerai {storeConfig.cityArea}.
             </p>
           </div>
         </form>

@@ -74,12 +74,12 @@ const pageDescription = `${frame.shortDescription} Harga frame mulai ${formatRup
   ogImage={defaultVariant?.frontImage ?? '/favicon.svg'}
   productSchema={productSchema}
 >
-  <!-- 1. Interactive Product Gallery, Color Swatch & Live Lens Price Estimator -->
+  <!-- 1. Interactive Gallery, Swatch & Live Lens Estimator -->
   <ProductWorkspace client:load frame={frame} lenses={lensPackages} />
 
-  <!-- 2. Spesifikasi Dimensi (Gaya JINS) & Profil Fit (Gaya Warby Parker) -->
-  <div class="border-t border-border-subtle bg-surface/60 py-14 md:py-20">
-    <div class="mx-auto max-w-6xl px-5 md:px-8">
+  <!-- 2. Spesifikasi Dimensi (JINS) & Profil Fit (Warby Parker) -->
+  <div class="border-t border-border-subtle bg-surface py-14 md:py-20">
+    <div class="mx-auto max-w-7xl px-5 md:px-8">
       <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
         <div class="lg:col-span-7">
           <FrameDimensionSvg
@@ -101,18 +101,18 @@ const pageDescription = `${frame.shortDescription} Harga frame mulai ${formatRup
     </div>
   </div>
 
-  <!-- 3. Koleksi Terkurasi Lainnya (3 Frame Terkait) -->
+  <!-- 3. Koleksi Terkurasi Lainnya -->
   <section
     aria-labelledby="related-frames-heading"
     class="border-t border-border-subtle bg-canvas py-16 pb-28 md:py-24 md:pb-24"
   >
-    <div class="mx-auto max-w-6xl px-5 md:px-8">
+    <div class="mx-auto max-w-7xl px-5 md:px-8">
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div class="space-y-2">
+        <div class="space-y-1.5">
           <p class="eyebrow-label">Rekomendasi Kurasi</p>
           <h2
             id="related-frames-heading"
-            class="font-serif text-[26px] leading-[1.2] text-primary md:text-[34px]"
+            class="font-sans text-2xl font-bold tracking-[-0.02em] text-primary md:text-[32px]"
           >
             Koleksi Terkurasi Lainnya
           </h2>
@@ -120,7 +120,7 @@ const pageDescription = `${frame.shortDescription} Harga frame mulai ${formatRup
 
         <a
           href="/#koleksi"
-          class="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-accent-primary underline decoration-accent-warm/60 underline-offset-4 transition-colors hover:text-accent-hover"
+          class="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-accent-primary underline decoration-accent-primary/35 underline-offset-4 transition-colors hover:decoration-accent-primary"
         >
           <span>Lihat Semua Frame</span>
           <span aria-hidden="true">→</span>
@@ -137,42 +137,42 @@ const pageDescription = `${frame.shortDescription} Harga frame mulai ${formatRup
                 <a
                   href={`/koleksi/${item.slug}`}
                   aria-label={`Lihat detail ${item.brand} ${item.modelName}`}
-                  class="relative block aspect-[4/3] overflow-hidden rounded-md bg-surface p-6 sm:p-8"
+                  class="relative block aspect-[4/3] overflow-hidden rounded-sm bg-surface"
                 >
                   {item.badge && (
-                    <span class="absolute top-3 left-3 z-10 rounded-sm bg-canvas/90 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-primary uppercase">
+                    <span class="absolute top-3 left-3 z-10 rounded-xs bg-pure/95 px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-primary uppercase shadow-xs">
                       {item.badge}
                     </span>
                   )}
 
                   <img
                     src={previewVariant.frontImage}
-                    alt={`${item.brand} ${item.modelName} warna ${previewVariant.name} tampak depan`}
-                    width="800"
-                    height="600"
+                    alt={`${item.brand} ${item.modelName} warna ${previewVariant.name} foto studio`}
+                    width="900"
+                    height="675"
                     loading="lazy"
                     decoding="async"
-                    class="h-full w-full object-contain transition-opacity duration-300 group-hover:opacity-0"
+                    class="h-full w-full object-cover transition-opacity duration-400 group-hover:opacity-0"
                   />
 
                   <img
                     src={previewVariant.angleImage}
-                    alt={`${item.brand} ${item.modelName} warna ${previewVariant.name} sudut serong`}
-                    width="800"
-                    height="600"
+                    alt={`${item.brand} ${item.modelName} warna ${previewVariant.name} dipakai model`}
+                    width="900"
+                    height="675"
                     loading="lazy"
                     decoding="async"
                     aria-hidden="true"
-                    class="absolute inset-0 h-full w-full object-contain p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:p-8"
+                    class="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-all duration-400 group-hover:scale-[1.02] group-hover:opacity-100"
                   />
                 </a>
 
                 <div class="mt-4 space-y-2.5">
-                  <div class="space-y-1">
-                    <p class="text-[11px] font-semibold tracking-[0.12em] text-accent-warm uppercase">
+                  <div class="space-y-0.5">
+                    <p class="text-[11px] font-bold tracking-[0.14em] text-secondary uppercase">
                       {item.brand}
                     </p>
-                    <h3 class="text-[17px] font-medium text-primary">
+                    <h3 class="text-[16px] font-semibold text-primary">
                       <a
                         href={`/koleksi/${item.slug}`}
                         class="transition-colors hover:text-accent-primary"
@@ -187,15 +187,15 @@ const pageDescription = `${frame.shortDescription} Harga frame mulai ${formatRup
                       <span
                         title={variant.name}
                         style={`background-color: ${variant.hex};`}
-                        class="h-3.5 w-3.5 rounded-full border border-primary/15"
+                        class="h-3.5 w-3.5 rounded-full border border-primary/20"
                       />
                     ))}
                     <span class="text-xs text-secondary">{item.variants.length} warna</span>
                   </div>
 
-                  <div class="flex items-baseline justify-between border-t border-border-subtle/80 pt-3">
+                  <div class="flex items-baseline justify-between border-t border-border-subtle pt-3">
                     <div class="flex items-baseline gap-2">
-                      <span class="price-tabular text-base font-semibold text-primary">
+                      <span class="price-tabular text-[17px] font-bold text-primary">
                         {formatRupiah(item.basePrice)}
                       </span>
                       <span class="text-xs text-secondary">Frame saja</span>
@@ -203,7 +203,7 @@ const pageDescription = `${frame.shortDescription} Harga frame mulai ${formatRup
 
                     <a
                       href={`/koleksi/${item.slug}`}
-                      class="text-xs font-medium text-accent-primary transition-colors hover:text-accent-hover"
+                      class="text-xs font-semibold text-accent-primary transition-colors hover:text-accent-hover"
                     >
                       Detail →
                     </a>

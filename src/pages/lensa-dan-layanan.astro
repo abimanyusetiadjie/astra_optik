@@ -89,65 +89,61 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
   productSchema={faqSchema}
 >
   <!-- 1. Header Editorial Halaman -->
-  <section class="border-b border-border-subtle bg-canvas pt-10 pb-14 md:pt-16 md:pb-20">
-    <div class="mx-auto max-w-6xl px-5 md:px-8">
+  <section class="border-b border-border-subtle bg-surface pt-10 pb-14 md:pt-16 md:pb-20">
+    <div class="mx-auto max-w-7xl px-5 md:px-8">
       <nav aria-label="Breadcrumb" class="text-xs text-secondary">
         <ol class="flex flex-wrap items-center gap-2">
           <li>
             <a href="/" class="transition-colors hover:text-primary">Beranda</a>
           </li>
           <li aria-hidden="true" class="text-border-subtle">/</li>
-          <li aria-current="page" class="font-medium text-primary">Paket Lensa &amp; Layanan</li>
+          <li aria-current="page" class="font-semibold text-primary">Paket Lensa &amp; Layanan</li>
         </ol>
       </nav>
 
       <div class="mt-6 max-w-3xl space-y-5">
-        <div class="inline-flex items-center gap-3">
-          <span aria-hidden="true" class="h-[1px] w-7 bg-accent-warm"></span>
-          <p class="eyebrow-label">
-            Transparansi Lensa &amp; Layanan Gerai · {storeConfig.cityArea}
-          </p>
-        </div>
+        <p class="eyebrow-label">
+          Transparansi Lensa &amp; Layanan Gerai · {storeConfig.cityArea}
+        </p>
 
-        <h1 class="font-serif text-[32px] leading-[1.12] tracking-[-0.02em] text-primary sm:text-[44px] lg:text-[50px]">
+        <h1 class="font-sans text-[30px] font-bold leading-[1.12] tracking-[-0.025em] text-primary sm:text-[42px] lg:text-[48px]">
           Harga Lensa Jelas sejak Awal, Tanpa Istilah yang Membingungkan.
         </h1>
 
-        <p class="max-w-2xl text-[15px] leading-[1.7] text-secondary sm:text-base">
+        <p class="max-w-2xl text-[15px] leading-relaxed text-secondary sm:text-base">
           Kami menjelaskan perbedaan tiap lapisan lensa secara sederhana dan jujur sesuai aktivitas
           Anda. Seluruh lensa di {storeConfig.brandName} dijamin 100% asli dengan kartu garansi
           resmi serta pemeriksaan mata gratis sebelum Anda memilih.
         </p>
 
-        <!-- Navigasi Lompat Cepat -->
         <div class="flex flex-wrap gap-2 pt-2">
           <a
             href="#perbandingan-lensa"
-            class="inline-flex min-h-[40px] items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-medium text-primary transition-colors hover:border-accent-primary hover:text-accent-primary"
+            class="inline-flex min-h-[40px] items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-accent-primary hover:text-accent-primary"
           >
             Perbandingan Paket Lensa
           </a>
           <a
             href="#simulasi-lensa"
-            class="inline-flex min-h-[40px] items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-medium text-primary transition-colors hover:border-accent-primary hover:text-accent-primary"
+            class="inline-flex min-h-[40px] items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-accent-primary hover:text-accent-primary"
           >
             Simulasi Cahaya
           </a>
           <a
             href="#ganti-lensa"
-            class="inline-flex min-h-[40px] items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-medium text-primary transition-colors hover:border-accent-primary hover:text-accent-primary"
+            class="inline-flex min-h-[40px] items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-accent-primary hover:text-accent-primary"
           >
             Ganti Lensa Frame Lama
           </a>
           <a
             href="#merek-lensa"
-            class="inline-flex min-h-[40px] items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-medium text-primary transition-colors hover:border-accent-primary hover:text-accent-primary"
+            class="inline-flex min-h-[40px] items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-accent-primary hover:text-accent-primary"
           >
             Merek Lensa Resmi
           </a>
           <a
             href="#faq"
-            class="inline-flex min-h-[40px] items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-medium text-primary transition-colors hover:border-accent-primary hover:text-accent-primary"
+            class="inline-flex min-h-[40px] items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-accent-primary hover:text-accent-primary"
           >
             FAQ
           </a>
@@ -158,14 +154,14 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
 
   <!-- 2. Perbandingan Lengkap Paket Lensa + Simulasi Lensa Interaktif -->
   <section id="perbandingan-lensa" class="scroll-mt-20 bg-canvas py-16 md:py-24">
-    <div class="mx-auto max-w-6xl px-5 md:px-8">
+    <div class="mx-auto max-w-7xl px-5 md:px-8">
       <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <div class="max-w-xl space-y-2.5">
+        <div class="max-w-xl space-y-2">
           <p class="eyebrow-label">Daftar Paket Lensa</p>
-          <h2 class="font-serif text-[28px] leading-[1.2] text-primary md:text-[38px]">
+          <h2 class="font-sans text-2xl font-bold tracking-[-0.02em] text-primary md:text-[34px]">
             Perbandingan Lengkap 4 Lapisan Lensa
           </h2>
-          <p class="text-[15px] leading-[1.65] text-secondary">
+          <p class="text-[15px] leading-relaxed text-secondary">
             Harga di bawah berlaku baik untuk paket bersama frame baru maupun ganti lensa saja
             memakai frame lama Anda.
           </p>
@@ -173,14 +169,13 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
 
         <a
           href="/#koleksi"
-          class="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 text-sm font-medium text-accent-primary underline decoration-accent-warm/60 underline-offset-4 transition-colors hover:text-accent-hover"
+          class="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 text-sm font-semibold text-accent-primary underline decoration-accent-primary/35 underline-offset-4 transition-colors hover:decoration-accent-primary"
         >
           <span>Lihat Koleksi Frame</span>
           <span aria-hidden="true">→</span>
         </a>
       </div>
 
-      <!-- Kartu Perbandingan Lengkap (2 Kolom Lega di Desktop) -->
       <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
         {
           upgradeLensPackages.map((pkg) => {
@@ -189,22 +184,22 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
             return (
               <article
                 class:list={[
-                  'flex flex-col justify-between rounded-md border bg-pure p-6 sm:p-8',
-                  isPopular ? 'border-accent-primary/50' : 'border-border-subtle',
+                  'flex flex-col justify-between rounded-sm border bg-pure p-6 sm:p-8',
+                  isPopular ? 'border-accent-primary border-t-[3px]' : 'border-border-subtle',
                 ]}
               >
                 <div class="space-y-5">
-                  <div class="flex flex-wrap items-start justify-between gap-4 border-b border-border-subtle/80 pb-5">
+                  <div class="flex flex-wrap items-start justify-between gap-4 border-b border-border-subtle pb-5">
                     <div class="space-y-1.5">
                       <p class="eyebrow-label">{pkg.shortTag}</p>
-                      <h3 class="text-xl font-semibold text-primary">{pkg.name}</h3>
+                      <h3 class="text-xl font-bold text-primary">{pkg.name}</h3>
                     </div>
 
                     <div class="text-left sm:text-right">
-                      <p class="text-[11px] font-medium tracking-[0.06em] text-secondary uppercase">
+                      <p class="text-[11px] font-semibold tracking-[0.06em] text-secondary uppercase">
                         Mulai dari
                       </p>
-                      <p class="price-tabular text-2xl font-semibold text-accent-primary">
+                      <p class="price-tabular text-2xl font-bold text-accent-primary">
                         {formatRupiah(pkg.addonPrice)}
                       </p>
                       <p class="price-tabular text-[11px] text-secondary">
@@ -215,10 +210,9 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
 
                   <p class="text-[15px] leading-relaxed text-secondary">{pkg.summary}</p>
 
-                  {/* Meta Kecocokan & Batas Ukuran Resep */}
-                  <dl class="grid grid-cols-1 gap-3 rounded-md bg-canvas p-4 sm:grid-cols-2">
+                  <dl class="grid grid-cols-1 gap-3 rounded-sm bg-surface p-4 sm:grid-cols-2">
                     <div>
-                      <dt class="text-[11px] font-semibold tracking-[0.08em] text-accent-warm uppercase">
+                      <dt class="text-[11px] font-bold tracking-[0.08em] text-accent-primary uppercase">
                         Cocok untuk Siapa
                       </dt>
                       <dd class="mt-1 text-xs leading-relaxed text-primary">{pkg.idealFor}</dd>
@@ -226,7 +220,7 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
 
                     {pkg.prescriptionLimit && (
                       <div>
-                        <dt class="text-[11px] font-semibold tracking-[0.08em] text-accent-warm uppercase">
+                        <dt class="text-[11px] font-bold tracking-[0.08em] text-accent-primary uppercase">
                           Batas Ukuran Standar
                         </dt>
                         <dd class="price-tabular mt-1 text-xs leading-relaxed text-primary">
@@ -236,9 +230,8 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
                     )}
                   </dl>
 
-                  {/* Daftar Poin Keunggulan */}
                   <div class="space-y-2.5">
-                    <p class="text-xs font-semibold tracking-[0.06em] text-primary uppercase">
+                    <p class="text-xs font-bold tracking-[0.06em] text-primary uppercase">
                       Keunggulan Utama
                     </p>
                     <ul class="space-y-2 text-sm leading-relaxed text-secondary">
@@ -255,7 +248,7 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
                   </div>
                 </div>
 
-                <div class="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle/80 pt-5">
+                <div class="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-5">
                   <span class="text-xs text-secondary">
                     Termasuk cek mata &amp; pemasangan presisi
                   </span>
@@ -264,7 +257,7 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
                     href={packageWaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex min-h-[42px] items-center justify-center rounded-md border border-border-subtle bg-canvas px-4 py-2 text-xs font-medium text-primary transition-colors hover:border-accent-primary hover:bg-accent-primary hover:text-canvas"
+                    class="inline-flex min-h-[42px] items-center justify-center rounded-sm border border-border-subtle bg-pure px-4 py-2 text-xs font-semibold text-primary transition-colors hover:border-accent-primary hover:bg-accent-primary hover:text-white"
                   >
                     Tanya Paket Ini via WA
                   </a>
@@ -276,24 +269,24 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
       </div>
 
       <!-- Tabel Ringkas Cepat (Desktop Quick Scan) -->
-      <div class="mt-10 hidden overflow-x-auto rounded-md border border-border-subtle bg-pure lg:block">
+      <div class="mt-10 hidden overflow-x-auto rounded-sm border border-border-subtle bg-pure lg:block">
         <table class="w-full border-collapse text-left text-sm">
-          <thead class="border-b border-border-subtle bg-surface/75 text-xs tracking-[0.08em] text-secondary uppercase">
+          <thead class="border-b border-border-subtle bg-surface text-xs tracking-[0.08em] text-secondary uppercase">
             <tr>
-              <th scope="col" class="px-6 py-4 font-semibold">Paket Lensa</th>
-              <th scope="col" class="px-6 py-4 font-semibold">Harga Mulai</th>
-              <th scope="col" class="px-6 py-4 font-semibold">Batas Resep Standar</th>
-              <th scope="col" class="px-6 py-4 font-semibold">Rekomendasi Utama</th>
+              <th scope="col" class="px-6 py-4 font-bold">Paket Lensa</th>
+              <th scope="col" class="px-6 py-4 font-bold">Harga Mulai</th>
+              <th scope="col" class="px-6 py-4 font-bold">Batas Resep Standar</th>
+              <th scope="col" class="px-6 py-4 font-bold">Rekomendasi Utama</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-border-subtle/80">
+          <tbody class="divide-y divide-border-subtle">
             {
               upgradeLensPackages.map((pkg) => (
-                <tr class="transition-colors hover:bg-canvas/70">
-                  <th scope="row" class="px-6 py-4 font-semibold text-primary">
+                <tr class="transition-colors hover:bg-surface/50">
+                  <th scope="row" class="px-6 py-4 font-bold text-primary">
                     {pkg.name}
                   </th>
-                  <td class="price-tabular px-6 py-4 font-semibold text-accent-primary">
+                  <td class="price-tabular px-6 py-4 font-bold text-accent-primary">
                     {formatRupiah(pkg.addonPrice)}
                   </td>
                   <td class="price-tabular px-6 py-4 text-xs text-secondary">
@@ -307,7 +300,6 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
         </table>
       </div>
 
-      <!-- Simulasi Lensa Interaktif -->
       <div id="simulasi-lensa" class="scroll-mt-24">
         <LensSimulator client:visible />
       </div>
@@ -317,59 +309,48 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
   <!-- 3. Seksi Unggulan UMKM: Ganti Lensa Pakai Frame Lama -->
   <section
     id="ganti-lensa"
-    class="scroll-mt-20 border-y border-border-subtle bg-canvas py-16 md:py-24"
+    class="scroll-mt-20 border-y border-border-subtle bg-surface py-16 md:py-24"
   >
-    <div class="mx-auto max-w-6xl px-5 md:px-8">
-      <div class="rounded-md border border-border-subtle bg-surface p-7 sm:p-10 md:p-12">
+    <div class="mx-auto max-w-7xl px-5 md:px-8">
+      <div class="rounded-sm bg-ink-dark p-7 text-white sm:p-10 md:p-12">
         <div class="max-w-2xl space-y-3">
-          <p class="eyebrow-label">Layanan Favorit Pelanggan Lokal</p>
-          <h2 class="font-serif text-[28px] leading-[1.2] text-primary md:text-[38px]">
+          <p class="text-[11px] font-bold tracking-[0.14em] text-slate-300 uppercase">
+            Layanan Favorit Pelanggan Lokal
+          </p>
+          <h2 class="font-sans text-2xl font-bold leading-snug text-white md:text-[34px]">
             Punya Frame Kesayangan? Bisa Ganti Lensa Saja
           </h2>
-          <p class="text-[15px] leading-[1.65] text-secondary">
+          <p class="text-[15px] leading-relaxed text-slate-300">
             Tidak perlu membeli frame baru apabila bingkai lama Anda masih nyaman dan layak pakai.
             Anda cukup membayar paket lensanya saja, tanpa tekanan upselling di gerai{' '}
             {storeConfig.brandName}.
           </p>
         </div>
 
-        <!-- 3 Langkah Mudah -->
         <ol class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
           {
             replaceSteps.map((item) => (
-              <li class="rounded-md border border-border-subtle bg-pure p-6">
-                <span class="price-tabular inline-flex h-9 w-9 items-center justify-center rounded-full bg-surface text-xs font-semibold text-accent-primary">
+              <li class="rounded-sm border border-white/12 bg-white/5 p-6">
+                <span class="price-tabular inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-xs font-bold text-primary">
                   {item.step}
                 </span>
-                <h3 class="mt-4 text-base font-semibold leading-snug text-primary">
+                <h3 class="mt-4 text-base font-bold leading-snug text-white">
                   {item.title}
                 </h3>
-                <p class="mt-2 text-sm leading-relaxed text-secondary">{item.description}</p>
+                <p class="mt-2 text-sm leading-relaxed text-slate-300">{item.description}</p>
               </li>
             ))
           }
         </ol>
 
-        <!-- CTA Ganti Lensa -->
         <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <a
             href={lensReplaceGeneralUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-md bg-accent-primary px-6 py-3 text-sm font-medium text-canvas transition-colors hover:bg-accent-hover"
+            class="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-sm bg-pure px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-surface"
           >
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              class="shrink-0"
-            >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 text-whatsapp">
               <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
             </svg>
             <span>Konsultasi Ganti Lensa via WhatsApp</span>
@@ -379,7 +360,7 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
             type="button"
             data-open-booking
             data-booking-purpose="Ganti Lensa Frame Lama"
-            class="inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-md border border-border-subtle bg-pure px-6 py-3 text-sm font-medium text-primary transition-colors hover:bg-canvas"
+            class="inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-sm border border-white/40 bg-transparent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-primary"
           >
             Booking Jadwal Ganti Lensa
           </button>
@@ -389,14 +370,14 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
   </section>
 
   <!-- 4. Daftar Merek Lensa Rekanan Resmi -->
-  <section id="merek-lensa" class="scroll-mt-20 bg-surface/55 py-16 md:py-24">
-    <div class="mx-auto max-w-6xl px-5 md:px-8">
-      <div class="max-w-2xl space-y-2.5">
+  <section id="merek-lensa" class="scroll-mt-20 bg-canvas py-16 md:py-24">
+    <div class="mx-auto max-w-7xl px-5 md:px-8">
+      <div class="max-w-2xl space-y-2">
         <p class="eyebrow-label">Merek Lensa Rekanan Resmi</p>
-        <h2 class="font-serif text-[28px] leading-[1.2] text-primary md:text-[38px]">
+        <h2 class="font-sans text-2xl font-bold tracking-[-0.02em] text-primary md:text-[34px]">
           Jaminan Keaslian &amp; Kartu Garansi Resmi Pabrikan
         </h2>
-        <p class="text-[15px] leading-[1.65] text-secondary">
+        <p class="text-[15px] leading-relaxed text-secondary">
           Setiap pemasangan lensa bermerek di {storeConfig.brandName} diserahkan lengkap bersama
           amplop lensa asli dan kartu garansi resmi pabrikan untuk ketenangan jangka panjang.
         </p>
@@ -405,9 +386,9 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
       <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {
           officialLensBrands.map((brand) => (
-            <article class="flex flex-col justify-between rounded-md border border-border-subtle bg-pure p-6">
+            <article class="flex flex-col justify-between rounded-sm border border-border-subtle bg-pure p-6">
               <div class="space-y-4">
-                <div class="flex h-12 items-center justify-between border-b border-border-subtle/70 pb-3">
+                <div class="flex h-12 items-center justify-between border-b border-border-subtle pb-3">
                   <img
                     src={brand.logoSvgPath}
                     alt={`Logo lensa resmi ${brand.name}`}
@@ -417,13 +398,13 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
                     decoding="async"
                     class="h-7 w-auto max-w-[120px] object-contain opacity-90"
                   />
-                  <span class="text-[11px] font-medium text-accent-warm">{brand.origin}</span>
+                  <span class="text-[11px] font-semibold text-accent-primary">{brand.origin}</span>
                 </div>
 
                 <p class="text-sm leading-relaxed text-secondary">{brand.summary}</p>
               </div>
 
-              <p class="mt-5 border-t border-border-subtle/70 pt-3.5 text-xs leading-relaxed text-primary">
+              <p class="mt-5 border-t border-border-subtle pt-3.5 text-xs font-medium leading-relaxed text-primary">
                 {brand.warrantyNote}
               </p>
             </article>
@@ -436,29 +417,29 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
   <!-- 5. FAQ Accordion (Native HTML <details> / <summary> — Zero JS) -->
   <section
     id="faq"
-    class="scroll-mt-20 border-t border-border-subtle bg-canvas py-16 md:py-24"
+    class="scroll-mt-20 border-t border-border-subtle bg-surface py-16 md:py-24"
   >
     <div class="mx-auto max-w-4xl px-5 md:px-8">
-      <div class="space-y-2.5">
+      <div class="space-y-2">
         <p class="eyebrow-label">Pertanyaan yang Sering Diajukan</p>
-        <h2 class="font-serif text-[28px] leading-[1.2] text-primary md:text-[38px]">
+        <h2 class="font-sans text-2xl font-bold tracking-[-0.02em] text-primary md:text-[34px]">
           Informasi Praktis sebelum Berkunjung
         </h2>
-        <p class="text-[15px] leading-[1.65] text-secondary">
+        <p class="text-[15px] leading-relaxed text-secondary">
           Masih ada hal yang ingin ditanyakan soal resep dokter, waktu pengerjaan, atau garansi?
           Temukan jawabannya di bawah ini.
         </p>
       </div>
 
-      <div class="mt-10 divide-y divide-border-subtle rounded-md border border-border-subtle bg-pure">
+      <div class="mt-10 divide-y divide-border-subtle rounded-sm border border-border-subtle bg-pure">
         {
           opticalFaqs.map((faq, index) => (
             <details open={index === 0} class="group">
-              <summary class="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left text-[15px] font-semibold text-primary transition-colors hover:bg-surface/40 sm:px-7 sm:text-base [&::-webkit-details-marker]:hidden">
+              <summary class="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left text-[15px] font-bold text-primary transition-colors hover:bg-surface/50 sm:px-7 sm:text-base [&::-webkit-details-marker]:hidden">
                 <span>{faq.question}</span>
                 <span
                   aria-hidden="true"
-                  class="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-canvas text-accent-primary transition-colors group-open:border-accent-primary group-open:bg-accent-primary group-open:text-canvas"
+                  class="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface text-accent-primary transition-colors group-open:border-accent-primary group-open:bg-accent-primary group-open:text-white"
                 >
                   <span class="h-[1.5px] w-3 bg-current" />
                   <span class="absolute h-3 w-[1.5px] bg-current transition-transform duration-200 group-open:scale-y-0" />
@@ -473,10 +454,9 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
         }
       </div>
 
-      <!-- Ajakan Konsultasi Penutup -->
-      <div class="mt-10 flex flex-col items-start justify-between gap-5 rounded-md border border-border-subtle bg-surface px-6 py-6 sm:flex-row sm:items-center sm:px-8">
+      <div class="mt-10 flex flex-col items-start justify-between gap-5 rounded-sm border border-border-subtle bg-pure px-6 py-6 sm:flex-row sm:items-center sm:px-8">
         <div class="space-y-1">
-          <p class="text-base font-semibold text-primary">
+          <p class="text-base font-bold text-primary">
             Punya resep mata khusus atau ingin tanya estimasi dulu?
           </p>
           <p class="text-sm text-secondary">
@@ -488,7 +468,7 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
         <button
           type="button"
           data-open-booking
-          class="inline-flex min-h-[46px] shrink-0 cursor-pointer items-center justify-center rounded-md bg-accent-primary px-6 py-2.5 text-sm font-medium text-canvas transition-colors hover:bg-accent-hover"
+          class="inline-flex min-h-[46px] shrink-0 cursor-pointer items-center justify-center rounded-sm bg-accent-primary px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
         >
           Booking Cek Mata
         </button>

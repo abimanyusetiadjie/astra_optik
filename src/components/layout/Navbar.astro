@@ -8,10 +8,10 @@ interface Props {
 const { currentPath = '/' } = Astro.props;
 
 const navLinks = [
-  { label: 'Koleksi', href: '/#koleksi', matchPath: '/koleksi' },
-  { label: 'Paket Lensa', href: '/lensa-dan-layanan', matchPath: '/lensa-dan-layanan' },
-  { label: 'Layanan', href: '/#layanan', matchPath: '' },
-  { label: 'Lokasi', href: '/#lokasi', matchPath: '' },
+  { label: 'Kacamata', href: '/#koleksi', matchPath: '/koleksi', shapeFilter: 'all' },
+  { label: 'Sunglasses', href: '/#koleksi', matchPath: '', shapeFilter: 'sunglasses' },
+  { label: 'Paket Lensa', href: '/lensa-dan-layanan', matchPath: '/lensa-dan-layanan', shapeFilter: '' },
+  { label: 'Gerai & Lokasi', href: '/#lokasi', matchPath: '', shapeFilter: '' },
 ] as const;
 
 function isLinkActive(matchPath: string): boolean {
@@ -20,13 +20,28 @@ function isLinkActive(matchPath: string): boolean {
 }
 ---
 
+<!-- Top Flagship Utility Announcement Bar (Ala Optik Melawai × Saturdays) -->
+<div class="bg-ink-dark text-white">
+  <div class="mx-auto flex max-w-7xl items-center justify-center px-4 py-2 text-center text-[11px] font-medium tracking-[0.02em] text-white/90 sm:text-xs">
+    <span class="truncate">
+      Gratis Periksa Mata di Gerai {storeConfig.cityArea}
+      <span class="mx-2 text-white/40" aria-hidden="true">·</span>
+      100% Original &amp; Kartu Garansi Resmi
+      <span class="hidden sm:inline">
+        <span class="mx-2 text-white/40" aria-hidden="true">·</span>
+        Terima Ganti Lensa Frame Lama
+      </span>
+    </span>
+  </div>
+</div>
+
 <header
   id="site-navbar"
   data-scrolled="false"
-  class="sticky top-0 z-40 w-full border-b border-border-subtle bg-canvas/95 transition-colors duration-300 data-[scrolled=true]:bg-pure"
+  class="sticky top-0 z-40 w-full border-b border-border-subtle bg-pure transition-shadow duration-200 data-[scrolled=true]:shadow-[0_2px_16px_rgba(15,23,42,0.06)]"
 >
-  <div class="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-5 md:h-20 md:px-8">
-    <!-- Wordmark Editorial (Kiri) -->
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:h-[72px] md:px-8">
+    <!-- Wordmark Flagship (Kiri) -->
     <a
       href="/"
       class="group inline-flex min-h-[40px] items-center gap-2.5 text-primary transition-opacity hover:opacity-80"
@@ -34,33 +49,22 @@ function isLinkActive(matchPath: string): boolean {
     >
       <svg
         width="26"
-        height="16"
-        viewBox="0 0 26 16"
+        height="14"
+        viewBox="0 0 26 14"
         fill="none"
         aria-hidden="true"
         class="shrink-0 text-accent-primary"
       >
-        <circle cx="7" cy="8.5" r="5" stroke="currentColor" stroke-width="1.5" />
-        <circle cx="19" cy="8.5" r="5" stroke="currentColor" stroke-width="1.5" />
-        <path
-          d="M12 7.5C12.6 6.6 13.4 6.6 14 7.5"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-        />
-        <path
-          d="M0.75 7.5H2M24 7.5H25.25"
-          stroke="#8C6D46"
-          stroke-width="1.5"
-          stroke-linecap="round"
-        />
+        <rect x="1.5" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="1.8" />
+        <rect x="15" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="1.8" />
+        <path d="M11 6.2H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
       </svg>
-      <span class="font-serif text-[18px] tracking-[-0.01em] text-primary sm:text-[22px]">
+      <span class="font-sans text-[16px] font-bold tracking-[-0.02em] text-primary sm:text-[19px]">
         {storeConfig.brandName}
       </span>
     </a>
 
-    <!-- Navigasi Utama (Tengah — Tepat 4 Tautan) -->
+    <!-- Navigasi Kategori Retail (Tengah — Tepat 4 Tautan) -->
     <nav aria-label="Navigasi utama" class="hidden md:flex md:items-center md:gap-8">
       {
         navLinks.map((item) => {
@@ -68,11 +72,12 @@ function isLinkActive(matchPath: string): boolean {
           return (
             <a
               href={item.href}
+              data-nav-shape-filter={item.shapeFilter || undefined}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'relative inline-flex min-h-[40px] items-center text-sm font-medium transition-colors',
+                'relative inline-flex min-h-[40px] items-center text-[14px] font-medium transition-colors',
                 active
-                  ? 'text-accent-primary'
+                  ? 'text-accent-primary font-semibold'
                   : 'text-secondary hover:text-primary',
               ]}
             >
@@ -80,7 +85,7 @@ function isLinkActive(matchPath: string): boolean {
               {active && (
                 <span
                   aria-hidden="true"
-                  class="absolute right-0 bottom-1.5 left-0 h-[1.5px] bg-accent-warm"
+                  class="absolute right-0 bottom-0 left-0 h-[2px] bg-accent-primary"
                 />
               )}
             </a>
@@ -95,7 +100,7 @@ function isLinkActive(matchPath: string): boolean {
         type="button"
         data-open-booking
         aria-label="Booking Cek Mata"
-        class="inline-flex min-h-[40px] cursor-pointer items-center justify-center whitespace-nowrap rounded-md bg-accent-primary px-3.5 py-2 text-xs font-medium tracking-[0.01em] text-canvas transition-colors hover:bg-accent-hover sm:px-5 sm:text-sm"
+        class="inline-flex min-h-[40px] cursor-pointer items-center justify-center whitespace-nowrap rounded-sm bg-accent-primary px-3.5 py-2 text-xs font-semibold tracking-[0.01em] text-white transition-colors hover:bg-accent-hover sm:px-5 sm:text-[13px]"
       >
         <span class="sm:hidden">Booking</span>
         <span class="hidden sm:inline">Booking Cek Mata</span>
@@ -107,7 +112,7 @@ function isLinkActive(matchPath: string): boolean {
         aria-label="Buka menu navigasi"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
-        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-border-subtle text-primary transition-colors hover:bg-surface md:hidden"
+        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-sm border border-border-subtle text-primary transition-colors hover:bg-surface md:hidden"
       >
         <svg
           data-menu-icon-open
@@ -116,7 +121,7 @@ function isLinkActive(matchPath: string): boolean {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="1.75"
+          stroke-width="1.8"
           stroke-linecap="round"
           stroke-linejoin="round"
           aria-hidden="true"
@@ -132,7 +137,7 @@ function isLinkActive(matchPath: string): boolean {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="1.75"
+          stroke-width="1.8"
           stroke-linecap="round"
           stroke-linejoin="round"
           aria-hidden="true"
@@ -151,7 +156,7 @@ function isLinkActive(matchPath: string): boolean {
     hidden
     class="border-t border-border-subtle bg-pure px-5 pt-4 pb-6 md:hidden"
   >
-    <nav aria-label="Navigasi mobile" class="flex flex-col divide-y divide-border-subtle/70">
+    <nav aria-label="Navigasi mobile" class="flex flex-col divide-y divide-border-subtle">
       {
         navLinks.map((item) => {
           const active = isLinkActive(item.matchPath);
@@ -159,14 +164,15 @@ function isLinkActive(matchPath: string): boolean {
             <a
               href={item.href}
               data-mobile-nav-link
+              data-nav-shape-filter={item.shapeFilter || undefined}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'flex min-h-[46px] items-center justify-between text-[15px] font-medium transition-colors',
-                active ? 'text-accent-primary' : 'text-primary hover:text-accent-primary',
+                'flex min-h-[48px] items-center justify-between text-[15px] font-medium transition-colors',
+                active ? 'text-accent-primary font-semibold' : 'text-primary hover:text-accent-primary',
               ]}
             >
               <span>{item.label}</span>
-              <span aria-hidden="true" class="text-xs text-accent-warm">→</span>
+              <span aria-hidden="true" class="text-xs text-secondary">→</span>
             </a>
           );
         })
@@ -178,7 +184,7 @@ function isLinkActive(matchPath: string): boolean {
         type="button"
         data-open-booking
         data-mobile-nav-link
-        class="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-md bg-accent-primary px-5 py-2.5 text-sm font-medium text-canvas transition-colors hover:bg-accent-hover"
+        class="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-sm bg-accent-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
       >
         Booking Cek Mata Gratis
       </button>
@@ -198,8 +204,7 @@ function isLinkActive(matchPath: string): boolean {
 
   function syncNavbarScroll() {
     if (!navbar) return;
-    const isScrolled = window.scrollY > 12;
-    navbar.setAttribute('data-scrolled', isScrolled ? 'true' : 'false');
+    navbar.setAttribute('data-scrolled', window.scrollY > 12 ? 'true' : 'false');
   }
 
   function setDrawerOpen(open: boolean) {
@@ -229,15 +234,31 @@ function isLinkActive(matchPath: string): boolean {
   document.addEventListener('click', (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
-    const trigger = target.closest('[data-open-booking]');
-    if (!trigger) return;
 
-    const purpose = trigger.getAttribute('data-booking-purpose');
-    window.dispatchEvent(
-      new CustomEvent('open-booking-modal', {
-        detail: purpose ? { purpose } : undefined,
-      })
-    );
+    const bookingTrigger = target.closest('[data-open-booking]');
+    if (bookingTrigger) {
+      const purpose = bookingTrigger.getAttribute('data-booking-purpose');
+      window.dispatchEvent(
+        new CustomEvent('open-booking-modal', {
+          detail: purpose ? { purpose } : undefined,
+        })
+      );
+      return;
+    }
+
+    const shapeTrigger = target.closest('[data-nav-shape-filter]');
+    if (shapeTrigger) {
+      const shape = shapeTrigger.getAttribute('data-nav-shape-filter');
+      if (shape) {
+        (window as Window & { __pendingFrameShapeFilter?: string | null }).__pendingFrameShapeFilter =
+          shape;
+        window.dispatchEvent(
+          new CustomEvent('filter-by-frame-shape', {
+            detail: { shape },
+          })
+        );
+      }
+    }
   });
 
   window.addEventListener('keydown', (event) => {

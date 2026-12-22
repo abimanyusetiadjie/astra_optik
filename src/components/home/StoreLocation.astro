@@ -6,10 +6,10 @@ const consultWaUrl = buildGeneralConsultUrl();
 ---
 
 <section id="lokasi" class="scroll-mt-20 bg-canvas py-16 md:py-24">
-  <div class="mx-auto max-w-6xl px-5 md:px-8">
+  <div class="mx-auto max-w-7xl px-5 md:px-8">
     <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
       <!-- Kartu Peta Interaktif Ringan (Kiri — 6 Kolom) -->
-      <div class="flex flex-col overflow-hidden rounded-md border border-border-subtle bg-surface lg:col-span-6">
+      <div class="flex flex-col overflow-hidden rounded-sm border border-border-subtle bg-surface lg:col-span-6">
         <div class="relative min-h-[320px] flex-1 lg:min-h-[420px]">
           <iframe
             src={storeConfig.googleMapsEmbedUrl}
@@ -21,7 +21,7 @@ const consultWaUrl = buildGeneralConsultUrl();
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle bg-pure px-5 py-3.5 text-xs text-secondary">
-          <span>Area Gerai: {storeConfig.cityArea}</span>
+          <span class="font-medium text-primary">Gerai {storeConfig.cityArea}</span>
           <span class="price-tabular">
             {storeConfig.coordinates.lat.toFixed(4)}, {storeConfig.coordinates.lng.toFixed(4)}
           </span>
@@ -29,11 +29,11 @@ const consultWaUrl = buildGeneralConsultUrl();
       </div>
 
       <!-- Informasi Alamat, Jam Buka & CTA Kunjungan (Kanan — 6 Kolom) -->
-      <div class="flex flex-col justify-between rounded-md border border-border-subtle bg-pure p-7 md:p-10 lg:col-span-6">
+      <div class="flex flex-col justify-between rounded-sm border border-border-subtle bg-pure p-7 md:p-10 lg:col-span-6">
         <div class="space-y-6">
-          <div class="space-y-2.5">
-            <p class="eyebrow-label">Lokasi Gerai &amp; Jam Buka</p>
-            <h2 class="font-serif text-[28px] leading-[1.2] text-primary md:text-[34px]">
+          <div class="space-y-2">
+            <p class="eyebrow-label">Lokasi Gerai &amp; Jadwal Optometris</p>
+            <h2 class="font-sans text-2xl font-bold tracking-[-0.02em] text-primary md:text-[32px]">
               Kunjungi {storeConfig.brandName}
             </h2>
             <p class="text-sm leading-relaxed text-secondary">
@@ -43,9 +43,8 @@ const consultWaUrl = buildGeneralConsultUrl();
           </div>
 
           <div class="space-y-5 border-t border-border-subtle pt-5">
-            <!-- Alamat -->
             <div class="space-y-1">
-              <p class="text-xs font-semibold tracking-[0.08em] text-accent-warm uppercase">
+              <p class="text-[11px] font-bold tracking-[0.12em] text-accent-primary uppercase">
                 Alamat Gerai
               </p>
               <address class="not-italic text-[15px] leading-relaxed text-primary">
@@ -53,16 +52,15 @@ const consultWaUrl = buildGeneralConsultUrl();
               </address>
             </div>
 
-            <!-- Jam Operasional -->
             <div class="space-y-2">
-              <p class="text-xs font-semibold tracking-[0.08em] text-accent-warm uppercase">
+              <p class="text-[11px] font-bold tracking-[0.12em] text-accent-primary uppercase">
                 Jam Operasional
               </p>
               <dl class="space-y-2 text-sm">
                 {
                   storeConfig.openingHours.map((slot) => (
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border-subtle/70 pb-2">
-                      <dt class="font-medium text-primary">{slot.days}</dt>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border-subtle pb-2">
+                      <dt class="font-semibold text-primary">{slot.days}</dt>
                       <dd class="price-tabular text-secondary">{slot.hours}</dd>
                     </div>
                   ))
@@ -70,14 +68,13 @@ const consultWaUrl = buildGeneralConsultUrl();
               </dl>
             </div>
 
-            <!-- Telepon / WhatsApp -->
             <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
               <span class="text-secondary">WhatsApp &amp; Konsultasi Resep</span>
               <a
                 href={consultWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="price-tabular font-medium text-primary transition-colors hover:text-accent-primary"
+                class="price-tabular font-semibold text-primary transition-colors hover:text-accent-primary"
               >
                 {storeConfig.displayPhone}
               </a>
@@ -85,12 +82,11 @@ const consultWaUrl = buildGeneralConsultUrl();
           </div>
         </div>
 
-        <!-- CTA Akhir -->
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
           <button
             type="button"
             data-open-booking
-            class="inline-flex min-h-[48px] flex-1 cursor-pointer items-center justify-center rounded-md bg-accent-primary px-5 py-3 text-sm font-medium text-canvas transition-colors hover:bg-accent-hover"
+            class="inline-flex min-h-[48px] flex-1 cursor-pointer items-center justify-center rounded-sm bg-accent-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
           >
             Booking Cek Mata (Tanpa Antre)
           </button>
@@ -99,7 +95,7 @@ const consultWaUrl = buildGeneralConsultUrl();
             href={storeConfig.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-canvas px-5 py-3 text-sm font-medium text-primary transition-colors hover:bg-surface"
+            class="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-sm border border-border-subtle bg-pure px-5 py-3 text-sm font-semibold text-primary transition-colors hover:bg-surface"
           >
             <span>Buka di Google Maps</span>
             <span aria-hidden="true">↗</span>

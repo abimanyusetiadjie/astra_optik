@@ -10,24 +10,36 @@ const instagramUrl = storeConfig.instagramHandle
   : undefined;
 ---
 
-<footer class="border-t border-border-subtle bg-surface text-primary">
-  <div class="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
+<footer class="bg-ink-dark text-white">
+  <div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
     <div class="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-10">
-      <!-- Kolom 1: Identitas & Jaminan Keaslian -->
+      <!-- Kolom 1: Identitas Flagship & Jaminan Keaslian -->
       <div class="space-y-4 md:col-span-5">
         <a
           href="/"
-          class="inline-flex items-center gap-2.5 text-primary transition-opacity hover:opacity-80"
+          class="inline-flex items-center gap-2.5 text-white transition-opacity hover:opacity-85"
         >
-          <span class="font-serif text-2xl tracking-[-0.01em] text-primary">
+          <svg
+            width="26"
+            height="14"
+            viewBox="0 0 26 14"
+            fill="none"
+            aria-hidden="true"
+            class="shrink-0 text-white"
+          >
+            <rect x="1.5" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="1.8" />
+            <rect x="15" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="1.8" />
+            <path d="M11 6.2H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span class="font-sans text-xl font-bold tracking-[-0.02em] text-white">
             {storeConfig.brandName}
           </span>
         </a>
 
-        <p class="max-w-sm text-[15px] leading-relaxed text-secondary">
-          {storeConfig.tagline}. Seluruh koleksi frame multi-brand dan lensa rekanan resmi kami
-          dijamin 100% original, lengkap dengan kartu garansi resmi serta layanan stel dan cuci
-          ultrasonik gratis seumur hidup.
+        <p class="max-w-sm text-sm leading-relaxed text-slate-300">
+          {storeConfig.tagline}. Seluruh frame multi-brand dan lensa rekanan resmi kami dijamin
+          100% original dengan kartu garansi resmi serta layanan stel dan cuci ultrasonik gratis
+          seumur hidup.
         </p>
 
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-sm">
@@ -35,7 +47,7 @@ const instagramUrl = storeConfig.instagramHandle
             href={generalWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[40px] items-center gap-2 font-medium text-primary transition-colors hover:text-accent-primary"
+            class="inline-flex min-h-[40px] items-center gap-2 font-semibold text-white transition-colors hover:text-slate-200"
           >
             <svg
               width="16"
@@ -43,15 +55,15 @@ const instagramUrl = storeConfig.instagramHandle
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.8"
+              stroke-width="1.9"
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
-              class="shrink-0 text-whatsapp"
+              class="shrink-0 text-emerald-400"
             >
               <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
             </svg>
-            <span>{storeConfig.displayPhone}</span>
+            <span class="price-tabular">{storeConfig.displayPhone}</span>
           </a>
 
           {
@@ -60,7 +72,7 @@ const instagramUrl = storeConfig.instagramHandle
                 href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-[40px] items-center gap-1.5 text-secondary transition-colors hover:text-primary"
+                class="inline-flex min-h-[40px] items-center gap-1.5 text-slate-300 transition-colors hover:text-white"
               >
                 <span>{storeConfig.instagramHandle}</span>
               </a>
@@ -69,22 +81,33 @@ const instagramUrl = storeConfig.instagramHandle
         </div>
       </div>
 
-      <!-- Kolom 2: Navigasi Cepat & Layanan Ganti Lensa -->
+      <!-- Kolom 2: Navigasi Kategori & Layanan -->
       <div class="space-y-4 md:col-span-3">
-        <p class="eyebrow-label">Navigasi &amp; Layanan</p>
-        <ul class="space-y-1.5 text-[15px]">
+        <p class="text-[11px] font-bold tracking-[0.14em] text-slate-400 uppercase">
+          Kategori &amp; Layanan
+        </p>
+        <ul class="space-y-1 text-sm">
           <li>
             <a
               href="/#koleksi"
-              class="inline-flex min-h-[40px] items-center text-secondary transition-colors hover:text-primary"
+              class="inline-flex min-h-[40px] items-center text-slate-300 transition-colors hover:text-white"
             >
-              Koleksi Frame Terkurasi
+              Koleksi Kacamata Optik
+            </a>
+          </li>
+          <li>
+            <a
+              href="/#koleksi"
+              data-nav-shape-filter="sunglasses"
+              class="inline-flex min-h-[40px] items-center text-slate-300 transition-colors hover:text-white"
+            >
+              Sunglasses &amp; Polarized
             </a>
           </li>
           <li>
             <a
               href="/lensa-dan-layanan"
-              class="inline-flex min-h-[40px] items-center text-secondary transition-colors hover:text-primary"
+              class="inline-flex min-h-[40px] items-center text-slate-300 transition-colors hover:text-white"
             >
               Transparansi Paket Lensa
             </a>
@@ -92,17 +115,9 @@ const instagramUrl = storeConfig.instagramHandle
           <li>
             <a
               href="/lensa-dan-layanan#ganti-lensa"
-              class="inline-flex min-h-[40px] items-center text-secondary transition-colors hover:text-primary"
+              class="inline-flex min-h-[40px] items-center text-slate-300 transition-colors hover:text-white"
             >
               Ganti Lensa Frame Lama
-            </a>
-          </li>
-          <li>
-            <a
-              href="/#layanan"
-              class="inline-flex min-h-[40px] items-center text-secondary transition-colors hover:text-primary"
-            >
-              Standar Pemeriksaan Mata
             </a>
           </li>
           <li>
@@ -110,28 +125,30 @@ const instagramUrl = storeConfig.instagramHandle
               href={replaceLensWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-[40px] items-center font-medium text-accent-primary transition-colors hover:text-accent-hover"
+              class="inline-flex min-h-[40px] items-center font-semibold text-white transition-colors hover:text-slate-200"
             >
-              Konsultasi Ganti Lensa →
+              Konsultasi Resep via WA →
             </a>
           </li>
         </ul>
       </div>
 
-      <!-- Kolom 3: Alamat & Jam Operasional -->
+      <!-- Kolom 3: Gerai & Jam Operasional -->
       <div class="space-y-4 md:col-span-4">
-        <p class="eyebrow-label">Gerai {storeConfig.cityArea}</p>
+        <p class="text-[11px] font-bold tracking-[0.14em] text-slate-400 uppercase">
+          Gerai {storeConfig.cityArea}
+        </p>
 
-        <address class="not-italic text-[15px] leading-relaxed text-secondary">
+        <address class="not-italic text-sm leading-relaxed text-slate-300">
           {storeConfig.address}
         </address>
 
-        <dl class="space-y-1.5 pt-1 text-sm">
+        <dl class="space-y-2 pt-1 text-sm">
           {
             storeConfig.openingHours.map((slot) => (
-              <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border-subtle/70 pb-1.5">
-                <dt class="font-medium text-primary">{slot.days}</dt>
-                <dd class="price-tabular text-secondary">{slot.hours}</dd>
+              <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/10 pb-2">
+                <dt class="font-medium text-white">{slot.days}</dt>
+                <dd class="price-tabular text-slate-300">{slot.hours}</dd>
               </div>
             ))
           }
@@ -142,7 +159,7 @@ const instagramUrl = storeConfig.instagramHandle
             href={storeConfig.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-accent-primary underline decoration-accent-warm/60 underline-offset-4 transition-colors hover:text-accent-hover"
+            class="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/35 underline-offset-4 transition-colors hover:decoration-white"
           >
             Buka di Google Maps
             <span aria-hidden="true">↗</span>
@@ -151,7 +168,7 @@ const instagramUrl = storeConfig.instagramHandle
           <button
             type="button"
             data-open-booking
-            class="inline-flex min-h-[40px] cursor-pointer items-center text-sm font-medium text-primary transition-colors hover:text-accent-primary"
+            class="inline-flex min-h-[40px] cursor-pointer items-center text-sm font-medium text-slate-300 transition-colors hover:text-white"
           >
             Booking Cek Mata
           </button>
@@ -161,13 +178,11 @@ const instagramUrl = storeConfig.instagramHandle
 
     <!-- Bottom Bar -->
     <div
-      class="mt-12 flex flex-col items-start justify-between gap-3 border-t border-border-subtle pt-6 text-xs text-secondary sm:flex-row sm:items-center"
+      class="mt-14 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center"
     >
+      <p>© {currentYear} {storeConfig.brandName}. Seluruh hak cipta dilindungi.</p>
       <p>
-        © {currentYear} {storeConfig.brandName}. Seluruh hak cipta dilindungi.
-      </p>
-      <p>
-        Frame Original Bergaransi · Gratis Cek Mata &amp; Servis di Gerai {storeConfig.cityArea}
+        Dealer Resmi Multi-Brand · Gratis Cek Mata &amp; Servis Seumur Hidup di {storeConfig.cityArea}
       </p>
     </div>
   </div>
