@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { opticalGuideArticles } from '../../data/guides';
+import { storeConfig } from '../../data/store';
+import type { OpticalGuideArticle } from '../../types/optical';
+
+export function getStaticPaths() {
+  return opticalGuideArticles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: OpticalGuideArticle;
+}
+
+const { article } = Astro.props;
+const relatedArticles = opticalGuideArticles.filter((a) => a.slug !== article.slug).slice(0, 2);
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? Astro.url.origin;
+const articleSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.excerpt,
+  datePublished: article.publishedDate,
+  image: new URL(article.coverImage, siteOrigin).toString(),
+  author: {
+    '@type': 'Organization',
+    name: storeConfig.brandName,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: storeConfig.brandName,
+  },
+};
+---
+
+<BaseLayout
+  title={article.title}
+  description={article.excerpt}
+  ogImage={article.coverImage}
+  productSchema={articleSchema}
+>
+  <article class="bg-canvas py-10 md:py-16">
+    <div class="mx-auto max-w-3xl px-5 md:px-8">
+      <nav aria-label="Breadcrumb" class="text-xs text-secondary">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="/" class="hover:text-primary">Beranda</a></li>
+          <li aria-hidden="true" class="text-border-mid">/</li>
+          <li><a href="/panduan" class="hover:text-primary">Panduan Optik</a></li>
+          <li aria-hidden="true" class="text-border-mid">/</li>
+          <li aria-current="page" class="font-medium text-primary">{article.category}</li>
+        </ol>
+      </nav>
+
+      <header class="mt-6 space-y-4">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-secondary">
+          <span class="rounded-md bg-slate-tint px-2.5 py-0.5 font-semibold text-slate-ink">
+            {article.category}
+          </span>
+          <span class="price-tabular">{article.publishedDate}</span>
+          <span>·</span>
+          <span>{article.readTimeMinutes} menit baca</span>
+        </div>
+
+        <h1 class="font-serif text-[28px] font-normal leading-tight text-primary sm:text-[38px]">
+          {article.title}
+        </h1>
+
+        <p class="text-[15px] leading-relaxed text-secondary">{article.excerpt}</p>
+      </header>
+
+      <div class="mt-7 aspect-[16/9] overflow-hidden bg-surface-alt">
+        <img
+          src={article.coverImage}
+          alt={article.coverAlt}
+          width="900"
+          height="506"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover"
+        />
+      </div>
+
+      <div class="mt-9 space-y-8">
+        {
+          article.sections.map((sec) => (
+            <section class="space-y-3">
+              <h2 class="font-sans text-xl font-semibold text-primary">{sec.heading}</h2>
+              {sec.paragraphs.map((p) => (
+                <p class="text-[15px] leading-[1.8] text-secondary">{p}</p>
+              ))}
+              {sec.bullets && (
+                <ul class="space-y-2 border-l-2 border-primary bg-surface-alt px-5 py-4 text-sm text-primary">
+                  {sec.bullets.map((b) => (
+                    <li class="flex items-start gap-2.5">
+                      <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))
+        }
+      </div>
+
+      <!-- Contextual Conversion Box -->
+      <div class="mt-12 flex flex-col items-start justify-between gap-4 border border-border-subtle bg-surface-cool p-6 sm:flex-row sm:items-center sm:p-8">
+        <div class="space-y-1">
+          <p class="text-sm font-semibold text-primary">
+            Ingin konsultasi langsung sesuai kondisi mata Anda?
+          </p>
+          <p class="text-xs text-secondary">
+            Pemeriksaan mata presisi gratis di gerai {storeConfig.brandName} ({storeConfig.cityArea}).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <a href={article.relatedCtaHref} class="ow-btn-pill !min-h-[42px] !px-5 !text-xs">
+            <span>{article.relatedCtaLabel} ›</span>
+          </a>
+          <button
+            type="button"
+            data-open-booking
+            class="ow-btn-pill-outline cursor-pointer !min-h-[42px] !px-5 !text-xs"
+          >
+            Booking Cek Mata
+          </button>
+        </div>
+      </div>
+
+      <!-- Related Guides -->
+      <div class="mt-14 border-t border-border-subtle pt-10">
+        <h2 class="ow-section-title text-xl md:text-2xl">Panduan Lainnya</h2>
+        <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+          {
+            relatedArticles.map((item) => (
+              <a
+                href={`/panduan/${item.slug}`}
+                class="group block border border-border-subtle bg-pure p-5 transition-colors hover:border-primary"
+              >
+                <p class="text-[10.5px] font-semibold tracking-[0.1em] text-muted uppercase">
+                  {item.category}
+                </p>
+                <h3 class="mt-1.5 text-sm font-semibold leading-snug text-primary group-hover:underline">
+                  {item.title}
+                </h3>
+                <p class="mt-2 line-clamp-2 text-xs text-secondary">{item.excerpt}</p>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

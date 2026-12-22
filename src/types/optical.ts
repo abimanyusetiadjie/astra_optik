@@ -1,14 +1,15 @@
 export type FrameShape = 'bulat' | 'kotak' | 'aviator' | 'sunglasses';
 export type FrameFit = 'narrow' | 'medium' | 'wide';
 export type FaceShape = 'bulat' | 'oval' | 'kotak' | 'hati';
+export type PriceTier = 'ekonomis' | 'menengah' | 'premium';
 
 export interface StoreConfig {
   brandName: string;
   tagline: string;
-  whatsappNumber: string; // Format internasional tanpa '+', misal '6281234567890'
+  whatsappNumber: string;
   displayPhone: string;
   address: string;
-  cityArea: string; // Untuk SEO lokal, misal 'Tangerang'
+  cityArea: string;
   googleMapsUrl: string;
   googleMapsEmbedUrl: string;
   coordinates: {
@@ -24,48 +25,48 @@ export interface StoreConfig {
 
 export interface FrameColorVariant {
   id: string;
-  name: string; // Misal: "Tortoiseshell", "Matte Black", "Champagne Gold"
-  hex: string; // Kode warna swatch: "#4A3525"
-  frontImage: string; // Path: "/images/frames/rayban-clubmaster-black-front.webp"
-  angleImage: string; // Path: "/images/frames/rayban-clubmaster-black-angle.webp"
-  detailImage?: string; // Opsional foto engsel / detail logo
+  name: string;
+  hex: string;
+  frontImage: string;
+  angleImage: string;
+  detailImage?: string;
   inStock: boolean;
 }
 
 export interface FrameDimensions {
-  lensWidthMm: number; // Misal: 51
-  bridgeMm: number; // Misal: 21
-  templeMm: number; // Misal: 145
-  weightGrams: number; // Misal: 18
+  lensWidthMm: number;
+  bridgeMm: number;
+  templeMm: number;
+  weightGrams: number;
 }
 
 export interface FrameProduct {
   id: string;
-  slug: string; // Unik, URL-friendly: "rayban-rx5154-clubmaster"
-  brand: string; // Multi-brand: "Ray-Ban", "Oakley", "Levi's", "New Balance"
-  modelName: string; // "Clubmaster Optics"
+  slug: string;
+  brand: string;
+  modelName: string;
   shape: FrameShape;
-  badge?: string; // Maksimal 1 badge pendek: "Best Seller" | "Titanium" | "Ringan 14g"
-  basePrice: number; // Harga frame saja dalam Rupiah (integer), misal 1450000
-  material: string; // Misal: "Italian Acetate & Metal"
-  hingeType: string; // Misal: "Spring Hinge" | "Standard 5-Barrel"
+  badge?: string;
+  basePrice: number;
+  material: string;
+  hingeType: string;
   fit: FrameFit;
   recommendedFaces: FaceShape[];
-  shortDescription: string; // 1-2 kalimat editorial elegan
+  shortDescription: string;
   dimensions: FrameDimensions;
   variants: FrameColorVariant[];
-  featuredOrder: number; // Urutan tampil di homepage (1-9)
+  featuredOrder: number;
 }
 
 export interface LensPackage {
   id: string;
-  name: string; // Misal: "Lensa Blueray / Blue Light"
-  shortTag: string; // Misal: "Paling Populer"
-  addonPrice: number; // 0 untuk "Frame Saja", 150000 untuk Standar, dst.
-  summary: string; // Deskripsi 1 baris untuk Radio Card PDP
-  idealFor: string; // Target pemakai: "Pekerja layar & mahasiswa"
-  features: string[]; // 3-4 poin keunggulan untuk halaman /lensa-dan-layanan
-  prescriptionLimit?: string; // Misal: "Spheris s/d -6.00, Silinder s/d -2.00"
+  name: string;
+  shortTag: string;
+  addonPrice: number;
+  summary: string;
+  idealFor: string;
+  features: string[];
+  prescriptionLimit?: string;
   isDefault?: boolean;
 }
 
@@ -79,7 +80,7 @@ export interface Testimonial {
   id: string;
   customerName: string;
   rating: 5 | 4;
-  serviceTag: string; // Misal: "Frame + Lensa Photochromic"
+  serviceTag: string;
   quote: string;
   source: 'Google Maps' | 'Pelanggan Gerai';
 }
@@ -100,6 +101,42 @@ export interface FaqItem {
   category: 'lensa' | 'resep' | 'layanan' | 'garansi';
 }
 
+export type ContactLensCategory = 'harian' | 'bulanan' | 'warna' | 'cairan';
+
+export interface ContactLensProduct {
+  id: string;
+  brand: string;
+  name: string;
+  category: ContactLensCategory;
+  durationLabel: string;
+  packContent: string;
+  waterContent: string;
+  price: number;
+  powerRange: string;
+  summary: string;
+  highlights: string[];
+  image: string;
+  badge?: string;
+}
+
+export interface OpticalGuideArticle {
+  slug: string;
+  category: string;
+  publishedDate: string;
+  readTimeMinutes: number;
+  title: string;
+  excerpt: string;
+  coverImage: string;
+  coverAlt: string;
+  sections: {
+    heading: string;
+    paragraphs: string[];
+    bullets?: string[];
+  }[];
+  relatedCtaLabel: string;
+  relatedCtaHref: string;
+}
+
 export type BookingSession =
   | 'Pagi 09:00-12:00'
   | 'Siang 12:00-15:00'
@@ -108,7 +145,8 @@ export type BookingSession =
 export type BookingPurpose =
   | 'Cek Mata & Cari Frame'
   | 'Ganti Lensa Frame Lama'
-  | 'Servis / Stel Kacamata Gratis';
+  | 'Servis / Stel Kacamata Gratis'
+  | 'Konsultasi Lensa Progresif / Softlens';
 
 export interface BookingRequest {
   customerName: string;
@@ -122,6 +160,7 @@ export interface ProductOrderParams {
   frame: FrameProduct;
   variant: FrameColorVariant;
   lensPackage: LensPackage;
+  prescriptionNote?: string;
 }
 
 export interface TryInStoreParams {

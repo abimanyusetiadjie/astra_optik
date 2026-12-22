@@ -1,8 +1,8 @@
 import type { StoreConfig } from '../types/optical';
 
 export const storeConfig: StoreConfig = {
-  brandName: 'Optik Lensa Karya',
-  tagline: 'Butik Optik Lokal Multi-Brand — Pemeriksaan Presisi, Harga Lensa Transparan',
+  brandName: 'Optik Astra',
+  tagline: 'Butik Optik Multi-Brand Resmi — Pemeriksaan Mata Presisi, Harga Lensa Transparan',
   whatsappNumber: '6281234567890',
   displayPhone: '0812-3456-7890',
   address:
@@ -25,5 +25,5 @@ export const storeConfig: StoreConfig = {
       hours: '10.00 – 19.00 WIB',
     },
   ],
-  instagramHandle: '@optiklensakarya',
+  instagramHandle: '@optikastra.id',
 };

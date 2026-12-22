@@ -75,6 +75,21 @@ export const lensPackages: LensPackage[] = [
     ],
     prescriptionLimit: 'Spheris -3.00 s/d -10.00, Silinder s/d -2.50',
   },
+  {
+    id: 'progressive-multifocal',
+    name: 'Lensa Progresif Digital (Jauh & Baca)',
+    shortTag: 'Usia 40+ Tanpa Garis',
+    addonPrice: 950000,
+    summary: 'Satu kacamata untuk jarak jauh, layar kerja, dan membaca dekat secara mulus tanpa garis batas.',
+    idealFor: 'Pengguna usia 40 tahun ke atas (presbiopia) agar tidak perlu gonta-ganti kacamata baca',
+    features: [
+      'Transisi fokus halus antara jarak jauh, jarak komputer, dan jarak baca tanpa garis tengah',
+      'Desain Freeform Digital memperluas koridor pandang sehingga adaptasi jauh lebih cepat',
+      'Sudah termasuk lapisan anti-silau, UV 400, serta opsi upgrade Blueray atau Photochromic',
+      'Pengukuran tinggi segmen pupil presisi langsung oleh Refraksionis Optisien (RO) di gerai',
+    ],
+    prescriptionLimit: 'Spheris +4.00 s/d -6.00, Add +1.00 s/d +3.00',
+  },
 ];
 
 export const upgradeLensPackages: LensPackage[] = lensPackages.filter(

@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SoftlensCatalog from '../components/softlens/SoftlensCatalog';
+import { contactLensProducts } from '../data/melawaiExtras';
+import { storeConfig } from '../data/store';
+import { buildContactLensOrderUrl } from '../lib/whatsapp';
+
+const generalSoftlensWaUrl = buildContactLensOrderUrl();
+
+const pageTitle = `Softlens, Lensa Kontak & Cairan Perawatan — ${storeConfig.brandName}`;
+const pageDescription = `Pilihan lensa kontak harian, bulanan, softlens warna natural, dan cairan perawatan resmi di ${storeConfig.brandName} ${storeConfig.cityArea}. Gratis konsultasi & latihan pemasangan untuk pemula.`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage="/images/categories/cat-lens.webp"
+>
+  <!-- Header -->
+  <section class="border-b border-border-subtle bg-surface-mid pt-10 pb-14 md:pt-16 md:pb-20">
+    <div class="mx-auto max-w-[1152px] px-5 md:px-8">
+      <nav aria-label="Breadcrumb" class="text-xs text-secondary">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="/" class="transition-colors hover:text-primary">Beranda</a></li>
+          <li aria-hidden="true" class="text-border-mid">/</li>
+          <li aria-current="page" class="font-medium text-primary">Softlens &amp; Lensa Kontak</li>
+        </ol>
+      </nav>
+
+      <div class="mt-6 max-w-3xl space-y-4">
+        <p class="eyebrow-label">CONTACT LENSES &amp; CARE · {storeConfig.cityArea}</p>
+        <h1 class="ow-section-title text-[28px] leading-[1.2] sm:text-[38px] lg:text-[44px]">
+          Softlens Original Bernapas Nyaman &amp; Pendampingan Pemula Gratis.
+        </h1>
+        <p class="max-w-2xl text-[14.5px] leading-relaxed text-secondary sm:text-base">
+          Tersedia lensa kontak harian sekali pakai, bulanan silicone hydrogel, softlens warna
+          natural, hingga cairan perawatan resmi — lengkap dengan konversi resep kacamata ke ukuran
+          softlens oleh optometris kami.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Softlens Catalog -->
+  <section class="bg-canvas py-14 md:py-20">
+    <div class="mx-auto max-w-[1152px] px-5 md:px-8">
+      <SoftlensCatalog client:visible products={contactLensProducts} />
+    </div>
+  </section>
+
+  <!-- Comfort & New Wearer Guidance -->
+  <section class="border-t border-border-subtle bg-surface-editorial py-14 md:py-20">
+    <div class="mx-auto max-w-[1152px] px-5 md:px-8">
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <div class="space-y-4 lg:col-span-7">
+          <span class="inline-block rounded-md bg-slate-tint px-3 py-1 text-[10.5px] font-semibold tracking-[0.12em] text-slate-ink uppercase">
+            NEW WEARER &amp; COMFORT GUIDANCE
+          </span>
+          <h2 class="font-serif text-[26px] font-normal leading-snug text-primary md:text-[32px]">
+            Baru Pertama Kali Mencoba Softlens? Kami Bimbing Langsung di Gerai.
+          </h2>
+          <p class="text-sm leading-relaxed text-secondary">
+            Ukuran minus kacamata (terutama di atas -4.00 D) tidak selalu sama persis dengan ukuran
+            lensa kontak karena jarak lensa ke kornea mata berbeda. Di {storeConfig.brandName}, tim
+            Refraksionis Optisien kami membantu menghitung konversi resep yang aman serta melatih
+            cara pasang-lepas higienis secara gratis.
+          </p>
+        </div>
+
+        <div class="border border-border-subtle bg-pure p-6 sm:p-8 lg:col-span-5">
+          <p class="text-xs font-semibold tracking-[0.12em] text-muted uppercase">
+            LAYANAN SOFTLENS GERAI
+          </p>
+          <ul class="mt-4 space-y-2.5 text-sm text-primary">
+            <li class="flex items-start gap-2.5">
+              <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+              <span>Konversi akurat dari resep kacamata ke power softlens</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+              <span>Rekomendasi kadar air &amp; bahan untuk mata cepat kering / ruangan AC</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+              <span>Kuitansi resmi tersedia untuk kebutuhan klaim reimburse kantor</span>
+            </li>
+          </ul>
+
+          <div class="mt-6 flex flex-col gap-2.5">
+            <button
+              type="button"
+              data-open-booking
+              data-booking-purpose="Konsultasi Lensa Progresif / Softlens"
+              class="ow-btn-pill w-full cursor-pointer"
+            >
+              Booking Konsultasi Softlens ›
+            </button>
+            <a
+              href={generalSoftlensWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ow-btn-pill-outline w-full"
+            >
+              Tanya Ukuran via WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

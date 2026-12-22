@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getUniqueBrands } from '../data/frames';
+import { brandPartners } from '../data/content';
+import { storeConfig } from '../data/store';
+import { formatRupiah } from '../lib/format';
+
+const frameBrands = getUniqueBrands();
+const lensPartners = brandPartners.filter((b) => b.category === 'lens');
+
+const pageTitle = `Direktori Merek Frame & Lensa Resmi — ${storeConfig.brandName}`;
+const pageDescription = `Daftar merek frame kacamata multi-brand original dan pabrikan lensa resmi (Essilor, Hoya, ZEISS, Domas) dengan kartu garansi keaslian di ${storeConfig.brandName} ${storeConfig.cityArea}.`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage="/images/hero/hero-editorial.webp"
+>
+  <section class="border-b border-border-subtle bg-surface-mid pt-10 pb-12 md:pt-14 md:pb-16">
+    <div class="mx-auto max-w-[1152px] px-5 md:px-8">
+      <nav aria-label="Breadcrumb" class="text-xs text-secondary">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="/" class="hover:text-primary">Beranda</a></li>
+          <li aria-hidden="true" class="text-border-mid">/</li>
+          <li aria-current="page" class="font-medium text-primary">Merek Resmi</li>
+        </ol>
+      </nav>
+
+      <div class="mt-5 max-w-2xl space-y-3">
+        <p class="eyebrow-label">AUTHORIZED BRAND DIRECTORY · {storeConfig.brandName}</p>
+        <h1 class="ow-section-title text-[28px] leading-tight sm:text-[38px]">
+          Merek Frame &amp; Pabrikan Lensa Resmi
+        </h1>
+        <p class="text-[14px] leading-relaxed text-secondary">
+          Setiap merek di {storeConfig.brandName} dipilih untuk memenuhi keseimbangan gaya,
+          kenyamanan harian, dan jaminan keaslian bergaransi resmi.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frame Brands Grid -->
+  <section class="bg-canvas py-14 md:py-20">
+    <div class="mx-auto max-w-[1152px] px-5 md:px-8">
+      <h2 class="ow-section-title text-2xl md:text-[28px]">Merek Frame Multi-Brand</h2>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          frameBrands.map((brand) => {
+            const targetHref =
+              brand.sampleFrame.shape === 'sunglasses'
+                ? `/kacamata-hitam?brand=${encodeURIComponent(brand.name)}`
+                : `/kacamata?brand=${encodeURIComponent(brand.name)}`;
+            return (
+              <a
+                href={targetHref}
+                class="group flex flex-col overflow-hidden border border-border-subtle bg-pure transition-colors hover:border-primary"
+              >
+                <div class="relative aspect-[16/10] overflow-hidden bg-surface-alt">
+                  <img
+                    src={brand.sampleFrame.variants[0]?.angleImage ?? brand.sampleFrame.variants[0]?.frontImage}
+                    alt={`Koleksi frame ${brand.name}`}
+                    width="640"
+                    height="400"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span class="absolute top-3 right-3 bg-pure/95 px-2.5 py-1 text-[10.5px] font-semibold text-primary">
+                    {brand.count} Model
+                  </span>
+                </div>
+
+                <div class="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <h3 class="text-lg font-semibold tracking-[0.06em] text-primary uppercase">
+                      {brand.name}
+                    </h3>
+                    <p class="mt-1 text-xs text-secondary">{brand.sampleFrame.material}</p>
+                  </div>
+                  <div class="mt-4 flex items-center justify-between border-t border-border-subtle pt-3 text-xs">
+                    <span class="price-tabular font-medium text-secondary">
+                      Mulai {formatRupiah(brand.sampleFrame.basePrice)}
+                    </span>
+                    <span class="font-semibold text-primary group-hover:underline">
+                      Lihat Koleksi ›
+                    </span>
+                  </div>
+                </div>
+              </a>
+            );
+          })
+        }
+      </div>
+
+      <!-- Official Lens Partners -->
+      <div class="mt-16 border-t border-border-subtle pt-14">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div class="space-y-1.5">
+            <p class="eyebrow-label">PABRIKAN LENSA REKANAN</p>
+            <h2 class="ow-section-title text-2xl md:text-[28px]">
+              Lensa Asli Bergaransi Kartu Pabrikan
+            </h2>
+          </div>
+          <a
+            href="/lensa-dan-layanan"
+            class="inline-flex min-h-[40px] items-center text-xs font-semibold text-primary underline underline-offset-4"
+          >
+            Lihat Harga &amp; Spesifikasi Lensa ›
+          </a>
+        </div>
+
+        <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {
+            lensPartners.map((partner) => (
+              <div class="flex h-24 items-center justify-center border border-border-subtle bg-surface-alt p-5">
+                <img
+                  src={partner.logoSvgPath}
+                  alt={`Logo resmi ${partner.name}`}
+                  width="136"
+                  height="36"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-7 w-auto max-w-[120px] object-contain opacity-85"
+                />
+              </div>
+            ))
+          }
+          <div class="flex h-24 items-center justify-center border border-border-subtle bg-surface-alt p-5">
+            <img
+              src="/images/brands/domas.svg"
+              alt="Logo resmi Domas"
+              width="136"
+              height="36"
+              loading="lazy"
+              decoding="async"
+              class="h-7 w-auto max-w-[120px] object-contain opacity-85"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

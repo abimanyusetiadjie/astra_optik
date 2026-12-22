@@ -21,6 +21,7 @@ const PURPOSE_OPTIONS: readonly BookingPurpose[] = [
   'Cek Mata & Cari Frame',
   'Ganti Lensa Frame Lama',
   'Servis / Stel Kacamata Gratis',
+  'Konsultasi Lensa Progresif / Softlens',
 ];
 
 interface OpenBookingEventDetail {

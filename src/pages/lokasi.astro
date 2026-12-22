@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StoreLocation from '../components/home/StoreLocation.astro';
+import TryOnExperience from '../components/home/TryOnExperience.astro';
+import { storeConfig } from '../data/store';
+
+const pageTitle = `Lokasi Gerai & Jadwal Optometris ${storeConfig.cityArea} — ${storeConfig.brandName}`;
+const pageDescription = `Alamat lengkap, peta Google Maps, jam operasional harian, dan jadwal pemeriksaan mata optometris di gerai ${storeConfig.brandName} ${storeConfig.cityArea}.`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage="/images/hero/store-experience.webp"
+>
+  <section class="border-b border-border-subtle bg-surface-mid pt-10 pb-12 md:pt-14 md:pb-16">
+    <div class="mx-auto max-w-[1152px] px-5 md:px-8">
+      <nav aria-label="Breadcrumb" class="text-xs text-secondary">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="/" class="hover:text-primary">Beranda</a></li>
+          <li aria-hidden="true" class="text-border-mid">/</li>
+          <li aria-current="page" class="font-medium text-primary">Lokasi Gerai</li>
+        </ol>
+      </nav>
+
+      <div class="mt-5 max-w-2xl space-y-3">
+        <p class="eyebrow-label">STORE LOCATOR · {storeConfig.cityArea}</p>
+        <h1 class="ow-section-title text-[28px] leading-tight sm:text-[38px]">
+          Gerai &amp; Jadwal Praktik Optometris
+        </h1>
+        <p class="text-[14px] leading-relaxed text-secondary">
+          Kunjungi langsung gerai {storeConfig.brandName} untuk mencoba seluruh koleksi frame,
+          melakukan pemeriksaan mata presisi gratis, maupun servis cuci ultrasonik kacamata Anda.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <StoreLocation />
+  <TryOnExperience />
+</BaseLayout>

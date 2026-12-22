@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://optiklensakarya.id',
+  site: 'https://optikastra.vercel.app',
   integrations: [react(), sitemap()],
   vite: {
     plugins: [tailwindcss()],

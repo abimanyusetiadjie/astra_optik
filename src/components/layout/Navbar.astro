@@ -17,17 +17,17 @@ const generalWaUrl = buildGeneralConsultUrl();
 const replaceLensWaUrl = buildLensReplaceUrl();
 
 const shapeMenuItems = [
-  { id: 'all', label: 'Semua Kacamata', sub: `${sortedCuratedFrames.length} model kurasi` },
-  { id: 'kotak', label: 'Kotak / Browline', sub: 'Kesan tajam & tegas' },
-  { id: 'bulat', label: 'Bundar / Panto', sub: 'Kesan lembut & klasik' },
-  { id: 'aviator', label: 'Aviator / Titanium', sub: 'Ringan & modern' },
+  { id: 'all', href: '/kacamata', label: 'Semua Kacamata Optik', sub: `${sortedCuratedFrames.filter((f) => f.shape !== 'sunglasses').length} model kurasi` },
+  { id: 'kotak', href: '/kacamata?shape=kotak', label: 'Kotak / Browline', sub: 'Kesan tajam & tegas' },
+  { id: 'bulat', href: '/kacamata?shape=bulat', label: 'Bundar / Panto', sub: 'Kesan lembut & klasik' },
+  { id: 'aviator', href: '/kacamata?shape=aviator', label: 'Aviator / Titanium', sub: 'Ringan & modern' },
 ] as const;
 
 const fitMenuItems = [
-  { id: 'narrow', label: 'Narrow Fit (Wajah Ramping)' },
-  { id: 'medium', label: 'Medium Fit (Proporsi Standar)' },
-  { id: 'wide', label: 'Wide Fit (Pelipis Lega)' },
-  { id: 'lightweight', label: 'Seri Ultra-Ringan ≤ 15g' },
+  { id: 'narrow', href: '/kacamata?fit=narrow', label: 'Narrow Fit (Wajah Ramping)' },
+  { id: 'medium', href: '/kacamata?fit=medium', label: 'Medium Fit (Proporsi Standar)' },
+  { id: 'wide', href: '/kacamata?fit=wide', label: 'Wide Fit (Pelipis Lega)' },
+  { id: 'lightweight', href: '/kacamata?fit=lightweight', label: 'Seri Ultra-Ringan ≤ 15g' },
 ] as const;
 
 function isActive(prefix: string): boolean {
@@ -128,8 +128,11 @@ function isActive(prefix: string): boolean {
 
         <!-- 5. Pencarian Toko -->
         <a
-          href="/#shops"
-          class="inline-flex min-h-[44px] items-center px-3 text-[13.5px] font-normal tracking-[0.01em] text-primary/85 transition-colors hover:text-primary hover:underline hover:underline-offset-8"
+          href="/lokasi"
+          class:list={[
+            'inline-flex min-h-[44px] items-center px-3 text-[13.5px] tracking-[0.01em] transition-colors hover:text-primary hover:underline hover:underline-offset-8',
+            isActive('/lokasi') ? 'font-medium text-primary underline underline-offset-8' : 'font-normal text-primary/85',
+          ]}
         >
           Pencarian Toko
         </a>
@@ -209,8 +212,7 @@ function isActive(prefix: string): boolean {
             shapeMenuItems.map((item) => (
               <li>
                 <a
-                  href="/#search-frame"
-                  data-nav-shape-filter={item.id}
+                  href={item.href}
                   data-mega-close
                   class="group flex items-center justify-between px-3 py-2 transition-colors hover:bg-surface"
                 >
@@ -235,8 +237,7 @@ function isActive(prefix: string): boolean {
             fitMenuItems.map((item) => (
               <li>
                 <a
-                  href="/#search-frame"
-                  data-nav-fit-filter={item.id}
+                  href={item.href}
                   data-mega-close
                   class="block px-3 py-2 text-[13px] text-secondary transition-colors hover:bg-surface hover:text-primary"
                 >
@@ -247,11 +248,11 @@ function isActive(prefix: string): boolean {
           }
           <li>
             <a
-              href="/#ranking"
+              href="/merek"
               data-mega-close
               class="block px-3 py-2 text-[13px] font-medium text-primary transition-colors hover:bg-surface"
             >
-              Peringkat Kacamata Mingguan ›
+              Direktori Merek Resmi ›
             </a>
           </li>
         </ul>
@@ -261,7 +262,7 @@ function isActive(prefix: string): boolean {
         <p class="text-[11px] font-medium tracking-[0.1em] text-muted uppercase">Merek Populer</p>
         <ul class="space-y-1">
           {
-            sortedCuratedFrames.map((frame) => (
+            sortedCuratedFrames.slice(0, 6).map((frame) => (
               <li>
                 <a
                   href={`/koleksi/${frame.slug}`}
@@ -324,12 +325,11 @@ function isActive(prefix: string): boolean {
         <ul class="space-y-1.5 text-[13.5px]">
           <li>
             <a
-              href="/#search-frame"
-              data-nav-shape-filter="sunglasses"
+              href="/kacamata-hitam"
               data-mega-close
-              class="block px-3 py-2 text-primary transition-colors hover:bg-surface"
+              class="block px-3 py-2 font-medium text-primary transition-colors hover:bg-surface"
             >
-              Semua Kacamata Hitam Polarized
+              Semua Kacamata Hitam Polarized ›
             </a>
           </li>
           <li>
@@ -343,8 +343,7 @@ function isActive(prefix: string): boolean {
           </li>
           <li>
             <a
-              href="/#search-frame"
-              data-nav-shape-filter="aviator"
+              href="/kacamata?shape=aviator"
               data-mega-close
               class="block px-3 py-2 text-secondary transition-colors hover:bg-surface hover:text-primary"
             >
@@ -446,18 +445,18 @@ function isActive(prefix: string): boolean {
 
         <div class="mt-5 flex flex-col gap-2">
           <a
-            href="/lensa-dan-layanan#simulasi-lensa"
+            href="/lensa-dan-layanan#panduan-resep"
             data-mega-close
             class="ow-btn-pill !min-h-[40px] !px-4 !py-2 !text-xs"
           >
-            Buka Simulasi Lensa ›
+            Panduan Baca Resep &amp; Simulasi ›
           </a>
           <a
-            href="/lensa-dan-layanan#ganti-lensa"
+            href="/softlens"
             data-mega-close
             class="ow-btn-pill-outline !min-h-[40px] !px-4 !py-2 !text-xs"
           >
-            Ganti Lensa Frame Lama
+            Lensa Kontak / Softlens
           </a>
         </div>
       </div>
@@ -476,13 +475,23 @@ function isActive(prefix: string): boolean {
         <p class="text-[11px] font-medium tracking-[0.1em] text-muted uppercase">Layanan {storeConfig.brandName}</p>
         <ul class="space-y-1 text-[13.5px]">
           <li>
-            <a href="/#services" data-mega-close class="block px-3 py-2 text-primary hover:bg-surface">
-              Ringkasan Layanan &amp; Harga Transparan
+            <a href="/lensa-dan-layanan#asuransi-reimburse" data-mega-close class="block px-3 py-2 text-primary hover:bg-surface">
+              Dukungan Reimburse Asuransi &amp; Kantor
             </a>
           </li>
           <li>
-            <a href="/#try-on" data-mega-close class="block px-3 py-2 text-secondary hover:bg-surface hover:text-primary">
-              Private In-Store &amp; Home Try-On
+            <a href="/softlens" data-mega-close class="block px-3 py-2 text-secondary hover:bg-surface hover:text-primary">
+              Softlens &amp; Cairan Perawatan
+            </a>
+          </li>
+          <li>
+            <a href="/panduan" data-mega-close class="block px-3 py-2 text-secondary hover:bg-surface hover:text-primary">
+              Panduan &amp; Artikel Edukasi Optik
+            </a>
+          </li>
+          <li>
+            <a href="/tentang-kami" data-mega-close class="block px-3 py-2 text-secondary hover:bg-surface hover:text-primary">
+              Tentang {storeConfig.brandName}
             </a>
           </li>
           <li>
@@ -494,11 +503,6 @@ function isActive(prefix: string): boolean {
             >
               Panduan Gaya (Quiz Bentuk Wajah)
             </button>
-          </li>
-          <li>
-            <a href="/lensa-dan-layanan#ganti-lensa" data-mega-close class="block px-3 py-2 text-secondary hover:bg-surface hover:text-primary">
-              Layanan Penggantian Lensa Frame Lama
-            </a>
           </li>
           <li>
             <a href="/lensa-dan-layanan#merek-lensa" data-mega-close class="block px-3 py-2 text-secondary hover:bg-surface hover:text-primary">
@@ -572,9 +576,8 @@ function isActive(prefix: string): boolean {
           {
             shapeMenuItems.map((item) => (
               <a
-                href="/#search-frame"
+                href={item.href}
                 data-mobile-nav-link
-                data-nav-shape-filter={item.id}
                 class="border border-border-subtle bg-surface-alt px-3 py-2.5 text-xs font-medium text-primary"
               >
                 {item.label}
@@ -585,12 +588,20 @@ function isActive(prefix: string): boolean {
       </details>
 
       <a
-        href="/#search-frame"
+        href="/kacamata-hitam"
         data-mobile-nav-link
-        data-nav-shape-filter="sunglasses"
         class="flex min-h-[48px] items-center justify-between text-sm font-medium text-primary"
       >
         <span>Kacamata Hitam</span>
+        <span aria-hidden="true" class="text-muted">›</span>
+      </a>
+
+      <a
+        href="/softlens"
+        data-mobile-nav-link
+        class="flex min-h-[48px] items-center justify-between text-sm font-medium text-primary"
+      >
+        <span>Softlens &amp; Lensa Kontak</span>
         <span aria-hidden="true" class="text-muted">›</span>
       </a>
 
@@ -601,16 +612,22 @@ function isActive(prefix: string): boolean {
         </summary>
         <div class="flex flex-col gap-1 pb-3">
           <a href="/lensa-dan-layanan" data-mobile-nav-link class="py-2 text-xs text-secondary">
-            Panduan &amp; Harga Paket Lensa
+            Panduan &amp; Harga Paket Lensa (inc. Progresif)
           </a>
-          <a href="/lensa-dan-layanan#simulasi-lensa" data-mobile-nav-link class="py-2 text-xs text-secondary">
-            Simulasi Ketipisan &amp; Cahaya
+          <a href="/lensa-dan-layanan#panduan-resep" data-mobile-nav-link class="py-2 text-xs text-secondary">
+            Cara Baca Resep Mata Interaktif
           </a>
-          <a href="/lensa-dan-layanan#ganti-lensa" data-mobile-nav-link class="py-2 text-xs text-secondary">
-            Ganti Lensa Frame Lama
+          <a href="/lensa-dan-layanan#asuransi-reimburse" data-mobile-nav-link class="py-2 text-xs text-secondary">
+            Reimburse Asuransi &amp; Kantor
           </a>
-          <a href="/#try-on" data-mobile-nav-link class="py-2 text-xs text-secondary">
-            Private &amp; Home Try-On
+          <a href="/merek" data-mobile-nav-link class="py-2 text-xs text-secondary">
+            Direktori Merek Resmi
+          </a>
+          <a href="/panduan" data-mobile-nav-link class="py-2 text-xs text-secondary">
+            Artikel &amp; Panduan Optik
+          </a>
+          <a href="/tentang-kami" data-mobile-nav-link class="py-2 text-xs text-secondary">
+            Tentang {storeConfig.brandName}
           </a>
           <button
             type="button"
@@ -620,18 +637,15 @@ function isActive(prefix: string): boolean {
           >
             Panduan Gaya (Quiz Bentuk Wajah)
           </button>
-          <a href="/lensa-dan-layanan#faq" data-mobile-nav-link class="py-2 text-xs text-secondary">
-            FAQ &amp; Garansi Resmi
-          </a>
         </div>
       </details>
 
       <a
-        href="/#shops"
+        href="/lokasi"
         data-mobile-nav-link
         class="flex min-h-[48px] items-center justify-between text-sm font-medium text-primary"
       >
-        <span>Pencarian Toko</span>
+        <span>Pencarian Toko &amp; Lokasi</span>
         <span aria-hidden="true" class="text-muted">›</span>
       </a>
     </nav>

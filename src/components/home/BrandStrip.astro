@@ -20,16 +20,19 @@ const lensPartners = brandPartners.filter((b) => b.category === 'lens');
       Brand populer
     </h2>
 
-    <!-- 3x2 Visual Brand Tiles (Clicking filters or opens flagship frame) -->
+    <!-- 3x2 Visual Brand Tiles -->
     <ul class="mt-9 grid grid-cols-2 gap-4 sm:gap-5 md:mt-11 md:grid-cols-3">
       {
-        sortedCuratedFrames.map((frame) => {
+        sortedCuratedFrames.slice(0, 6).map((frame) => {
           const heroImg = frame.variants[0]?.angleImage ?? frame.variants[0]?.frontImage;
+          const brandHref =
+            frame.shape === 'sunglasses'
+              ? `/kacamata-hitam?brand=${encodeURIComponent(frame.brand)}`
+              : `/kacamata?brand=${encodeURIComponent(frame.brand)}`;
           return (
             <li>
               <a
-                href={`#search-frame`}
-                data-nav-brand-filter={frame.brand}
+                href={brandHref}
                 class="group relative block aspect-[16/10] overflow-hidden bg-surface-alt"
               >
                 <img
@@ -93,6 +96,13 @@ const lensPartners = brandPartners.filter((b) => b.category === 'lens');
           />
         </li>
       </ul>
+
+      <div class="mt-8 flex justify-center">
+        <a href="/merek" class="ow-btn-pill-outline !min-h-[42px] !px-6 !text-xs">
+          <span>Lihat Semua Merek Resmi</span>
+          <span aria-hidden="true">›</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>

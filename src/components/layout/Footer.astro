@@ -26,32 +26,34 @@ const footerColumns: readonly FooterColumn[] = [
   {
     title: 'Mencari produk',
     links: [
-      { label: 'Kacamata', href: '/#search-frame', shapeFilter: 'all' },
-      { label: 'Kacamata hitam', href: '/#search-frame', shapeFilter: 'sunglasses' },
-      { label: 'Lensa', href: '/lensa-dan-layanan' },
-      { label: 'Brand populer', href: '/#brands' },
+      { label: 'Kacamata Optik', href: '/kacamata' },
+      { label: 'Kacamata Hitam', href: '/kacamata-hitam' },
+      { label: 'Softlens & Cairan', href: '/softlens' },
+      { label: 'Lensa & Progresif', href: '/lensa-dan-layanan' },
+      { label: 'Direktori Merek', href: '/merek' },
     ],
   },
   {
     title: 'Tentang pembelian',
     links: [
-      { label: 'Garansi konsumen', href: '/lensa-dan-layanan#merek-lensa' },
-      { label: 'Private & Home Try-On', href: '/#try-on' },
-      { label: 'Layanan Penggantian Lensa', href: '/lensa-dan-layanan#ganti-lensa' },
-      { label: 'Simulasi Ketipisan Lensa', href: '/lensa-dan-layanan#simulasi-lensa' },
+      { label: 'Reimburse Asuransi & Kantor', href: '/lensa-dan-layanan#asuransi-reimburse' },
+      { label: 'Garansi Konsumen', href: '/lensa-dan-layanan#merek-lensa' },
+      { label: 'Private & Home Try-On', href: '/lokasi' },
+      { label: 'Ganti Lensa Frame Lama', href: '/lensa-dan-layanan#ganti-lensa' },
     ],
   },
   {
     title: `Tentang ${storeConfig.brandName}`,
     links: [
-      { label: 'Mencari Toko', href: '/#shops' },
-      { label: 'Layanan Gerai', href: '/#services' },
-      { label: 'Informasi & Ulasan', href: '/#information' },
+      { label: 'Lokasi & Jadwal Gerai', href: '/lokasi' },
+      { label: 'Tentang Kami & RO', href: '/tentang-kami' },
+      { label: 'Panduan & Artikel Optik', href: '/panduan' },
     ],
   },
   {
     title: 'Dukungan',
     links: [
+      { label: 'Cara Baca Resep Mata', href: '/lensa-dan-layanan#panduan-resep' },
       { label: 'FAQ', href: '/lensa-dan-layanan#faq' },
       { label: 'Booking Cek Mata Gratis', openBooking: true },
       { label: 'Konsultasi Resep via WA', href: replaceLensWaUrl, external: true },

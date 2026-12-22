@@ -1,6 +1,8 @@
 import { storeConfig } from '../data/store';
 import type {
   BookingRequest,
+  ContactLensProduct,
+  FrameProduct,
   LensPackage,
   ProductOrderParams,
   TryInStoreParams,
@@ -19,11 +21,13 @@ export function buildProductOrderUrl({
   frame,
   variant,
   lensPackage,
+  prescriptionNote,
 }: ProductOrderParams): string {
   const estimatedTotal = frame.basePrice + lensPackage.addonPrice;
+  const rxSuffix = prescriptionNote ? ` (${prescriptionNote})` : '';
   const message =
     `Halo ${storeConfig.brandName}, saya tertarik dengan frame ${frame.brand} ${frame.modelName} ` +
-    `(Warna: ${variant.name}) dengan pilihan ${lensPackage.name} — Estimasi ${formatRupiah(estimatedTotal)}. ` +
+    `(Warna: ${variant.name}) dengan pilihan ${lensPackage.name}${rxSuffix} — Estimasi ${formatRupiah(estimatedTotal)}. ` +
     `Apakah stoknya tersedia?`;
 
   return buildWhatsAppUrl(message);
@@ -44,6 +48,23 @@ export function buildTryInStoreUrl({
     `Halo ${storeConfig.brandName}, saya ingin menjadwalkan kunjungan ke gerai untuk mencoba langsung ` +
     `frame ${frame.brand} ${frame.modelName} (Warna: ${variant.name})${lensLine}. ` +
     `Apakah unitnya tersedia di etalase hari ini?`;
+
+  return buildWhatsAppUrl(message);
+}
+
+/**
+ * Tautan WhatsApp untuk mengirim beberapa frame favorit dari Daftar Coba di Gerai (Saved Try-On List).
+ */
+export function buildTryOnListUrl(frames: FrameProduct[]): string {
+  const listLines = frames.map(
+    (frame, idx) =>
+      `${idx + 1}. ${frame.brand} ${frame.modelName} (${formatRupiah(frame.basePrice)})`
+  );
+  const message = [
+    `Halo ${storeConfig.brandName}, saya ingin mencoba daftar frame berikut saat berkunjung ke gerai ${storeConfig.cityArea}:`,
+    ...listLines,
+    'Apakah seluruh model tersebut tersedia di etalase untuk dicoba sekaligus cek mata gratis?',
+  ].join('\n');
 
   return buildWhatsAppUrl(message);
 }
@@ -92,6 +113,38 @@ export function buildLensReplaceUrl(lensPackage?: LensPackage): string {
   const message =
     `Halo ${storeConfig.brandName}, saya ingin berkonsultasi mengenai layanan ganti lensa ` +
     `menggunakan frame kacamata lama saya. Bisa dibantu informasi estimasi biaya dan waktu pengerjaannya?`;
+
+  return buildWhatsAppUrl(message);
+}
+
+/**
+ * Tautan WhatsApp untuk memesan atau konsultasi Softlens / Lensa Kontak.
+ */
+export function buildContactLensOrderUrl(item?: ContactLensProduct): string {
+  if (item) {
+    const message =
+      `Halo ${storeConfig.brandName}, saya ingin menanyakan ketersediaan ukuran untuk ` +
+      `${item.brand} ${item.name} (${item.packContent}, ${formatRupiah(item.price)}). Apakah stok tersedia di gerai ${storeConfig.cityArea}?`;
+    return buildWhatsAppUrl(message);
+  }
+
+  const message =
+    `Halo ${storeConfig.brandName}, saya ingin berkonsultasi pilihan softlens / lensa kontak ` +
+    `yang nyaman sesuai ukuran mata saya di gerai ${storeConfig.cityArea}.`;
+
+  return buildWhatsAppUrl(message);
+}
+
+/**
+ * Tautan WhatsApp untuk konsultasi kirim foto resep atau klaim reimburse asuransi/kantor.
+ */
+export function buildPrescriptionConsultUrl(summary?: string): string {
+  const detail = summary?.trim()
+    ? ` Perkiraan ukuran saya: ${summary.trim()}.`
+    : '';
+  const message =
+    `Halo ${storeConfig.brandName}, saya ingin mengirimkan foto resep mata untuk konsultasi pilihan lensa ` +
+    `dan estimasi harga.${detail} Apakah bisa dibantu optometris?`;
 
   return buildWhatsAppUrl(message);
 }

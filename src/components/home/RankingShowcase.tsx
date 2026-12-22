@@ -310,8 +310,8 @@ export default function RankingShowcase({ frames }: RankingShowcaseProps) {
         </div>
 
         <div className="mt-8 flex justify-center sm:mt-10">
-          <a href="#search-frame" className="ow-btn-pill w-full max-w-[280px] sm:w-auto sm:min-w-[240px]">
-            <span>Baca lebih lanjut</span>
+          <a href="/kacamata" className="ow-btn-pill w-full max-w-[280px] sm:w-auto sm:min-w-[240px]">
+            <span>Lihat Semua Koleksi</span>
             <span aria-hidden="true">›</span>
           </a>
         </div>

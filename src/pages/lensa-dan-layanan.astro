@@ -1,13 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LensSimulator from '../components/home/LensSimulator';
+import PrescriptionReader from '../components/lens/PrescriptionReader';
 import { upgradeLensPackages } from '../data/lenses';
+import { insuranceReimburseDocs } from '../data/melawaiExtras';
 import { opticalFaqs } from '../data/content';
 import { storeConfig } from '../data/store';
 import { formatAddonRupiah, formatRupiah } from '../lib/format';
-import { buildLensReplaceUrl } from '../lib/whatsapp';
+import { buildLensReplaceUrl, buildPrescriptionConsultUrl } from '../lib/whatsapp';
 
 const lensReplaceGeneralUrl = buildLensReplaceUrl();
+const reimburseWaUrl = buildPrescriptionConsultUrl('Tanya dokumen reimburse asuransi / HRD');
 
 const officialLensBrands = [
   {
@@ -142,6 +145,18 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
             Merek Lensa Resmi
           </a>
           <a
+            href="#panduan-resep"
+            class="inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
+          >
+            Cara Baca Resep
+          </a>
+          <a
+            href="#asuransi-reimburse"
+            class="inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
+          >
+            Asuransi &amp; Reimburse
+          </a>
+          <a
             href="#faq"
             class="inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
           >
@@ -159,7 +174,7 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
         <div class="max-w-xl space-y-2">
           <p class="eyebrow-label">LENS COMPARISON GUIDE</p>
           <h2 class="ow-section-title text-2xl md:text-[30px]">
-            Perbandingan Lengkap 4 Lapisan Lensa
+            Perbandingan Lengkap {upgradeLensPackages.length} Lapisan &amp; Jenis Lensa
           </h2>
           <p class="text-[15px] leading-relaxed text-secondary">
             Harga di bawah berlaku baik untuk paket bersama frame baru maupun ganti lensa saja
@@ -302,6 +317,52 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
 
       <div id="simulasi-lensa" class="scroll-mt-24">
         <LensSimulator client:visible />
+      </div>
+
+      <div id="panduan-resep" class="scroll-mt-24">
+        <PrescriptionReader client:visible />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2b. Dukungan Klaim Asuransi & Reimburse Kantor -->
+  <section
+    id="asuransi-reimburse"
+    class="scroll-mt-20 border-t border-border-subtle bg-surface-cool py-14 md:py-20"
+  >
+    <div class="mx-auto max-w-[1152px] px-5 md:px-8">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div class="max-w-2xl space-y-2">
+          <p class="eyebrow-label">INSURANCE &amp; CORPORATE REIMBURSE</p>
+          <h2 class="ow-section-title text-2xl md:text-[30px]">
+            Dukungan Dokumen Resmi Klaim Asuransi &amp; Tunjangan Kantor
+          </h2>
+          <p class="text-sm leading-relaxed text-secondary">
+            Seluruh pembelian kacamata resep, lensa progresif, maupun lensa kontak di{' '}
+            {storeConfig.brandName} dapat dilengkapi berkas administrasi standar untuk pengajuan
+            reimburse perusahaan atau asuransi kesehatan Anda.
+          </p>
+        </div>
+
+        <a
+          href={reimburseWaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ow-btn-pill shrink-0 !min-h-[44px] !px-6 !text-xs"
+        >
+          <span>Tanya Format Dokumen via WA ›</span>
+        </a>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          insuranceReimburseDocs.map((doc) => (
+            <article class="border border-border-subtle bg-pure p-5">
+              <h3 class="text-sm font-semibold text-primary">{doc.title}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-secondary">{doc.description}</p>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>

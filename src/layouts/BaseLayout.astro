@@ -4,6 +4,7 @@ import Navbar from '../components/layout/Navbar.astro';
 import Footer from '../components/layout/Footer.astro';
 import BookingModal from '../components/layout/BookingModal';
 import StyleFinderModal from '../components/layout/StyleFinderModal';
+import TryOnCompareDrawer from '../components/layout/TryOnCompareDrawer';
 import FloatingExpertCta from '../components/layout/FloatingExpertCta.astro';
 import { storeConfig } from '../data/store';
 import { curatedFrames } from '../data/frames';
@@ -183,6 +184,7 @@ const localBusinessSchema: Record<string, unknown> = {
 
     <BookingModal client:idle />
     <StyleFinderModal client:idle />
+    <TryOnCompareDrawer client:idle hasMobileStickyBar={hasMobileStickyBar} />
     <FloatingExpertCta hasMobileStickyBar={hasMobileStickyBar} />
 
     <script>
@@ -203,6 +205,28 @@ const localBusinessSchema: Record<string, unknown> = {
       } else {
         revealEls.forEach((el) => el.classList.add('is-visible'));
       }
+
+      // Lightweight conversion event tracking for WhatsApp & Booking CTAs
+      document.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const waLink = target.closest('a[href^="https://wa.me/"]');
+        if (waLink) {
+          const win = window as Window & {
+            dataLayer?: Array<Record<string, unknown>>;
+            __optikAstraEvents?: Array<Record<string, unknown>>;
+          };
+          const rec = {
+            event: 'whatsapp_cta_click',
+            page_path: window.location.pathname,
+            label: (waLink.textContent ?? '').trim().slice(0, 60) || waLink.getAttribute('aria-label') || 'whatsapp',
+            timestamp: new Date().toISOString(),
+          };
+          win.__optikAstraEvents = win.__optikAstraEvents ?? [];
+          win.__optikAstraEvents.push(rec);
+          win.dataLayer?.push(rec);
+        }
+      });
     </script>
   </body>
 </html>

@@ -10,6 +10,7 @@ import OwndaysSearchMatrix from '../components/home/OwndaysSearchMatrix';
 import DetailsMatter from '../components/home/DetailsMatter';
 import BrandStrip from '../components/home/BrandStrip.astro';
 import LensPackagesSection from '../components/home/LensPackagesSection.astro';
+import MelawaiTrustBand from '../components/home/MelawaiTrustBand.astro';
 import StyleLookbook from '../components/home/StyleLookbook';
 import TryOnExperience from '../components/home/TryOnExperience.astro';
 import StoreInformation from '../components/home/StoreInformation.astro';
@@ -20,7 +21,7 @@ import { sortedCuratedFrames } from '../data/frames';
 import { storeConfig } from '../data/store';
 
 const pageTitle = `${storeConfig.brandName} — Optik Multi-Brand Resmi ${storeConfig.cityArea}`;
-const pageDescription = `${storeConfig.tagline}. Koleksi kacamata & sunglasses multi-brand original, panduan gaya bentuk wajah, pencarian berdasarkan tipe, bahan & warna, harga lensa transparan, serta pemeriksaan mata gratis di gerai ${storeConfig.cityArea}.`;
+const pageDescription = `${storeConfig.tagline}. Koleksi ${sortedCuratedFrames.length} kacamata & sunglasses multi-brand original, softlens, lensa progresif, dukungan reimburse asuransi, panduan gaya bentuk wajah, serta pemeriksaan mata gratis di gerai ${storeConfig.cityArea}.`;
 ---
 
 <BaseLayout
@@ -31,11 +32,11 @@ const pageDescription = `${storeConfig.tagline}. Koleksi kacamata & sunglasses m
   <!-- 1. Full-Width Horizontal Campaign Slider + Bottom Dots -->
   <Hero />
 
-  <!-- 1b. Urban Hospitality Value Strip (Cashless, Free Eye Exam, 14-Day Adaptation) -->
+  <!-- 1b. Urban Hospitality Value Strip + Mobile Rp0 Card -->
   <UrbanTrustStrip />
 
   <!-- 2. Weekly Ranking / New Arrivals / Staff Picks + ALL/MEN/WOMEN Carousel -->
-  <RankingShowcase client:visible frames={sortedCuratedFrames} />
+  <RankingShowcase client:visible frames={sortedCuratedFrames.slice(0, 8)} />
 
   <!-- 3. Signature #E3E3E3 Architectural Services Band -->
   <ServicesHighlight />
@@ -58,13 +59,16 @@ const pageDescription = `${storeConfig.tagline}. Koleksi kacamata & sunglasses m
   <!-- 7. Transparent Lens Pricing + Interactive Minus Thickness & Coating Lab -->
   <LensPackagesSection />
 
+  <!-- 7a. Authorized Dealer, Softlens, Progressive & Insurance Reimburse Band -->
+  <MelawaiTrustBand />
+
   <!-- 7b. "STYLE POWERED BY YOU" Shoppable Editorial Lookbook -->
   <StyleLookbook client:visible frames={sortedCuratedFrames} />
 
   <!-- 7c. Private In-Store Fitting & Home / Office Try-On Hospitality -->
   <TryOnExperience />
 
-  <!-- 8. "Information" Dated 159:91 Store Notice Grid -->
+  <!-- 8. "Information" Dated 159:91 Store Notice & Guides Grid -->
   <StoreInformation />
 
   <!-- 9. Verified Local Google Maps Reviews -->

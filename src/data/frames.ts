@@ -288,10 +288,354 @@ export const curatedFrames: FrameProduct[] = [
     ],
     featuredOrder: 6,
   },
+  {
+    id: 'frame-astra-kuro-square',
+    slug: 'astra-essentials-kuro-square',
+    brand: 'Astra Essentials',
+    modelName: 'Kuro Everyday Square',
+    shape: 'kotak',
+    badge: 'Ekonomis',
+    basePrice: 490000,
+    material: 'Lightweight TR-90 Acetate Blend',
+    hingeType: 'Flexible Spring Hinge',
+    fit: 'medium',
+    recommendedFaces: ['bulat', 'oval'],
+    shortDescription:
+      'Pilihan harian paling hemat dengan garis persegi minimalis, nyaman dipakai kerja maupun kuliah dan ideal dipasangkan dengan lensa Blueray.',
+    dimensions: {
+      lensWidthMm: 52,
+      bridgeMm: 18,
+      templeMm: 142,
+      weightGrams: 16,
+    },
+    variants: [
+      {
+        id: 'jet-black',
+        name: 'Matte Jet Black',
+        hex: '#1F1F1F',
+        frontImage: '/images/frames/new-balance-nb09284-ultralight-matte-charcoal-front.webp',
+        angleImage: '/images/frames/new-balance-nb09284-ultralight-matte-charcoal-angle.webp',
+        detailImage: '/images/frames/new-balance-nb09284-ultralight-matte-charcoal-detail.webp',
+        inStock: true,
+      },
+      {
+        id: 'midnight-navy',
+        name: 'Midnight Navy',
+        hex: '#223247',
+        frontImage: '/images/frames/new-balance-nb09284-ultralight-deep-navy-front.webp',
+        angleImage: '/images/frames/new-balance-nb09284-ultralight-deep-navy-angle.webp',
+        detailImage: '/images/frames/new-balance-nb09284-ultralight-deep-navy-detail.webp',
+        inStock: true,
+      },
+    ],
+    featuredOrder: 7,
+  },
+  {
+    id: 'frame-astra-sora-round',
+    slug: 'astra-essentials-sora-round',
+    brand: 'Astra Essentials',
+    modelName: 'Sora Slim Metal Round',
+    shape: 'bulat',
+    badge: 'Ringan 13g',
+    basePrice: 550000,
+    material: 'Stainless Steel & Silicone Nosepad',
+    hingeType: 'Precision Screw Hinge',
+    fit: 'narrow',
+    recommendedFaces: ['kotak', 'hati', 'oval'],
+    shortDescription:
+      'Bingkai metal bulat super ramping khusus wajah tirus hingga sedang dengan nosepad empuk anti-melorot untuk tampilan bersih sehari-hari.',
+    dimensions: {
+      lensWidthMm: 47,
+      bridgeMm: 20,
+      templeMm: 140,
+      weightGrams: 13,
+    },
+    variants: [
+      {
+        id: 'rose-gold',
+        name: 'Soft Rose Gold',
+        hex: '#C49A87',
+        frontImage: '/images/frames/levis-lv5016-heritage-round-soft-rose-gold-front.webp',
+        angleImage: '/images/frames/levis-lv5016-heritage-round-soft-rose-gold-angle.webp',
+        detailImage: '/images/frames/levis-lv5016-heritage-round-soft-rose-gold-detail.webp',
+        inStock: true,
+      },
+      {
+        id: 'matte-black',
+        name: 'Satin Black',
+        hex: '#222120',
+        frontImage: '/images/frames/levis-lv5016-heritage-round-matte-black-front.webp',
+        angleImage: '/images/frames/levis-lv5016-heritage-round-matte-black-angle.webp',
+        detailImage: '/images/frames/levis-lv5016-heritage-round-matte-black-detail.webp',
+        inStock: true,
+      },
+    ],
+    featuredOrder: 8,
+  },
+  {
+    id: 'frame-astra-air-neo',
+    slug: 'astra-air-neo-wellington',
+    brand: 'Astra Air',
+    modelName: 'Neo Ultem Wellington 12g',
+    shape: 'kotak',
+    badge: 'Air 12g',
+    basePrice: 690000,
+    material: 'Ultem Aerospace Resin',
+    hingeType: 'Flex Memory Hinge',
+    fit: 'medium',
+    recommendedFaces: ['bulat', 'oval', 'hati'],
+    shortDescription:
+      'Seri super ringan 12 gram berbahan Ultem elastis yang tahan tekuk ringan — sangat nyaman untuk pemakaian 10+ jam dan ideal untuk minus menengah.',
+    dimensions: {
+      lensWidthMm: 51,
+      bridgeMm: 18,
+      templeMm: 144,
+      weightGrams: 12,
+    },
+    variants: [
+      {
+        id: 'smoke-crystal',
+        name: 'Smoke Translucent',
+        hex: '#8D9399',
+        frontImage: '/images/frames/new-balance-nb09284-ultralight-smoke-grey-front.webp',
+        angleImage: '/images/frames/new-balance-nb09284-ultralight-smoke-grey-angle.webp',
+        detailImage: '/images/frames/new-balance-nb09284-ultralight-smoke-grey-detail.webp',
+        inStock: true,
+      },
+      {
+        id: 'ebony-black',
+        name: 'Matte Ebony',
+        hex: '#1E1C1A',
+        frontImage: '/images/frames/rayban-rx5154-clubmaster-black-silver-front.webp',
+        angleImage: '/images/frames/rayban-rx5154-clubmaster-black-silver-angle.webp',
+        detailImage: '/images/frames/rayban-rx5154-clubmaster-black-silver-detail.webp',
+        inStock: true,
+      },
+    ],
+    featuredOrder: 9,
+  },
+  {
+    id: 'frame-astra-sun-bali',
+    slug: 'astra-sun-bali-wayfarer',
+    brand: 'Astra Sun',
+    modelName: 'Bali UV400 Polarized',
+    shape: 'sunglasses',
+    badge: 'Polarized',
+    basePrice: 590000,
+    material: 'Bio-Acetate & Polarized TAC Lens',
+    hingeType: 'Standard 5-Barrel',
+    fit: 'medium',
+    recommendedFaces: ['bulat', 'oval', 'kotak'],
+    shortDescription:
+      'Kacamata hitam polarized bernuansa hangat untuk berkendara dan liburan akhir pekan — meredam pantulan aspal sekaligus dapat di-upgrade ke lensa minus berwarna.',
+    dimensions: {
+      lensWidthMm: 54,
+      bridgeMm: 19,
+      templeMm: 142,
+      weightGrams: 24,
+    },
+    variants: [
+      {
+        id: 'warm-tortoise',
+        name: 'Warm Tortoise / Bronze',
+        hex: '#5C402A',
+        frontImage: '/images/frames/oakley-oo9102-holbrook-sun-matte-tortoise-bronze-front.webp',
+        angleImage: '/images/frames/oakley-oo9102-holbrook-sun-matte-tortoise-bronze-angle.webp',
+        detailImage: '/images/frames/oakley-oo9102-holbrook-sun-matte-tortoise-bronze-detail.webp',
+        inStock: true,
+      },
+      {
+        id: 'onyx-grey',
+        name: 'Onyx Black / Smoke',
+        hex: '#1F2022',
+        frontImage: '/images/frames/oakley-oo9102-holbrook-sun-matte-black-prizm-front.webp',
+        angleImage: '/images/frames/oakley-oo9102-holbrook-sun-matte-black-prizm-angle.webp',
+        detailImage: '/images/frames/oakley-oo9102-holbrook-sun-matte-black-prizm-detail.webp',
+        inStock: true,
+      },
+    ],
+    featuredOrder: 10,
+  },
+  {
+    id: 'frame-nike-7090-flex',
+    slug: 'nike-7090-flex-active',
+    brand: 'Nike',
+    modelName: '7090 Flex Active Optics',
+    shape: 'kotak',
+    badge: 'Aktif 15g',
+    basePrice: 1290000,
+    material: 'Lightweight Nylon & Rubber Grip',
+    hingeType: 'Ventilated Flex Hinge',
+    fit: 'wide',
+    recommendedFaces: ['bulat', 'oval'],
+    shortDescription:
+      'Rangka sporty ergonomis dengan bantalan hidung berventilasi dan grip pelipis anti-geser untuk gaya hidup aktif dari kantor hingga perjalanan.',
+    dimensions: {
+      lensWidthMm: 55,
+      bridgeMm: 17,
+      templeMm: 145,
+      weightGrams: 15,
+    },
+    variants: [
+      {
+        id: 'deep-navy',
+        name: 'Obsidian Navy',
+        hex: '#253449',
+        frontImage: '/images/frames/new-balance-nb09284-ultralight-deep-navy-front.webp',
+        angleImage: '/images/frames/new-balance-nb09284-ultralight-deep-navy-angle.webp',
+        detailImage: '/images/frames/new-balance-nb09284-ultralight-deep-navy-detail.webp',
+        inStock: true,
+      },
+      {
+        id: 'matte-charcoal',
+        name: 'Anthracite Black',
+        hex: '#2B2D2F',
+        frontImage: '/images/frames/new-balance-nb09284-ultralight-matte-charcoal-front.webp',
+        angleImage: '/images/frames/new-balance-nb09284-ultralight-matte-charcoal-angle.webp',
+        detailImage: '/images/frames/new-balance-nb09284-ultralight-matte-charcoal-detail.webp',
+        inStock: true,
+      },
+    ],
+    featuredOrder: 11,
+  },
+  {
+    id: 'frame-rayban-aviator-sun',
+    slug: 'rayban-rb3025-aviator-sun',
+    brand: 'Ray-Ban',
+    modelName: 'Aviator Classic Polarized RB3025',
+    shape: 'sunglasses',
+    badge: 'Ikonik',
+    basePrice: 2250000,
+    material: 'Brushed Metal & Polarized G-15',
+    hingeType: 'Precision Barrel Hinge',
+    fit: 'wide',
+    recommendedFaces: ['kotak', 'oval', 'hati'],
+    shortDescription:
+      'Kacamata hitam pilot legendaris dengan bingkai metal ramping dan lensa polarized pelindung UV 400 penuh untuk kenyamanan mengemudi siang hari.',
+    dimensions: {
+      lensWidthMm: 58,
+      bridgeMm: 14,
+      templeMm: 135,
+      weightGrams: 23,
+    },
+    variants: [
+      {
+        id: 'arista-gold',
+        name: 'Arista Gold / Green G-15',
+        hex: '#B79A6B',
+        frontImage: '/images/frames/boss-1458-titanium-champagne-gold-front.webp',
+        angleImage: '/images/frames/boss-1458-titanium-champagne-gold-angle.webp',
+        detailImage: '/images/frames/boss-1458-titanium-champagne-gold-detail.webp',
+        inStock: true,
+      },
+      {
+        id: 'gunmetal-grey',
+        name: 'Gunmetal / Polarized Grey',
+        hex: '#4F5459',
+        frontImage: '/images/frames/boss-1458-titanium-satin-gunmetal-front.webp',
+        angleImage: '/images/frames/boss-1458-titanium-satin-gunmetal-angle.webp',
+        detailImage: '/images/frames/boss-1458-titanium-satin-gunmetal-detail.webp',
+        inStock: true,
+      },
+    ],
+    featuredOrder: 12,
+  },
+  {
+    id: 'frame-ea-1129-executive',
+    slug: 'emporio-armani-ea1129-slim',
+    brand: 'Emporio Armani',
+    modelName: 'EA 1129 Executive Titanium',
+    shape: 'aviator',
+    badge: 'Titanium',
+    basePrice: 1790000,
+    material: 'Lightweight Titanium Alloy',
+    hingeType: 'Integrated Flex Hinge',
+    fit: 'medium',
+    recommendedFaces: ['kotak', 'oval', 'hati'],
+    shortDescription:
+      'Profil metal tipis bernuansa eksekutif Italia dengan bobot 14 gram, ideal dipadukan dengan lensa progresif digital maupun Blueray harian.',
+    dimensions: {
+      lensWidthMm: 53,
+      bridgeMm: 17,
+      templeMm: 145,
+      weightGrams: 14,
+    },
+    variants: [
+      {
+        id: 'satin-gunmetal',
+        name: 'Brushed Gunmetal',
+        hex: '#4F5459',
+        frontImage: '/images/frames/boss-1458-titanium-satin-gunmetal-front.webp',
+        angleImage: '/images/frames/boss-1458-titanium-satin-gunmetal-angle.webp',
+        detailImage: '/images/frames/boss-1458-titanium-satin-gunmetal-detail.webp',
+        inStock: true,
+      },
+      {
+        id: 'champagne-gold',
+        name: 'Warm Matte Gold',
+        hex: '#B79A6B',
+        frontImage: '/images/frames/boss-1458-titanium-champagne-gold-front.webp',
+        angleImage: '/images/frames/boss-1458-titanium-champagne-gold-angle.webp',
+        detailImage: '/images/frames/boss-1458-titanium-champagne-gold-detail.webp',
+        inStock: true,
+      },
+    ],
+    featuredOrder: 13,
+  },
+  {
+    id: 'frame-persol-po3007v',
+    slug: 'persol-po3007v-classic',
+    brand: 'Persol',
+    modelName: 'PO3007V Heritage Panto',
+    shape: 'bulat',
+    badge: 'Handcrafted',
+    basePrice: 2650000,
+    material: 'Italian Cellulose Acetate',
+    hingeType: 'Meflecto Flexible Stem',
+    fit: 'medium',
+    recommendedFaces: ['kotak', 'oval', 'hati'],
+    shortDescription:
+      'Siluet panto klasik buatan Italia dengan gagang fleksibel Meflecto yang meredam tekanan di sisi kepala untuk pemakaian jangka panjang.',
+    dimensions: {
+      lensWidthMm: 50,
+      bridgeMm: 19,
+      templeMm: 145,
+      weightGrams: 23,
+    },
+    variants: [
+      {
+        id: 'havana-classic',
+        name: 'Classic Havana',
+        hex: '#63412B',
+        frontImage: '/images/frames/rayban-rx5154-clubmaster-havana-gold-front.webp',
+        angleImage: '/images/frames/rayban-rx5154-clubmaster-havana-gold-angle.webp',
+        detailImage: '/images/frames/rayban-rx5154-clubmaster-havana-gold-detail.webp',
+        inStock: true,
+      },
+      {
+        id: 'gloss-black',
+        name: 'Nero Black',
+        hex: '#1C1B1A',
+        frontImage: '/images/frames/moscot-lemtosh-optical-black-front.webp',
+        angleImage: '/images/frames/moscot-lemtosh-optical-black-angle.webp',
+        detailImage: '/images/frames/moscot-lemtosh-optical-black-detail.webp',
+        inStock: true,
+      },
+    ],
+    featuredOrder: 14,
+  },
 ];
 
 export const sortedCuratedFrames: FrameProduct[] = [...curatedFrames].sort(
   (a, b) => a.featuredOrder - b.featuredOrder
+);
+
+export const opticalEyeglasses: FrameProduct[] = sortedCuratedFrames.filter(
+  (frame) => frame.shape !== 'sunglasses'
+);
+
+export const sunglassesCollection: FrameProduct[] = sortedCuratedFrames.filter(
+  (frame) => frame.shape === 'sunglasses'
 );
 
 export function getFrameBySlug(slug: string): FrameProduct | undefined {
@@ -303,7 +647,23 @@ export function getFramesByShape(shape: FrameShape): FrameProduct[] {
 }
 
 export function getRelatedFrames(currentSlug: string, limit = 3): FrameProduct[] {
-  return sortedCuratedFrames
-    .filter((frame) => frame.slug !== currentSlug)
-    .slice(0, limit);
+  const current = getFrameBySlug(currentSlug);
+  const others = sortedCuratedFrames.filter((frame) => frame.slug !== currentSlug);
+  if (!current) return others.slice(0, limit);
+  const sameShape = others.filter((f) => f.shape === current.shape);
+  const differentShape = others.filter((f) => f.shape !== current.shape);
+  return [...sameShape, ...differentShape].slice(0, limit);
+}
+
+export function getUniqueBrands(): { name: string; count: number; sampleFrame: FrameProduct }[] {
+  const map = new Map<string, { name: string; count: number; sampleFrame: FrameProduct }>();
+  for (const frame of sortedCuratedFrames) {
+    const existing = map.get(frame.brand);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      map.set(frame.brand, { name: frame.brand, count: 1, sampleFrame: frame });
+    }
+  }
+  return Array.from(map.values());
 }

@@ -680,7 +680,7 @@ export default function OwndaysSearchMatrix({ frames }: OwndaysSearchMatrixProps
           </div>
         ) : (
           <div className="mt-7 grid grid-cols-2 gap-x-3.5 gap-y-7 sm:mt-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
-            {filteredFrames.map((frame) => {
+            {(hasAnyFilter ? filteredFrames : filteredFrames.slice(0, 6)).map((frame) => {
               const activeVariantId = selectedVariantByFrame[frame.id] ?? frame.variants[0]?.id;
               const activeVariant =
                 frame.variants.find((v) => v.id === activeVariantId) ?? frame.variants[0];
@@ -820,21 +820,26 @@ export default function OwndaysSearchMatrix({ frames }: OwndaysSearchMatrixProps
           </div>
         )}
 
-        {/* Store Teaser + OWNDAYS Pill Button */}
+        {/* Store Teaser + Dedicated Catalog Link */}
         <div className="mt-12 flex flex-col items-center gap-4 border-t border-border-subtle pt-10 text-center">
           <p className="max-w-xl text-sm leading-relaxed text-secondary">
-            Ingin mencoba lebih banyak pilihan? Puluhan koleksi frame tambahan tersedia langsung di
-            gerai fisik {storeConfig.brandName} ({storeConfig.cityArea}) dengan pemeriksaan mata
-            gratis.
+            Menampilkan kurasi utama dari {frames.length} model online. Jelajahi seluruh katalog
+            (termasuk seri ekonomis mulai Rp490.000) atau jadwalkan kunjungan ke gerai{' '}
+            {storeConfig.brandName} ({storeConfig.cityArea}).
           </p>
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new CustomEvent('open-booking-modal'))}
-            className="ow-btn-pill min-w-[260px] cursor-pointer"
-          >
-            <span>Jadwalkan Kunjungan Gerai</span>
-            <span aria-hidden="true">›</span>
-          </button>
+          <div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+            <a href="/kacamata" className="ow-btn-pill w-full sm:w-auto sm:min-w-[240px]">
+              <span>Lihat Semua {frames.length} Koleksi</span>
+              <span aria-hidden="true">›</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('open-booking-modal'))}
+              className="ow-btn-pill-outline w-full cursor-pointer sm:w-auto"
+            >
+              <span>Jadwalkan Kunjungan Gerai</span>
+            </button>
+          </div>
         </div>
       </div>
 

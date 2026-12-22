@@ -13,37 +13,36 @@ interface InfoItem {
 
 const infoItems: readonly InfoItem[] = [
   {
-    id: 'info-cek-mata',
-    date: '2026.04.10',
-    category: 'Layanan Gerai',
-    title: `Pemeriksaan mata refraksi objektif & subjektif gratis tanpa syarat di gerai ${storeConfig.cityArea}`,
+    id: 'info-resep',
+    date: '2026.04.12',
+    category: 'Panduan Resep',
+    title: 'Cara membaca kertas resep mata (OD/OS, SPH, CYL, AXIS, ADD & PD) dengan mudah',
     image: '/images/hero/store-experience.webp',
-    href: '#shops',
-    bookingPurpose: 'Cek Mata & Cari Frame',
+    href: '/panduan/cara-membaca-resep-kacamata',
   },
   {
-    id: 'info-ganti-lensa',
-    date: '2026.03.22',
-    category: 'Layanan Lensa',
-    title: 'Layanan ganti lensa memakai frame lama kesayangan — cukup bayar paket lensa tanpa ongkos pasang',
+    id: 'info-reimburse',
+    date: '2026.03.28',
+    category: 'Asuransi & HRD',
+    title: 'Panduan klaim reimburse kacamata kantor & asuransi kesehatan — kuitansi resmi RO',
     image: '/images/categories/cat-ganti-lensa.webp',
-    href: '/lensa-dan-layanan#ganti-lensa',
+    href: '/panduan/cara-reimburse-kacamata-asuransi-kantor',
   },
   {
-    id: 'info-garansi',
+    id: 'info-minus-tinggi',
+    date: '2026.03.10',
+    category: 'Tips Lensa',
+    title: 'Rahasia memilih frame & lensa tipis High-Index 1.67 untuk minus -4.00 ke atas',
+    image: '/images/frames/boss-1458-titanium-champagne-gold-detail.webp',
+    href: '/panduan/memilih-kacamata-minus-tinggi',
+  },
+  {
+    id: 'info-softlens',
     date: '2026.02.18',
-    category: 'Garansi Resmi',
-    title: 'Garansi adaptasi resep 14 hari & kartu garansi keaslian resmi Essilor, Hoya, dan ZEISS',
+    category: 'Lensa Kontak',
+    title: `Tersedia softlens harian, bulanan & konsultasi pemula gratis di gerai ${storeConfig.cityArea}`,
     image: '/images/categories/cat-lens.webp',
-    href: '/lensa-dan-layanan#merek-lensa',
-  },
-  {
-    id: 'info-perawatan',
-    date: '2026.01.12',
-    category: 'Perawatan Gratis',
-    title: 'Gratis cuci mesin ultrasonik, penggantian nosepad standar, dan stel gagang seumur hidup',
-    image: '/images/frames/moscot-lemtosh-optical-black-detail.webp',
-    href: '/lensa-dan-layanan#faq',
+    href: '/softlens',
   },
 ];
 ---
@@ -60,10 +59,10 @@ const infoItems: readonly InfoItem[] = [
         Information
       </h2>
       <a
-        href="/lensa-dan-layanan#faq"
+        href="/panduan"
         class="inline-flex min-h-[40px] items-center gap-1 text-xs font-medium text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary sm:text-[13px]"
       >
-        <span>Daftar layanan &amp; FAQ</span>
+        <span>Semua panduan &amp; artikel</span>
         <span aria-hidden="true">›</span>
       </a>
     </div>
