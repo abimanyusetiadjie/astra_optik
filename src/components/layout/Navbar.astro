@@ -481,6 +481,21 @@ function isActive(prefix: string): boolean {
             </a>
           </li>
           <li>
+            <a href="/#try-on" data-mega-close class="block px-3 py-2 text-secondary hover:bg-surface hover:text-primary">
+              Private In-Store &amp; Home Try-On
+            </a>
+          </li>
+          <li>
+            <button
+              type="button"
+              data-open-style-finder
+              data-mega-close
+              class="block w-full cursor-pointer px-3 py-2 text-left text-secondary hover:bg-surface hover:text-primary"
+            >
+              Panduan Gaya (Quiz Bentuk Wajah)
+            </button>
+          </li>
+          <li>
             <a href="/lensa-dan-layanan#ganti-lensa" data-mega-close class="block px-3 py-2 text-secondary hover:bg-surface hover:text-primary">
               Layanan Penggantian Lensa Frame Lama
             </a>
@@ -588,6 +603,17 @@ function isActive(prefix: string): boolean {
           <a href="/lensa-dan-layanan#ganti-lensa" data-mobile-nav-link class="py-2 text-xs text-secondary">
             Ganti Lensa Frame Lama
           </a>
+          <a href="/#try-on" data-mobile-nav-link class="py-2 text-xs text-secondary">
+            Private &amp; Home Try-On
+          </a>
+          <button
+            type="button"
+            data-open-style-finder
+            data-mobile-nav-link
+            class="py-2 text-left text-xs font-medium text-primary"
+          >
+            Panduan Gaya (Quiz Bentuk Wajah)
+          </button>
           <a href="/lensa-dan-layanan#faq" data-mobile-nav-link class="py-2 text-xs text-secondary">
             FAQ &amp; Garansi Resmi
           </a>
@@ -740,6 +766,12 @@ function isActive(prefix: string): boolean {
           detail: purpose ? { purpose } : undefined,
         })
       );
+      return;
+    }
+
+    const styleFinderTrigger = target.closest('[data-open-style-finder]');
+    if (styleFinderTrigger) {
+      window.dispatchEvent(new CustomEvent('open-style-finder'));
       return;
     }
 

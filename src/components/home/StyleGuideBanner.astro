@@ -1,0 +1,60 @@
+---
+import { storeConfig } from '../../data/store';
+---
+
+<section aria-labelledby="style-guide-heading" class="bg-canvas py-12 md:py-16">
+  <div data-reveal class="mx-auto max-w-[1296px] px-5 md:px-8">
+    <div class="relative overflow-hidden bg-ink-dark">
+      <img
+        src="/images/frames/levis-lv5016-heritage-round-antique-bronze-angle.webp"
+        alt={`Panduan memilih frame sesuai bentuk wajah di ${storeConfig.brandName}`}
+        width="900"
+        height="675"
+        loading="lazy"
+        decoding="async"
+        class="h-[340px] w-full object-cover object-[50%_24%] opacity-60 sm:h-[380px] md:h-[420px]"
+      />
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 bg-gradient-to-r from-black/82 via-black/48 to-black/15"
+      />
+
+      <div class="absolute inset-0 flex flex-col justify-between p-6 text-white sm:p-10 md:p-14">
+        <p class="text-[11px] font-semibold tracking-[0.24em] text-white/85 uppercase">
+          STYLE GUIDE · 3 LANGKAH RINGKAS
+        </p>
+
+        <div class="max-w-xl space-y-3.5">
+          <h2
+            id="style-guide-heading"
+            class="font-serif text-[28px] font-normal leading-[1.15] tracking-normal text-white sm:text-[36px] md:text-[42px]"
+          >
+            Temukan bingkai terbaik untuk bentuk wajah Anda.
+          </h2>
+          <p class="max-w-md text-[13.5px] font-light leading-relaxed text-white/85 sm:text-[14.5px]">
+            Jawab 3 pertanyaan singkat seputar bentuk wajah, aktivitas layar, dan gaya harian —
+            kami pilihkan 2 frame serta paket lensa paling proporsional untuk Anda.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="button"
+              data-open-style-finder
+              class="inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-full border border-white bg-white px-7 py-2.5 text-[12.5px] font-semibold tracking-[0.1em] text-primary uppercase transition-colors hover:bg-transparent hover:text-white"
+            >
+              <span>Mulai Panduan Gaya</span>
+              <span aria-hidden="true" class="ml-2">›</span>
+            </button>
+
+            <a
+              href="#search-frame"
+              data-open-search-tab="users"
+              class="inline-flex min-h-[44px] items-center px-2 text-[12.5px] font-medium text-white/90 underline decoration-white/45 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+            >
+              Atau filter langsung di katalog
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

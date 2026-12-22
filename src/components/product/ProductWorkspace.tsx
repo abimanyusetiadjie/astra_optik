@@ -210,11 +210,35 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                 <p className="text-[15px] leading-relaxed text-secondary">
                   {frame.shortDescription}
                 </p>
-                <div className="flex items-baseline gap-2 pt-1">
-                  <span className="price-tabular text-2xl font-extrabold text-primary">
-                    {formatRupiah(frame.basePrice)}
+
+                {/* Craftsmanship Material & Fit Spec Badges */}
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <span className="rounded-md bg-slate-tint px-3 py-1 text-[11.5px] font-medium text-slate-ink">
+                    {frame.material}
                   </span>
-                  <span className="text-xs text-secondary">Harga frame saja</span>
+                  <span className="rounded-md bg-slate-tint px-3 py-1 text-[11.5px] font-medium text-slate-ink">
+                    {frame.hingeType}
+                  </span>
+                  <span className="rounded-md bg-slate-tint px-3 py-1 text-[11.5px] font-medium text-slate-ink">
+                    Garansi Adaptasi 14 Hari
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-baseline justify-between gap-2 pt-1">
+                  <div className="flex items-baseline gap-2">
+                    <span className="price-tabular text-2xl font-extrabold text-primary">
+                      {formatRupiah(frame.basePrice)}
+                    </span>
+                    <span className="text-xs text-secondary">Harga frame saja</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => window.dispatchEvent(new CustomEvent('open-style-finder'))}
+                    className="inline-flex min-h-[36px] cursor-pointer items-center text-xs font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+                  >
+                    Cek kecocokan bentuk wajah ›
+                  </button>
                 </div>
               </div>
 

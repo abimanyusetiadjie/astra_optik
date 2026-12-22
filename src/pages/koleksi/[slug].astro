@@ -73,6 +73,7 @@ const pageDescription = `${frame.shortDescription} Harga frame mulai ${formatRup
   description={pageDescription}
   ogImage={defaultVariant?.frontImage ?? '/favicon.svg'}
   productSchema={productSchema}
+  hasMobileStickyBar={true}
 >
   <ProductWorkspace client:load frame={frame} lenses={lensPackages} />
 

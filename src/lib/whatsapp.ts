@@ -97,6 +97,19 @@ export function buildLensReplaceUrl(lensPackage?: LensPackage): string {
 }
 
 /**
+ * Tautan WhatsApp untuk reservasi layanan Home / Office Try-On di area layanan gerai.
+ */
+export function buildHomeTryOnUrl(mode: 'home' | 'corporate' = 'home'): string {
+  const serviceLabel =
+    mode === 'corporate' ? 'Office / Corporate Try-On' : 'Home Try-On';
+  const message =
+    `Halo ${storeConfig.brandName}, saya tertarik menanyakan ketersediaan jadwal layanan ${serviceLabel} ` +
+    `dan cek mata untuk area ${storeConfig.cityArea}. Bagaimana syarat dan jadwal yang tersedia?`;
+
+  return buildWhatsAppUrl(message);
+}
+
+/**
  * Tautan WhatsApp untuk konsultasi umum dari Hero atau seksi lokasi.
  */
 export function buildGeneralConsultUrl(topic?: string): string {

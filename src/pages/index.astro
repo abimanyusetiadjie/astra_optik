@@ -1,12 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
+import UrbanTrustStrip from '../components/home/UrbanTrustStrip.astro';
 import RankingShowcase from '../components/home/RankingShowcase';
 import ServicesHighlight from '../components/home/ServicesHighlight.astro';
 import SpecialCollections from '../components/home/SpecialCollections.astro';
+import StyleGuideBanner from '../components/home/StyleGuideBanner.astro';
 import OwndaysSearchMatrix from '../components/home/OwndaysSearchMatrix';
+import DetailsMatter from '../components/home/DetailsMatter';
 import BrandStrip from '../components/home/BrandStrip.astro';
 import LensPackagesSection from '../components/home/LensPackagesSection.astro';
+import StyleLookbook from '../components/home/StyleLookbook';
+import TryOnExperience from '../components/home/TryOnExperience.astro';
 import StoreInformation from '../components/home/StoreInformation.astro';
 import Testimonials from '../components/home/Testimonials.astro';
 import StoreLocation from '../components/home/StoreLocation.astro';
@@ -15,7 +20,7 @@ import { sortedCuratedFrames } from '../data/frames';
 import { storeConfig } from '../data/store';
 
 const pageTitle = `${storeConfig.brandName} — Optik Multi-Brand Resmi ${storeConfig.cityArea}`;
-const pageDescription = `${storeConfig.tagline}. Koleksi kacamata & sunglasses multi-brand original, pencarian berdasarkan bentuk, ukuran, bahan & warna, harga lensa transparan, serta pemeriksaan mata gratis di gerai ${storeConfig.cityArea}.`;
+const pageDescription = `${storeConfig.tagline}. Koleksi kacamata & sunglasses multi-brand original, panduan gaya bentuk wajah, pencarian berdasarkan tipe, bahan & warna, harga lensa transparan, serta pemeriksaan mata gratis di gerai ${storeConfig.cityArea}.`;
 ---
 
 <BaseLayout
@@ -23,36 +28,51 @@ const pageDescription = `${storeConfig.tagline}. Koleksi kacamata & sunglasses m
   description={pageDescription}
   ogImage="/images/hero/hero-editorial.webp"
 >
-  <!-- 1. Full-Width Horizontal Campaign Slider + Bottom Dots (l-top__main) -->
+  <!-- 1. Full-Width Horizontal Campaign Slider + Bottom Dots -->
   <Hero />
 
-  <!-- 2. Weekly Ranking / New Arrivals / Staff Picks + ALL/MEN/WOMEN Carousel (l-ranking) -->
+  <!-- 1b. Urban Hospitality Value Strip (Cashless, Free Eye Exam, 14-Day Adaptation) -->
+  <UrbanTrustStrip />
+
+  <!-- 2. Weekly Ranking / New Arrivals / Staff Picks + ALL/MEN/WOMEN Carousel -->
   <RankingShowcase client:visible frames={sortedCuratedFrames} />
 
-  <!-- 3. Signature #E3E3E3 Architectural Services Band (p-services) -->
+  <!-- 3. Signature #E3E3E3 Architectural Services Band -->
   <ServicesHighlight />
 
-  <!-- 4. "Berita Terbaru" 3-Column Square Feature Grid (p-special) -->
+  <!-- 4. "Berita Terbaru" 3-Column Square Feature Grid -->
   <SpecialCollections />
 
-  <!-- 5. Iconic 4-Tab "Mencari kacamata" (Tipe / Ukuran & Wajah / Bahan / Warna) + Live Grid (p-search) -->
+  <!-- 4b. Editorial Style Guide Banner -> 3-Step Interactive Style Finder Quiz -->
+  <StyleGuideBanner />
+
+  <!-- 5. Iconic 4-Tab "Mencari kacamata" (Tipe / Ukuran & Wajah / Bahan / Warna) + Live Grid -->
   <OwndaysSearchMatrix client:visible frames={sortedCuratedFrames} />
 
-  <!-- 6. "Brand populer" 3x2 Visual Brand Tiles + Official Lens Partners (l-top__brands) -->
+  <!-- 5b. "DETAILS MATTER" 50/50 Interactive Material & Craftsmanship Split -->
+  <DetailsMatter client:visible />
+
+  <!-- 6. "Brand populer" 3x2 Visual Brand Tiles + Official Lens Partners -->
   <BrandStrip />
 
   <!-- 7. Transparent Lens Pricing + Interactive Minus Thickness & Coating Lab -->
   <LensPackagesSection />
 
-  <!-- 8. "Information" Dated 159:91 Store Notice Grid (l-information) -->
+  <!-- 7b. "STYLE POWERED BY YOU" Shoppable Editorial Lookbook -->
+  <StyleLookbook client:visible frames={sortedCuratedFrames} />
+
+  <!-- 7c. Private In-Store Fitting & Home / Office Try-On Hospitality -->
+  <TryOnExperience />
+
+  <!-- 8. "Information" Dated 159:91 Store Notice Grid -->
   <StoreInformation />
 
   <!-- 9. Verified Local Google Maps Reviews -->
   <Testimonials />
 
-  <!-- 10. "Pencarian toko" Split Store Banner with Live WIB Status & Maps (l-shop) -->
+  <!-- 10. "Pencarian toko" Split Store Banner with Live WIB Status & Maps -->
   <StoreLocation />
 
-  <!-- 11. Full-Width Optical Care Promise Closing Banner (l-csr) -->
+  <!-- 11. Full-Width Optical Care Promise Closing Banner -->
   <CarePromiseBanner />
 </BaseLayout>
