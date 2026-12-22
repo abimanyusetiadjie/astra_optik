@@ -1,54 +1,20 @@
 ---
-const categories = [
-  {
-    eyebrow: '01 · OPTIK HARIAN',
-    title: 'Kacamata Optik',
-    subtitle: 'Acetate klasik hingga beta-titanium ringan',
-    href: '/#koleksi',
-    shapeFilter: 'all',
-    image: '/images/categories/cat-optical.webp',
-    alt: 'Model mengenakan kacamata optik modern bergaya minimalis',
-  },
-  {
-    eyebrow: '02 · PROTEKSI UV',
-    title: 'Sunglasses',
-    subtitle: 'Polarized & bisa pasang lensa minus berwarna',
-    href: '/#koleksi',
-    shapeFilter: 'sunglasses',
-    image: '/images/categories/cat-sunglasses.webp',
-    alt: 'Model mengenakan sunglasses klasik anti-silau',
-  },
-  {
-    eyebrow: '03 · SIMPLE PRICING',
-    title: 'Sistem Lensa',
-    subtitle: 'CRMC, Blueray, Bluechromic & High-Index 1.67',
-    href: '/lensa-dan-layanan',
-    shapeFilter: '',
-    image: '/images/categories/cat-lens.webp',
-    alt: 'Close-up kejernihan lensa optik dan bingkai metal modern',
-  },
-  {
-    eyebrow: '04 · LAYANAN GERAI',
-    title: 'Ganti Lensa Saja',
-    subtitle: 'Pakai frame lama kesayangan, gratis cuci ultrasonik',
-    href: '/lensa-dan-layanan#ganti-lensa',
-    shapeFilter: '',
-    image: '/images/categories/cat-ganti-lensa.webp',
-    alt: 'Etalase kurasi kacamata di gerai optik modern',
-  },
-] as const;
+import { upgradeLensPackages } from '../../data/lenses';
+import { formatRupiah } from '../../lib/format';
+
+const minLensPrice = Math.min(...upgradeLensPackages.map((p) => p.addonPrice));
 ---
 
 <section aria-labelledby="category-showcase-heading" class="bg-canvas py-14 md:py-20">
-  <div class="mx-auto max-w-7xl px-5 md:px-8">
+  <div data-reveal class="mx-auto max-w-7xl px-5 md:px-8">
     <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
       <div class="space-y-1.5">
-        <p class="eyebrow-label">KATEGORI PILIHAN</p>
+        <p class="eyebrow-label">FEATURED COLLECTIONS</p>
         <h2
           id="category-showcase-heading"
           class="font-sans text-2xl font-extrabold tracking-[-0.025em] text-primary md:text-[32px]"
         >
-          Temukan Gaya &amp; Lensa yang Tepat
+          Eksplorasi Kategori &amp; Layanan Unggulan
         </h2>
       </div>
 
@@ -56,53 +22,154 @@ const categories = [
         href="#koleksi"
         class="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-bold tracking-[0.08em] text-primary uppercase underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
       >
-        <span>Lihat Semua Koleksi</span>
+        <span>Lihat Semua Frame</span>
         <span aria-hidden="true">→</span>
       </a>
     </div>
 
-    <!-- 4 Kartu Foto Lookbook Kategori (20% Saturdays Lifestyle) -->
-    <div class="mt-8 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
-      {
-        categories.map((cat) => (
+    <!-- Asymmetric Japanese Editorial Bento Grid (70% OWNDAYS × 20% Saturdays) -->
+    <div class="mt-8 grid grid-cols-1 gap-4 md:gap-5 lg:grid-cols-12">
+      <!-- KIRI BESAR (6 Kolom): Kacamata Optik Harian -->
+      <a
+        href="/#koleksi"
+        data-nav-shape-filter="all"
+        class="group relative block min-h-[380px] overflow-hidden bg-surface lg:col-span-6 lg:min-h-[540px]"
+      >
+        <img
+          src="/images/categories/cat-optical.webp"
+          alt="Model mengenakan kacamata optik modern bergaya minimalis"
+          width="720"
+          height="900"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+        />
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
+        />
+        <div class="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
+          <p class="text-[10px] font-bold tracking-[0.16em] text-white/80 uppercase">
+            01 · OPTICAL EYEWEAR
+          </p>
+          <h3 class="mt-1.5 font-sans text-2xl font-extrabold text-white sm:text-3xl">
+            Kacamata Optik Harian
+          </h3>
+          <p class="mt-2 max-w-md text-sm leading-relaxed text-neutral-200">
+            Kurasi siluet bulat, kotak, browline, dan beta-titanium Jepang yang proporsional untuk
+            wajah Asia.
+          </p>
+          <span class="mt-4 inline-flex items-center gap-2 border-b border-white/60 pb-1 text-xs font-bold tracking-[0.1em] text-white uppercase transition-all group-hover:gap-3 group-hover:border-white">
+            <span>Lihat Koleksi Optik</span>
+            <span aria-hidden="true">→</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- KANAN (6 Kolom): 2 Kartu Atas + 1 Banner Horizontal Bawah -->
+      <div class="flex flex-col gap-4 md:gap-5 lg:col-span-6">
+        <div class="grid flex-1 grid-cols-2 gap-4 md:gap-5">
+          <!-- 02: Sunglasses -->
           <a
-            href={cat.href}
-            data-nav-shape-filter={cat.shapeFilter || undefined}
-            class="group relative block aspect-[4/5] overflow-hidden bg-surface"
+            href="/#koleksi"
+            data-nav-shape-filter="sunglasses"
+            class="group relative block min-h-[240px] overflow-hidden bg-surface sm:min-h-[285px]"
           >
             <img
-              src={cat.image}
-              alt={cat.alt}
+              src="/images/categories/cat-sunglasses.webp"
+              alt="Model mengenakan sunglasses klasik anti-silau"
               width="720"
               height="900"
               loading="lazy"
               decoding="async"
-              class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+              class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
             />
-
             <div
               aria-hidden="true"
               class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"
             />
-
-            <div class="absolute inset-x-0 bottom-0 p-4 text-white sm:p-6">
+            <div class="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
               <p class="text-[10px] font-bold tracking-[0.14em] text-white/75 uppercase">
-                {cat.eyebrow}
+                02 · UV400
               </p>
-              <h3 class="mt-1 font-sans text-base font-bold text-white sm:text-xl">
-                {cat.title}
+              <h3 class="mt-1 font-sans text-base font-extrabold text-white sm:text-xl">
+                Sunglasses
               </h3>
-              <p class="mt-1 hidden text-xs leading-relaxed text-neutral-200 sm:block">
-                {cat.subtitle}
-              </p>
-              <span class="mt-2.5 inline-flex items-center gap-1 text-[11px] font-bold tracking-[0.08em] text-white uppercase transition-transform duration-200 group-hover:translate-x-1">
-                <span>Eksplorasi</span>
-                <span aria-hidden="true">→</span>
+              <span class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold tracking-[0.08em] text-white uppercase transition-transform group-hover:translate-x-1">
+                <span>Lihat →</span>
               </span>
             </div>
           </a>
-        ))
-      }
+
+          <!-- 03: Sistem Lensa -->
+          <a
+            href="/lensa-dan-layanan"
+            class="group relative block min-h-[240px] overflow-hidden bg-surface sm:min-h-[285px]"
+          >
+            <img
+              src="/images/categories/cat-lens.webp"
+              alt="Close-up kejernihan lensa optik dan bingkai metal modern"
+              width="720"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+            />
+            <div
+              aria-hidden="true"
+              class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"
+            />
+            <div class="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
+              <p class="text-[10px] font-bold tracking-[0.14em] text-white/75 uppercase">
+                03 · LENS LAB
+              </p>
+              <h3 class="mt-1 font-sans text-base font-extrabold text-white sm:text-xl">
+                Sistem Lensa
+              </h3>
+              <span class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold tracking-[0.08em] text-white uppercase transition-transform group-hover:translate-x-1">
+                <span>Bandingkan →</span>
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <!-- 04: Horizontal Feature Banner — Ganti Lensa Frame Lama -->
+        <a
+          href="/lensa-dan-layanan#ganti-lensa"
+          class="group relative block min-h-[210px] overflow-hidden bg-ink-dark sm:min-h-[235px]"
+        >
+          <img
+            src="/images/categories/cat-ganti-lensa.webp"
+            alt="Etalase kurasi kacamata di gerai optik modern"
+            width="720"
+            height="900"
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 h-full w-full object-cover opacity-55 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          />
+          <div
+            aria-hidden="true"
+            class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/68 to-black/25"
+          />
+          <div class="relative z-10 flex h-full flex-col justify-between p-6 text-white sm:p-7">
+            <p class="text-[10px] font-bold tracking-[0.16em] text-white/75 uppercase">
+              04 · LAYANAN GANTI LENSA
+            </p>
+            <div class="mt-4 max-w-md space-y-1.5">
+              <h3 class="font-sans text-xl font-extrabold text-white sm:text-2xl">
+                Punya Frame Lama? Ganti Lensa Saja
+              </h3>
+              <p class="text-xs leading-relaxed text-neutral-200 sm:text-sm">
+                Mulai <span class="price-tabular font-bold text-white">{formatRupiah(minLensPrice)}</span>{' '}
+                — gratis cek mata, stel gagang, &amp; cuci ultrasonik tanpa ongkos pasang tambahan.
+              </p>
+            </div>
+            <span class="mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.1em] text-white uppercase transition-transform group-hover:translate-x-1">
+              <span>Lihat 3 Langkah Mudah →</span>
+            </span>
+          </div>
+        </a>
+      </div>
     </div>
   </div>
 </section>

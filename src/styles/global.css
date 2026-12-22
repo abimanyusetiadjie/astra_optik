@@ -15,7 +15,6 @@
   --color-border-subtle: #E5E5E5;
   --color-whatsapp: #15803D;
 
-  /* Typography — Crisp Japanese Optical Precision Sans */
   --font-serif: "DM Serif Display", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif;
 }
@@ -98,4 +97,111 @@
 .price-tabular {
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
+}
+
+/* Smooth Scroll-Reveal Micro-Motion (Zero External Libraries) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero Progress Bar & Subtle Ken Burns Motion */
+@keyframes heroProgressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-bar {
+  transform-origin: left center;
+  animation: heroProgressFill 6500ms linear forwards;
+}
+
+.hero-progress-paused {
+  animation-play-state: paused;
+}
+
+@keyframes subtlePulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.hotspot-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1.5px solid #ffffff;
+  animation: subtlePulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Custom Crisp Range Slider for OWNDAYS Minus Thickness Simulator */
+input[type="range"].owndays-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #d4d4d4;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].owndays-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #000000;
+  border: 3px solid #ffffff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+input[type="range"].owndays-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].owndays-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #000000;
+  border: 3px solid #ffffff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .hero-progress-bar,
+  .hotspot-pulse::after {
+    animation: none !important;
+  }
 }

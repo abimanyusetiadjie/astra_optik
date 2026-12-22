@@ -1,12 +1,23 @@
-import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Feather, RotateCcw, Store } from 'lucide-react';
+import { useEffect, useMemo, useState, type MouseEvent } from 'react';
+import {
+  ArrowRight,
+  Check,
+  Eye,
+  Feather,
+  MessageCircle,
+  RotateCcw,
+  Store,
+  X,
+} from 'lucide-react';
 import { storeConfig } from '../../data/store';
-import { upgradeLensPackages } from '../../data/lenses';
-import { formatRupiah } from '../../lib/format';
+import { lensPackages, upgradeLensPackages } from '../../data/lenses';
+import { formatAddonRupiah, formatDimensions, formatRupiah } from '../../lib/format';
+import { buildProductOrderUrl } from '../../lib/whatsapp';
 import type { FaceShape, FrameFit, FrameProduct, FrameShape } from '../../types/optical';
 
 type FilterShape = 'all' | FrameShape;
 type FilterFitOrWeight = 'all' | FrameFit | 'lightweight';
+type SortMode = 'ranking' | 'price-asc' | 'price-desc' | 'lightest';
 
 interface CuratedCatalogProps {
   frames: FrameProduct[];
@@ -20,10 +31,15 @@ interface FilterFrameShapeDetail {
   shape?: FilterShape;
 }
 
+interface FilterFitDetail {
+  fit?: FilterFitOrWeight;
+}
+
 declare global {
   interface Window {
     __pendingFaceShapeFilter?: FaceShape | null;
     __pendingFrameShapeFilter?: string | null;
+    __pendingFitFilter?: string | null;
   }
 }
 
@@ -42,6 +58,7 @@ const FIT_SHORT_LABELS: Record<FrameFit, string> = {
 
 const VALID_FACE_SHAPES: readonly FaceShape[] = ['bulat', 'oval', 'kotak', 'hati'];
 const VALID_FILTER_SHAPES: readonly FilterShape[] = ['all', 'bulat', 'kotak', 'aviator', 'sunglasses'];
+const VALID_FIT_FILTERS: readonly FilterFitOrWeight[] = ['all', 'narrow', 'medium', 'wide', 'lightweight'];
 
 function isValidFaceShape(value: unknown): value is FaceShape {
   return typeof value === 'string' && (VALID_FACE_SHAPES as readonly string[]).includes(value);
@@ -49,6 +66,10 @@ function isValidFaceShape(value: unknown): value is FaceShape {
 
 function isValidFilterShape(value: unknown): value is FilterShape {
   return typeof value === 'string' && (VALID_FILTER_SHAPES as readonly string[]).includes(value);
+}
+
+function isValidFitFilter(value: unknown): value is FilterFitOrWeight {
+  return typeof value === 'string' && (VALID_FIT_FILTERS as readonly string[]).includes(value);
 }
 
 const SHAPE_FILTERS: readonly { id: FilterShape; label: string; sub: string }[] = [
@@ -123,6 +144,8 @@ export default function CuratedCatalog({ frames }: CuratedCatalogProps) {
   const [activeShape, setActiveShape] = useState<FilterShape>('all');
   const [activeFitFilter, setActiveFitFilter] = useState<FilterFitOrWeight>('all');
   const [activeFaceShape, setActiveFaceShape] = useState<FaceShape | null>(null);
+  const [sortMode, setSortMode] = useState<SortMode>('ranking');
+
   const [selectedVariantByFrame, setSelectedVariantByFrame] = useState<Record<string, string>>(
     () => {
       const initial: Record<string, string> = {};
@@ -134,6 +157,13 @@ export default function CuratedCatalog({ frames }: CuratedCatalogProps) {
       }
       return initial;
     }
+  );
+
+  // Quick View Interactive Modal State
+  const [quickViewFrameId, setQuickViewFrameId] = useState<string | null>(null);
+  const [quickViewPhotoIdx, setQuickViewPhotoIdx] = useState<number>(0);
+  const [quickViewLensId, setQuickViewLensId] = useState<string>(
+    lensPackages.find((l) => l.isDefault)?.id ?? lensPackages[0]?.id ?? 'frame-only'
   );
 
   useEffect(() => {
@@ -149,6 +179,13 @@ export default function CuratedCatalog({ frames }: CuratedCatalogProps) {
       setActiveFaceShape(null);
       setActiveFitFilter('all');
       window.__pendingFrameShapeFilter = null;
+    }
+
+    if (isValidFitFilter(window.__pendingFitFilter)) {
+      setActiveFitFilter(window.__pendingFitFilter);
+      setActiveShape('all');
+      setActiveFaceShape(null);
+      window.__pendingFitFilter = null;
     }
 
     const handleFaceShapeFilter = (event: Event) => {
@@ -171,13 +208,39 @@ export default function CuratedCatalog({ frames }: CuratedCatalogProps) {
       }
     };
 
+    const handleFitFilter = (event: Event) => {
+      const customEvent = event as CustomEvent<FilterFitDetail | undefined>;
+      const fit = customEvent.detail?.fit;
+      if (isValidFitFilter(fit)) {
+        setActiveFitFilter(fit);
+        setActiveShape('all');
+        setActiveFaceShape(null);
+      }
+    };
+
     window.addEventListener('filter-by-face-shape', handleFaceShapeFilter);
     window.addEventListener('filter-by-frame-shape', handleFrameShapeFilter);
+    window.addEventListener('filter-by-fit', handleFitFilter);
     return () => {
       window.removeEventListener('filter-by-face-shape', handleFaceShapeFilter);
       window.removeEventListener('filter-by-frame-shape', handleFrameShapeFilter);
+      window.removeEventListener('filter-by-fit', handleFitFilter);
     };
   }, []);
+
+  useEffect(() => {
+    if (!quickViewFrameId) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setQuickViewFrameId(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [quickViewFrameId]);
 
   const shapeCounts = useMemo(() => {
     const counts: Record<FilterShape, number> = {
@@ -194,7 +257,7 @@ export default function CuratedCatalog({ frames }: CuratedCatalogProps) {
   }, [frames]);
 
   const filteredFrames = useMemo(() => {
-    return frames.filter((frame) => {
+    const matching = frames.filter((frame) => {
       const matchesShape = activeShape === 'all' || frame.shape === activeShape;
       const matchesFace =
         activeFaceShape === null || frame.recommendedFaces.includes(activeFaceShape);
@@ -206,7 +269,25 @@ export default function CuratedCatalog({ frames }: CuratedCatalogProps) {
             : frame.fit === activeFitFilter;
       return matchesShape && matchesFace && matchesFit;
     });
-  }, [frames, activeShape, activeFaceShape, activeFitFilter]);
+
+    const sorted = [...matching];
+    switch (sortMode) {
+      case 'price-asc':
+        sorted.sort((a, b) => a.basePrice - b.basePrice);
+        break;
+      case 'price-desc':
+        sorted.sort((a, b) => b.basePrice - a.basePrice);
+        break;
+      case 'lightest':
+        sorted.sort((a, b) => a.dimensions.weightGrams - b.dimensions.weightGrams);
+        break;
+      case 'ranking':
+      default:
+        sorted.sort((a, b) => a.featuredOrder - b.featuredOrder);
+        break;
+    }
+    return sorted;
+  }, [frames, activeShape, activeFaceShape, activeFitFilter, sortMode]);
 
   const handleVariantSelect = (frameId: string, variantId: string) => {
     setSelectedVariantByFrame((prev) => ({
@@ -219,34 +300,74 @@ export default function CuratedCatalog({ frames }: CuratedCatalogProps) {
     window.dispatchEvent(new CustomEvent('open-booking-modal'));
   };
 
+  const openQuickView = (frameId: string) => {
+    setQuickViewFrameId(frameId);
+    setQuickViewPhotoIdx(0);
+    setQuickViewLensId(lensPackages.find((l) => l.isDefault)?.id ?? lensPackages[0]?.id ?? 'frame-only');
+  };
+
   const resetAllFilters = () => {
     setActiveShape('all');
     setActiveFitFilter('all');
     setActiveFaceShape(null);
+    setSortMode('ranking');
   };
+
+  const quickViewFrame = frames.find((f) => f.id === quickViewFrameId) ?? null;
+  const quickViewVariant = quickViewFrame
+    ? quickViewFrame.variants.find((v) => v.id === selectedVariantByFrame[quickViewFrame.id]) ??
+      quickViewFrame.variants[0]
+    : null;
+  const quickViewLens =
+    lensPackages.find((l) => l.id === quickViewLensId) ?? lensPackages[0];
+  const quickViewGallery = quickViewVariant
+    ? [
+        { label: 'Studio', src: quickViewVariant.frontImage, isModel: false },
+        { label: 'Dipakai', src: quickViewVariant.angleImage, isModel: true },
+        ...(quickViewVariant.detailImage
+          ? [{ label: 'Detail', src: quickViewVariant.detailImage, isModel: false }]
+          : []),
+      ]
+    : [];
 
   return (
     <section id="koleksi" className="scroll-mt-20 bg-canvas py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        {/* Header Seksi (70% OWNDAYS Search by Shape) */}
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        {/* Header Seksi + Live Sort Selector */}
+        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div className="max-w-xl space-y-2">
-            <p className="eyebrow-label">SEARCH BY SHAPE &amp; FIT</p>
+            <p className="eyebrow-label">SEARCH BY SHAPE &amp; WEEKLY RANKING</p>
             <h2 className="font-sans text-2xl font-extrabold tracking-[-0.025em] text-primary md:text-[34px]">
               Cari Frame Berdasarkan Bentuk &amp; Ukuran
             </h2>
             <p className="text-[15px] leading-relaxed text-secondary">
-              Pilih siluet bingkai, ukuran lebar, atau klik titik warna untuk melihat varian.
-              Buka detail produk untuk menghitung harga total frame + lensa secara instan.
+              Filter berdasarkan siluet atau bobot ringan, arahkan kursor untuk tampilan dipakai
+              model, atau klik <strong>Quick View</strong> untuk langsung hitung harga lensa.
             </p>
           </div>
 
-          <p className="price-tabular text-xs font-bold tracking-[0.06em] text-secondary uppercase">
-            {filteredFrames.length} / {frames.length} MODEL DITAMPILKAN
-          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="price-tabular text-xs font-bold tracking-[0.06em] text-secondary uppercase">
+              {filteredFrames.length} / {frames.length} MODEL
+            </span>
+            <label className="inline-flex items-center gap-2 text-xs font-semibold text-primary">
+              <span className="sr-only">Urutkan produk</span>
+              <select
+                value={sortMode}
+                onChange={(e) => setSortMode(e.target.value as SortMode)}
+                aria-label="Urutkan katalog frame"
+                className="min-h-[40px] cursor-pointer border border-border-subtle bg-pure px-3 py-1.5 text-xs font-bold text-primary focus:border-primary focus:outline-none"
+              >
+                <option value="ranking">Urutkan: Ranking Populer</option>
+                <option value="price-asc">Harga: Terendah</option>
+                <option value="price-desc">Harga: Tertinggi</option>
+                <option value="lightest">Bobot: Paling Ringan (g)</option>
+              </select>
+            </label>
+          </div>
         </div>
 
-        {/* ROW 1: OWNDAYS Iconic Wireframe Shape Cards */}
+        {/* ROW 1: OWNDAYS Wireframe Shape Selector */}
         <div
           role="tablist"
           aria-label="Filter bentuk frame"
@@ -292,7 +413,7 @@ export default function CuratedCatalog({ frames }: CuratedCatalogProps) {
           })}
         </div>
 
-        {/* ROW 2: OWNDAYS Quick Fit & Lightweight Air Filter Strip */}
+        {/* ROW 2: OWNDAYS Fit & Lightweight Air Filter Strip */}
         <div
           role="group"
           aria-label="Filter ukuran dan bobot frame"
@@ -352,7 +473,7 @@ export default function CuratedCatalog({ frames }: CuratedCatalogProps) {
           </div>
         )}
 
-        {/* Grid Katalog 3 Kolom (OWNDAYS Structured Specs × Saturdays Studio-to-Model Hover) */}
+        {/* Grid Katalog 3 Kolom + OWNDAYS Ranking + Quick View Overlay */}
         {filteredFrames.length > 0 ? (
           <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-11 md:grid-cols-2 lg:grid-cols-3">
             {filteredFrames.map((frame) => {
@@ -364,42 +485,57 @@ export default function CuratedCatalog({ frames }: CuratedCatalogProps) {
               if (!activeVariant) return null;
 
               const detailHref = `/koleksi/${frame.slug}`;
+              const rankLabel = frame.featuredOrder <= 3 ? `NO.0${frame.featuredOrder}` : null;
 
               return (
                 <article key={frame.id} className="group flex flex-col">
-                  {/* Foto Produk 4:3 — Studio -> Model Lookbook saat Hover */}
-                  <a
-                    href={detailHref}
-                    aria-label={`Lihat detail ${frame.brand} ${frame.modelName}`}
-                    className="relative block aspect-[4/3] overflow-hidden bg-surface"
-                  >
-                    {frame.badge && (
-                      <span className="absolute top-3 left-3 z-10 bg-primary px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-white uppercase">
-                        {frame.badge}
-                      </span>
-                    )}
+                  {/* Foto Produk 4:3 — Studio -> Model Lookbook + Slide-up Quick View */}
+                  <div className="relative aspect-[4/3] overflow-hidden bg-surface">
+                    <a
+                      href={detailHref}
+                      aria-label={`Lihat detail ${frame.brand} ${frame.modelName}`}
+                      className="block h-full w-full"
+                    >
+                      {/* Maksimal 1 Badge (Ranking atau Fitur) */}
+                      {(rankLabel || frame.badge) && (
+                        <span className="absolute top-3 left-3 z-10 bg-primary px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-white uppercase">
+                          {frame.badge ?? rankLabel}
+                        </span>
+                      )}
 
-                    <img
-                      src={activeVariant.frontImage}
-                      alt={`${frame.brand} ${frame.modelName} warna ${activeVariant.name} foto studio`}
-                      width="900"
-                      height="675"
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-opacity duration-400 group-hover:opacity-0"
-                    />
+                      <img
+                        src={activeVariant.frontImage}
+                        alt={`${frame.brand} ${frame.modelName} warna ${activeVariant.name} foto studio`}
+                        width="900"
+                        height="675"
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-opacity duration-400 group-hover:opacity-0"
+                      />
 
-                    <img
-                      src={activeVariant.angleImage}
-                      alt={`${frame.brand} ${frame.modelName} warna ${activeVariant.name} dipakai model`}
-                      width="900"
-                      height="675"
-                      loading="lazy"
-                      decoding="async"
-                      aria-hidden="true"
-                      className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-all duration-400 group-hover:scale-[1.02] group-hover:opacity-100"
-                    />
-                  </a>
+                      <img
+                        src={activeVariant.angleImage}
+                        alt={`${frame.brand} ${frame.modelName} warna ${activeVariant.name} dipakai model`}
+                        width="900"
+                        height="675"
+                        loading="lazy"
+                        decoding="async"
+                        aria-hidden="true"
+                        className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-all duration-400 group-hover:scale-[1.03] group-hover:opacity-100"
+                      />
+                    </a>
+
+                    {/* Slide-Up Quick View Trigger */}
+                    <button
+                      type="button"
+                      onClick={() => openQuickView(frame.id)}
+                      aria-label={`Pratinjau cepat ${frame.brand} ${frame.modelName}`}
+                      className="absolute right-3 bottom-3 z-20 inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 bg-pure/95 px-3.5 py-2 text-[11px] font-bold tracking-[0.08em] text-primary uppercase shadow-md transition-all duration-200 hover:bg-primary hover:text-white lg:translate-y-2 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100"
+                    >
+                      <Eye className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                      <span>Quick View</span>
+                    </button>
+                  </div>
 
                   {/* OWNDAYS Structured Spec & Simple Pricing Info */}
                   <div className="mt-4 flex flex-1 flex-col justify-between space-y-3">
@@ -415,10 +551,7 @@ export default function CuratedCatalog({ frames }: CuratedCatalogProps) {
                       </div>
 
                       <h3 className="text-[17px] font-bold text-primary">
-                        <a
-                          href={detailHref}
-                          className="transition-opacity hover:opacity-70"
-                        >
+                        <a href={detailHref} className="transition-opacity hover:opacity-70">
                           {frame.modelName}
                         </a>
                       </h3>
@@ -502,7 +635,7 @@ export default function CuratedCatalog({ frames }: CuratedCatalogProps) {
           </div>
         )}
 
-        {/* Store Teaser Banner Kontras Hitam (20% Saturdays Try-In-Store Warmth × OWNDAYS Contrast) */}
+        {/* Store Teaser Banner Kontras Hitam */}
         <div className="mt-16 bg-ink-dark p-7 text-white md:mt-20 md:p-11">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-2xl space-y-2.5">
@@ -531,6 +664,188 @@ export default function CuratedCatalog({ frames }: CuratedCatalogProps) {
           </div>
         </div>
       </div>
+
+      {/* ========== OWNDAYS LIVE QUICK-VIEW MODAL ========== */}
+      {quickViewFrame && quickViewVariant && quickViewLens && (
+        <div
+          role="presentation"
+          onClick={(e: MouseEvent<HTMLDivElement>) => {
+            if (e.target === e.currentTarget) setQuickViewFrameId(null);
+          }}
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 sm:items-center sm:p-5"
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Pratinjau cepat ${quickViewFrame.brand} ${quickViewFrame.modelName}`}
+            className="relative grid max-h-[92dvh] w-full max-w-4xl grid-cols-1 overflow-y-auto bg-pure text-primary shadow-2xl md:grid-cols-12"
+          >
+            <button
+              type="button"
+              onClick={() => setQuickViewFrameId(null)}
+              aria-label="Tutup pratinjau cepat"
+              className="absolute top-3 right-3 z-20 inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-border-subtle bg-pure text-primary transition-colors hover:bg-primary hover:text-white"
+            >
+              <X className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
+            </button>
+
+            {/* Gallery Side */}
+            <div className="flex flex-col justify-between bg-surface p-5 md:col-span-6 md:p-6">
+              <div className="aspect-[4/3] overflow-hidden bg-pure">
+                <img
+                  src={quickViewGallery[quickViewPhotoIdx]?.src ?? quickViewVariant.frontImage}
+                  alt={`${quickViewFrame.brand} ${quickViewFrame.modelName} ${quickViewVariant.name}`}
+                  width="900"
+                  height="675"
+                  className={`h-full w-full object-cover ${
+                    quickViewGallery[quickViewPhotoIdx]?.isModel ? 'object-top' : 'object-center'
+                  }`}
+                />
+              </div>
+
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                {quickViewGallery.map((g, i) => (
+                  <button
+                    key={g.label}
+                    type="button"
+                    onClick={() => setQuickViewPhotoIdx(i)}
+                    className={`cursor-pointer border py-2 text-[11px] font-bold tracking-[0.06em] uppercase transition-colors ${
+                      quickViewPhotoIdx === i
+                        ? 'border-primary bg-primary text-white'
+                        : 'border-border-subtle bg-pure text-primary hover:border-primary'
+                    }`}
+                  >
+                    {g.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Configurator Side */}
+            <div className="flex flex-col justify-between space-y-5 p-6 md:col-span-6">
+              <div className="space-y-4">
+                <div>
+                  <p className="eyebrow-label">{quickViewFrame.brand}</p>
+                  <h3 className="mt-1 text-xl font-extrabold text-primary">
+                    {quickViewFrame.modelName}
+                  </h3>
+                  <p className="price-tabular mt-1 text-xs text-secondary">
+                    {formatDimensions(quickViewFrame.dimensions)} ·{' '}
+                    {quickViewFrame.dimensions.weightGrams}g · {quickViewFrame.material}
+                  </p>
+                </div>
+
+                {/* Color Swatch */}
+                <div className="space-y-2">
+                  <p className="text-xs font-bold text-primary">
+                    Warna: <span className="font-normal text-secondary">{quickViewVariant.name}</span>
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {quickViewFrame.variants.map((v) => {
+                      const active = v.id === quickViewVariant.id;
+                      return (
+                        <button
+                          key={v.id}
+                          type="button"
+                          onClick={() => {
+                            handleVariantSelect(quickViewFrame.id, v.id);
+                            setQuickViewPhotoIdx(0);
+                          }}
+                          aria-label={`Pilih warna ${v.name}`}
+                          className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${
+                            active
+                              ? 'border-primary bg-pure text-primary ring-1 ring-primary'
+                              : 'border-border-subtle bg-surface text-secondary hover:border-primary'
+                          }`}
+                        >
+                          <span
+                            style={{ backgroundColor: v.hex }}
+                            className="h-3.5 w-3.5 rounded-full border border-black/20"
+                          />
+                          <span>{v.name}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Mini Lens Selector */}
+                <div className="space-y-2">
+                  <p className="text-xs font-bold text-primary uppercase tracking-[0.06em]">
+                    Pilih Paket Lensa
+                  </p>
+                  <div className="space-y-1.5">
+                    {lensPackages.map((pkg) => {
+                      const selected = pkg.id === quickViewLens.id;
+                      return (
+                        <button
+                          key={pkg.id}
+                          type="button"
+                          onClick={() => setQuickViewLensId(pkg.id)}
+                          className={`flex min-h-[42px] w-full cursor-pointer items-center justify-between border px-3 py-2 text-left text-xs transition-colors ${
+                            selected
+                              ? 'border-primary bg-surface font-bold text-primary'
+                              : 'border-border-subtle bg-pure text-secondary hover:border-primary/50 hover:text-primary'
+                          }`}
+                        >
+                          <span className="flex items-center gap-2">
+                            <span
+                              className={`inline-flex h-4 w-4 items-center justify-center rounded-full border ${
+                                selected ? 'border-primary bg-primary text-white' : 'border-border-subtle'
+                              }`}
+                            >
+                              {selected && <Check className="h-2.5 w-2.5" strokeWidth={3} />}
+                            </span>
+                            <span>{pkg.name}</span>
+                          </span>
+                          <span className="price-tabular font-bold text-primary">
+                            {formatAddonRupiah(pkg.addonPrice)}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Total + CTAs */}
+              <div className="space-y-3 border-t border-border-subtle pt-4">
+                <div className="flex items-baseline justify-between">
+                  <span className="text-xs font-bold tracking-[0.06em] text-secondary uppercase">
+                    Estimasi Total
+                  </span>
+                  <span className="price-tabular text-2xl font-extrabold text-primary">
+                    {formatRupiah(quickViewFrame.basePrice + quickViewLens.addonPrice)}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <a
+                    href={buildProductOrderUrl({
+                      frame: quickViewFrame,
+                      variant: quickViewVariant,
+                      lensPackage: quickViewLens,
+                    })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 bg-primary px-4 py-2.5 text-xs font-bold tracking-[0.08em] text-white uppercase transition-colors hover:bg-accent-hover"
+                  >
+                    <MessageCircle className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+                    <span>Pesan via WA</span>
+                  </a>
+
+                  <a
+                    href={`/koleksi/${quickViewFrame.slug}`}
+                    className="inline-flex min-h-[46px] items-center justify-center border border-primary bg-pure px-4 py-2.5 text-xs font-bold tracking-[0.08em] text-primary uppercase transition-colors hover:bg-surface"
+                  >
+                    Detail Lengkap →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

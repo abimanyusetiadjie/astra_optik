@@ -1,13 +1,11 @@
 ---
-import { storeConfig } from '../../data/store';
 import { curatedFrames } from '../../data/frames';
 import { upgradeLensPackages } from '../../data/lenses';
 import { formatRupiah } from '../../lib/format';
-import { buildGeneralConsultUrl } from '../../lib/whatsapp';
+import HeroShowcase from './HeroShowcase';
 
 const lowestFramePrice = Math.min(...curatedFrames.map((frame) => frame.basePrice));
 const lowestLensPrice = Math.min(...upgradeLensPackages.map((pkg) => pkg.addonPrice));
-const consultWaUrl = buildGeneralConsultUrl();
 
 const owndaysPromises = [
   {
@@ -33,81 +31,15 @@ const owndaysPromises = [
 ] as const;
 ---
 
-<section class="relative overflow-hidden bg-ink-dark">
-  <!-- Full-Bleed Lifestyle Hero (20% Saturdays Photography × 70% OWNDAYS Typography & Pricing) -->
-  <div class="relative min-h-[540px] w-full sm:min-h-[600px] lg:min-h-[640px]">
-    <img
-      src="/images/hero/hero-editorial.webp"
-      alt={`Koleksi kacamata multi-brand modern di ${storeConfig.brandName} ${storeConfig.cityArea}`}
-      width="1600"
-      height="920"
-      loading="eager"
-      fetchpriority="high"
-      decoding="sync"
-      class="absolute inset-0 h-full w-full object-cover object-[68%_20%] sm:object-top"
-    />
+<section aria-label="Kampanye utama dan jaminan layanan">
+  <!-- Interactive Full-Bleed OWNDAYS Campaign Showcase -->
+  <HeroShowcase
+    client:load
+    lowestFramePrice={lowestFramePrice}
+    lowestLensPrice={lowestLensPrice}
+  />
 
-    <div
-      aria-hidden="true"
-      class="absolute inset-0 bg-gradient-to-t from-black/88 via-black/50 to-black/15 lg:bg-gradient-to-r lg:from-black/86 lg:via-black/45 lg:to-transparent"
-    />
-
-    <div class="relative z-10 mx-auto flex min-h-[540px] max-w-7xl items-end px-5 py-14 sm:min-h-[600px] md:px-8 lg:min-h-[640px] lg:items-center lg:py-20">
-      <div class="max-w-xl space-y-6 text-white">
-        <div class="inline-flex items-center gap-2.5 border border-white/30 bg-black/55 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.16em] text-white uppercase">
-          <span>SIMPLE PRICING · GERAI {storeConfig.cityArea}</span>
-        </div>
-
-        <h1 class="font-sans text-[34px] font-extrabold leading-[1.06] tracking-[-0.03em] text-white sm:text-[48px] lg:text-[56px]">
-          Kacamata Presisi.
-          <span class="block font-serif font-normal italic tracking-[-0.01em] text-white/95">
-            Harga Lensa Transparan.
-          </span>
-        </h1>
-
-        <p class="max-w-lg text-[15px] leading-relaxed text-neutral-200 sm:text-base">
-          Temukan frame multi-brand original mulai{' '}
-          <strong class="price-tabular font-bold text-white">
-            {formatRupiah(lowestFramePrice)}
-          </strong>{' '}
-          dengan sistem pilihan lensa jujur mulai{' '}
-          <strong class="price-tabular font-bold text-white">
-            +{formatRupiah(lowestLensPrice)}
-          </strong>
-          . Hitung totalnya di sini, lalu coba langsung &amp; periksa mata gratis di{' '}
-          {storeConfig.brandName}.
-        </p>
-
-        <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
-          <a
-            href="#koleksi"
-            class="inline-flex min-h-[48px] items-center justify-center bg-pure px-7 py-3 text-xs font-bold tracking-[0.1em] text-primary uppercase transition-colors hover:bg-surface"
-          >
-            Cari Berdasarkan Bentuk →
-          </a>
-
-          <button
-            type="button"
-            data-open-booking
-            class="inline-flex min-h-[48px] cursor-pointer items-center justify-center border border-white/75 bg-black/35 px-6 py-3 text-xs font-bold tracking-[0.1em] text-white uppercase transition-colors hover:bg-white hover:text-primary"
-          >
-            Booking Cek Mata Gratis
-          </button>
-
-          <a
-            href={consultWaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex min-h-[44px] items-center justify-center px-2 text-xs font-semibold text-white/90 underline decoration-white/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
-          >
-            Tanya Resep via WA
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- OWNDAYS 4-Point Numbered Optical Promise Bar -->
+  <!-- OWNDAYS 4-Point Numbered Optical Promise Strip -->
   <div class="border-b border-border-subtle bg-pure">
     <div class="mx-auto max-w-7xl px-5 py-6 md:px-8">
       <dl class="grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-4">

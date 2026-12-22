@@ -6,9 +6,9 @@ const consultWaUrl = buildGeneralConsultUrl();
 ---
 
 <section id="lokasi" class="scroll-mt-20 bg-canvas py-16 md:py-24">
-  <div class="mx-auto max-w-7xl px-5 md:px-8">
+  <div data-reveal class="mx-auto max-w-7xl px-5 md:px-8">
     <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-      <!-- Peta Lokasi Gerai (10% Optik Melawai Store Locator Clarity) -->
+      <!-- Peta Lokasi Gerai (10% Optik Melawai Store Locator) -->
       <div class="flex flex-col overflow-hidden border border-border-subtle bg-surface lg:col-span-6">
         <div class="relative min-h-[320px] flex-1 lg:min-h-[420px]">
           <iframe
@@ -28,11 +28,21 @@ const consultWaUrl = buildGeneralConsultUrl();
         </div>
       </div>
 
-      <!-- Informasi Alamat, Jadwal Optometris & Booking -->
+      <!-- Informasi Alamat, Live Status Buka & Jadwal Optometris -->
       <div class="flex flex-col justify-between border border-border-subtle bg-pure p-7 md:p-10 lg:col-span-6">
         <div class="space-y-6">
-          <div class="space-y-2">
-            <p class="eyebrow-label">STORE LOCATOR &amp; JADWAL OPTOMETRIS</p>
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="eyebrow-label">STORE LOCATOR &amp; JADWAL OPTOMETRIS</p>
+              <span
+                id="store-live-status"
+                class="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-[11px] font-bold text-primary"
+              >
+                <span aria-hidden="true" data-status-dot class="h-2 w-2 rounded-full bg-emerald-600"></span>
+                <span data-status-text>Buka Hari Ini</span>
+              </span>
+            </div>
+
             <h2 class="font-sans text-2xl font-extrabold tracking-[-0.025em] text-primary md:text-[32px]">
               Kunjungi {storeConfig.brandName}
             </h2>
@@ -43,10 +53,20 @@ const consultWaUrl = buildGeneralConsultUrl();
           </div>
 
           <div class="space-y-5 border-t border-border-subtle pt-5">
-            <div class="space-y-1">
-              <p class="text-[11px] font-bold tracking-[0.14em] text-primary uppercase">
-                Alamat Gerai
-              </p>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-[11px] font-bold tracking-[0.14em] text-primary uppercase">
+                  Alamat Gerai
+                </p>
+                <button
+                  type="button"
+                  id="copy-address-btn"
+                  data-address={storeConfig.address}
+                  class="inline-flex min-h-[40px] cursor-pointer items-center gap-1 border border-border-subtle px-3 py-1.5 text-[11px] font-bold text-primary transition-colors hover:border-primary hover:bg-surface"
+                >
+                  Salin Alamat
+                </button>
+              </div>
               <address class="not-italic text-[15px] leading-relaxed text-primary">
                 {storeConfig.address}
               </address>
@@ -105,3 +125,44 @@ const consultWaUrl = buildGeneralConsultUrl();
     </div>
   </div>
 </section>
+
+<script>
+  // Live WIB store status indicator
+  const statusWrap = document.getElementById('store-live-status');
+  if (statusWrap) {
+    const nowUtc = new Date();
+    const wibMs = nowUtc.getTime() + 7 * 60 * 60 * 1000;
+    const wib = new Date(wibMs);
+    const day = wib.getUTCDay(); // 0=Sun..6=Sat
+    const mins = wib.getUTCHours() * 60 + wib.getUTCMinutes();
+    const isOpen =
+      day === 0 ? mins >= 10 * 60 && mins < 19 * 60 : mins >= 9 * 60 + 30 && mins < 20 * 60 + 30;
+    const dot = statusWrap.querySelector('[data-status-dot]');
+    const label = statusWrap.querySelector('[data-status-text]');
+    if (dot && label) {
+      if (isOpen) {
+        dot.className = 'h-2 w-2 rounded-full bg-emerald-600';
+        label.textContent = 'Sedang Buka (WIB)';
+      } else {
+        dot.className = 'h-2 w-2 rounded-full bg-neutral-400';
+        label.textContent = day === 0 ? 'Tutup · Buka 09.30 WIB' : 'Tutup · Buka 09.30 WIB';
+      }
+    }
+  }
+
+  // 1-Click Copy Address feedback
+  const copyBtn = document.getElementById('copy-address-btn');
+  copyBtn?.addEventListener('click', async () => {
+    const addr = copyBtn.getAttribute('data-address');
+    if (!addr) return;
+    try {
+      await navigator.clipboard.writeText(addr);
+      copyBtn.textContent = 'Tersalin ✓';
+      window.setTimeout(() => {
+        copyBtn.textContent = 'Salin Alamat';
+      }, 2000);
+    } catch {
+      copyBtn.textContent = 'Salin Alamat';
+    }
+  });
+</script>

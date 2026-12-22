@@ -5,6 +5,7 @@ import CategoryShowcase from '../components/home/CategoryShowcase.astro';
 import BrandStrip from '../components/home/BrandStrip.astro';
 import CuratedCatalog from '../components/home/CuratedCatalog';
 import LensPackagesSection from '../components/home/LensPackagesSection.astro';
+import LookbookStrip from '../components/home/LookbookStrip';
 import StoreExperience from '../components/home/StoreExperience.astro';
 import FaceShapeGuide from '../components/home/FaceShapeGuide.astro';
 import Testimonials from '../components/home/Testimonials.astro';
@@ -13,7 +14,7 @@ import { sortedCuratedFrames } from '../data/frames';
 import { storeConfig } from '../data/store';
 
 const pageTitle = `${storeConfig.brandName} — Optik Multi-Brand Resmi ${storeConfig.cityArea}`;
-const pageDescription = `${storeConfig.tagline}. Koleksi kacamata optik & sunglasses multi-brand original, kalkulator harga lensa transparan, dan pemeriksaan mata gratis di gerai ${storeConfig.cityArea}.`;
+const pageDescription = `${storeConfig.tagline}. Koleksi kacamata optik & sunglasses multi-brand original, simulasi ketipisan & cahaya lensa transparan, serta pemeriksaan mata gratis di gerai ${storeConfig.cityArea}.`;
 ---
 
 <BaseLayout
@@ -21,30 +22,33 @@ const pageDescription = `${storeConfig.tagline}. Koleksi kacamata optik & sungla
   description={pageDescription}
   ogImage="/images/hero/hero-editorial.webp"
 >
-  <!-- 1. Full-Bleed Editorial Hero + Trust Bar -->
+  <!-- 1. Interactive 3-Slide OWNDAYS Campaign Hero + Promise Bar -->
   <Hero />
 
-  <!-- 2. Pintu Kategori Visual (Ala Optik Melawai × Saturdays) -->
+  <!-- 2. Asymmetric Japanese Editorial Bento Grid -->
   <CategoryShowcase />
 
-  <!-- 3. Official Multi-Brand Strip -->
+  <!-- 3. Official Multi-Brand Dealer Bar (10% Optik Melawai) -->
   <BrandStrip />
 
-  <!-- 4. Koleksi Frame Terkurasi (Filter Siluet OWNDAYS + Swatch + Hover Lookbook) -->
+  <!-- 4. OWNDAYS Search by Shape, Fit/Weight, Sort & Live Quick-View Catalog -->
   <CuratedCatalog client:visible frames={sortedCuratedFrames} />
 
-  <!-- 5. Transparansi Paket Lensa & Simulasi Cahaya Interaktif -->
+  <!-- 5. Simple Pricing Formula + 4 Lens Cards + Interactive Minus Thickness & Light Simulator -->
   <LensPackagesSection />
 
-  <!-- 6. Pengalaman Gerai & 4 Pilar Layanan Lokal -->
+  <!-- 6. Saturdays-Style Interactive Shoppable Lookbook with Hotspot Pins -->
+  <LookbookStrip client:visible frames={sortedCuratedFrames} />
+
+  <!-- 7. OWNDAYS Service & Guarantee (01-04) + Boutique Photo -->
   <StoreExperience />
 
-  <!-- 7. Panduan Bentuk Wajah Interaktif -->
+  <!-- 8. Interactive Face Shape Guide -->
   <FaceShapeGuide />
 
-  <!-- 8. Ulasan Pelanggan Google Maps -->
+  <!-- 9. Verified Customer Reviews -->
   <Testimonials />
 
-  <!-- 9. Lokasi Gerai, Jam Operasional & Booking -->
+  <!-- 10. Store Locator with Live WIB Status & Copy Address -->
   <StoreLocation />
 </BaseLayout>
