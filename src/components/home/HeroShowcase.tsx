@@ -1,52 +1,59 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { storeConfig } from '../../data/store';
+import { storeBranches, storeConfig } from '../../data/store';
 
 interface HeroSlide {
   id: string;
-  tag: string;
+  eyebrow: string;
   title: string;
   subtitle: string;
   ctaLabel: string;
   ctaHref: string;
   image: string;
   imageAlt: string;
-  objectPosition: string;
+  imageClass: string;
+  canvasBg: string;
 }
 
 const HERO_SLIDES: readonly HeroSlide[] = [
   {
-    id: 'all-in-crmc',
-    tag: `${storeConfig.brandName.toUpperCase()} · PORIS INDAH`,
+    id: 'warby-editorial-crmc',
+    eyebrow: `${storeConfig.brandName.toUpperCase()} · ${storeBranches.length} CABANG JABODETABEK`,
     title: 'Frame Mulai Rp250rb, Gratis Lensa CRMC.',
-    subtitle: 'Sudah termasuk lensa standar CRMC Rp0 & cek mata presisi gratis.',
+    subtitle:
+      'Beli bingkai langsung termasuk lensa standar CRMC Rp0, cek mata presisi gratis, dan garansi adaptasi 14 hari.',
     ctaLabel: 'Lihat Kacamata',
     ctaHref: '#koleksi',
     image: '/images/hero/hero-editorial.webp',
-    imageAlt: `Koleksi kacamata multi-brand original di ${storeConfig.brandName}`,
-    objectPosition: 'object-[52%_20%] sm:object-center',
+    imageAlt: `Model mengenakan kacamata koleksi ${storeConfig.brandName}`,
+    imageClass: 'object-cover object-[52%_18%]',
+    canvasBg: 'bg-[#ECECE8]',
   },
   {
-    id: 'ultra-light',
-    tag: 'ULTRA-LIGHT · 12–15 GRAM',
-    title: 'Ringan di Hidung. Nyaman Seharian.',
-    subtitle: 'Bingkai Beta-Titanium & Ultem lentur untuk kerja di depan layar.',
+    id: 'jins-studio-precision',
+    eyebrow: 'PRESISI STUDIO · ULTRA-LIGHT 12–15 GRAM',
+    title: 'Bingkai Ringan. Nyaman Dipakai Seharian.',
+    subtitle:
+      'Pilihan Beta-Titanium, Ultem lentur, dan Italian Acetate dengan detail ukuran milimeter presisi untuk kerja di depan layar.',
     ctaLabel: 'Koleksi Ringan',
     ctaHref: '/kacamata?fit=lightweight',
-    image: '/images/categories/cat-optical.webp',
-    imageAlt: 'Koleksi kacamata ringan titanium dan ultem',
-    objectPosition: 'object-[50%_18%]',
+    image: '/images/frames/rayban-rx5154-clubmaster-black-gold-front.webp',
+    imageAlt: 'Foto studio close-up bingkai kacamata presisi Optik Astra',
+    imageClass: 'object-cover object-center',
+    canvasBg: 'bg-[#F2F3EE]',
   },
   {
-    id: 'sun-polarized',
-    tag: 'SUNGLASSES · UV 400 POLARIZED',
-    title: 'Teduh di Jalan. Bisa Pasang Minus.',
-    subtitle: 'Sunglasses polarized original mulai Rp350rb dengan opsi lensa minus.',
+    id: 'sun-polarized-rx',
+    eyebrow: 'SUNGLASSES · UV 400 POLARIZED',
+    title: 'Teduh di Jalan. Bisa Pasang Lensa Minus.',
+    subtitle:
+      'Koleksi kacamata hitam polarized anti-silau mulai Rp350rb dengan opsi upgrade lensa minus berwarna sesuai resep Anda.',
     ctaLabel: 'Lihat Sunglasses',
     ctaHref: '/kacamata-hitam',
     image: '/images/categories/cat-sunglasses.webp',
-    imageAlt: 'Koleksi kacamata hitam polarized',
-    objectPosition: 'object-[50%_18%]',
+    imageAlt: 'Koleksi kacamata hitam polarized Optik Astra',
+    imageClass: 'object-cover object-[50%_18%]',
+    canvasBg: 'bg-[#EAEAE6]',
   },
 ];
 
@@ -65,207 +72,201 @@ export default function HeroShowcase() {
 
   useEffect(() => {
     if (isPaused) return;
-    const timer = window.setInterval(goNext, 6000);
+    const timer = window.setInterval(goNext, 6500);
     return () => window.clearInterval(timer);
   }, [isPaused, goNext]);
+
+  const activeSlide = HERO_SLIDES[activeIndex] ?? HERO_SLIDES[0];
 
   return (
     <section
       id="main"
-      aria-label="Banner kampanye utama"
-      className="bg-canvas px-0 pt-0 pb-0 sm:px-5 sm:pt-4 sm:pb-2"
+      aria-label="Hero utama Optik Astra"
+      className="bg-canvas"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="mx-auto max-w-[1380px]">
-        {/* Full-Bleed Mobile / Rounded Desktop Hero Slider (Strict 100% Slide Width — Zero Split) */}
-        <div
-          className="relative w-full overflow-hidden bg-surface sm:rounded-[28px]"
-          onTouchStart={(e) => {
-            touchStartXRef.current = e.touches[0]?.clientX ?? null;
-          }}
-          onTouchEnd={(e) => {
-            const startX = touchStartXRef.current;
-            const endX = e.changedTouches[0]?.clientX ?? null;
-            touchStartXRef.current = null;
-            if (startX === null || endX === null) return;
-            const delta = endX - startX;
-            if (Math.abs(delta) > 40) {
-              if (delta < 0) goNext();
-              else goPrev();
-            }
-          }}
-        >
+      {/* Slim JINS-Style Top Announcement Bar */}
+      <div className="border-b border-border-subtle bg-surface px-4 py-2 text-center">
+        <p className="text-[11.5px] font-medium text-primary sm:text-xs">
+          Frame mulai <strong className="price-tabular font-semibold">Rp250rb</strong> · Gratis
+          Lensa CRMC <strong className="price-tabular font-semibold">Rp0</strong> &amp; Cek Mata
+        </p>
+      </div>
+
+      {/* Warby Parker Split Editorial Clean (Mobile Stacked Clean + Desktop 50/50 Split) */}
+      <div className="mx-auto max-w-[1380px] lg:px-6 lg:pt-6">
+        <div className="grid grid-cols-1 overflow-hidden bg-pure lg:grid-cols-12 lg:rounded-[28px] lg:border lg:border-border-subtle">
+          {/* VISUAL HALF (Top on Mobile, Right 50% on Desktop — 100% Unobstructed Photo, Zero Text Over Face) */}
           <div
-            style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
-            className="flex w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          >
-            {HERO_SLIDES.map((slide, idx) => {
-              const isFirst = idx === 0;
-              const HeadingTag = isFirst ? 'h1' : 'h2';
-
-              return (
-                <div
-                  key={slide.id}
-                  aria-hidden={idx !== activeIndex}
-                  className="relative w-full min-w-full max-w-full flex-[0_0_100%] shrink-0 overflow-hidden"
-                >
-                  <div className="relative h-[345px] min-[390px]:h-[370px] w-full sm:h-[490px] lg:h-[540px]">
-                    {/* Absolute Image prevents intrinsic 1600x920 width from expanding flex slide */}
-                    {isFirst ? (
-                      <img
-                        src={slide.image}
-                        alt={slide.imageAlt}
-                        width="1600"
-                        height="920"
-                        loading="eager"
-                        fetchPriority="high"
-                        className={`absolute inset-0 h-full w-full object-cover ${slide.objectPosition}`}
-                      />
-                    ) : (
-                      <img
-                        src={slide.image}
-                        alt={slide.imageAlt}
-                        width="1600"
-                        height="920"
-                        loading="lazy"
-                        decoding="async"
-                        className={`absolute inset-0 h-full w-full object-cover ${slide.objectPosition}`}
-                      />
-                    )}
-
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-black/84 via-black/32 to-black/5 sm:bg-gradient-to-r sm:from-black/74 sm:via-black/30 sm:to-transparent"
-                    />
-
-                    <div className="absolute inset-0 flex items-end px-4 pt-6 pb-11 sm:items-center sm:p-12 lg:p-16">
-                      <div className="w-full max-w-full space-y-2 text-white sm:max-w-lg sm:space-y-4">
-                        <p className="text-[10px] font-semibold tracking-[0.15em] text-white/85 uppercase sm:text-[11px]">
-                          {slide.tag}
-                        </p>
-
-                        <HeadingTag className="font-sans text-[22px] font-semibold leading-[1.18] tracking-[-0.02em] text-white sm:text-[40px] lg:text-[46px]">
-                          {slide.title}
-                        </HeadingTag>
-
-                        <p className="max-w-md text-[12.5px] font-normal leading-snug text-white/90 sm:text-[15px] sm:leading-relaxed">
-                          {slide.subtitle}
-                        </p>
-
-                        {/* Compact Single-Row Action Bar on Mobile, Expanded on Desktop */}
-                        <div className="flex flex-row items-center gap-2 pt-1.5 sm:gap-2.5 sm:pt-2">
-                          <a
-                            href={slide.ctaHref}
-                            tabIndex={idx === activeIndex ? 0 : -1}
-                            className="inline-flex min-h-[40px] flex-1 items-center justify-center whitespace-nowrap rounded-full bg-pure px-4 py-2 text-[12px] font-semibold text-primary transition-transform active:scale-[0.98] hover:-translate-y-0.5 sm:min-h-[44px] sm:flex-none sm:px-7 sm:text-[13px]"
-                          >
-                            <span>{slide.ctaLabel}</span>
-                            <span aria-hidden="true" className="ml-1">
-                              ›
-                            </span>
-                          </a>
-
-                          <button
-                            type="button"
-                            onClick={() =>
-                              window.dispatchEvent(new CustomEvent('open-booking-modal'))
-                            }
-                            tabIndex={idx === activeIndex ? 0 : -1}
-                            className="inline-flex min-h-[40px] flex-1 cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-white/75 bg-black/35 px-3.5 py-2 text-[12px] font-medium text-white transition-all active:scale-[0.98] hover:bg-pure hover:text-primary sm:min-h-[44px] sm:flex-none sm:px-6 sm:text-[13px]"
-                          >
-                            <span className="sm:hidden">Cek Mata Gratis</span>
-                            <span className="hidden sm:inline">Booking Cek Mata Gratis</span>
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Mobile Compact Slide Counter (Top-Right) */}
-          <span
-            aria-hidden="true"
-            className="price-tabular pointer-events-none absolute top-3 right-3 z-20 rounded-full bg-black/45 px-2.5 py-0.5 text-[10px] font-semibold text-white sm:hidden"
-          >
-            {activeIndex + 1} / {HERO_SLIDES.length}
-          </span>
-
-          {/* Desktop Circular Arrows */}
-          <button
-            type="button"
-            onClick={goPrev}
-            aria-label="Slide banner sebelumnya"
-            className="absolute top-1/2 left-4 z-20 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-pure/90 text-primary shadow-sm transition-transform hover:scale-105 sm:inline-flex"
-          >
-            <ChevronLeft className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            onClick={goNext}
-            aria-label="Slide banner berikutnya"
-            className="absolute top-1/2 right-4 z-20 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-pure/90 text-primary shadow-sm transition-transform hover:scale-105 sm:inline-flex"
-          >
-            <ChevronRight className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
-          </button>
-
-          {/* Compact Pill Dots Inside Bottom Center (Mobile & Desktop) */}
-          <div
-            role="tablist"
-            aria-label="Navigasi slide utama"
-            className="absolute inset-x-0 bottom-1.5 z-20 flex items-center justify-center gap-1 sm:bottom-3"
+            className={`relative order-1 aspect-[4/3.65] w-full overflow-hidden sm:aspect-[16/10] lg:order-2 lg:col-span-6 lg:aspect-auto lg:min-h-[520px] ${activeSlide.canvasBg}`}
+            onTouchStart={(e) => {
+              touchStartXRef.current = e.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              const startX = touchStartXRef.current;
+              const endX = e.changedTouches[0]?.clientX ?? null;
+              touchStartXRef.current = null;
+              if (startX === null || endX === null) return;
+              const delta = endX - startX;
+              if (Math.abs(delta) > 40) {
+                if (delta < 0) goNext();
+                else goPrev();
+              }
+            }}
           >
             {HERO_SLIDES.map((slide, idx) => {
               const isActive = idx === activeIndex;
+              const isFirst = idx === 0;
               return (
-                <button
+                <div
                   key={slide.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`Banner ${idx + 1}: ${slide.title}`}
-                  onClick={() => setActiveIndex(idx)}
-                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center"
+                  aria-hidden={!isActive}
+                  className={`absolute inset-0 transition-opacity duration-500 ease-out ${
+                    isActive ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0'
+                  }`}
                 >
-                  <span
-                    className={`block h-1.5 rounded-full transition-all duration-300 ${
-                      isActive ? 'w-5 bg-pure sm:w-6' : 'w-1.5 bg-pure/55 hover:bg-pure/85'
-                    }`}
-                  />
-                </button>
+                  {isFirst ? (
+                    <img
+                      src={slide.image}
+                      alt={slide.imageAlt}
+                      width="1600"
+                      height="920"
+                      loading="eager"
+                      fetchPriority="high"
+                      className={`h-full w-full ${slide.imageClass}`}
+                    />
+                  ) : (
+                    <img
+                      src={slide.image}
+                      alt={slide.imageAlt}
+                      width="1600"
+                      height="920"
+                      loading="lazy"
+                      decoding="async"
+                      className={`h-full w-full ${slide.imageClass}`}
+                    />
+                  )}
+                </div>
               );
             })}
+
+            {/* Minimal Clean Slide Dots at Bottom Edge (High Contrast on Both Light & Dark Slides) */}
+            <div
+              role="tablist"
+              aria-label="Pilih tampilan hero"
+              className="absolute inset-x-0 bottom-3 z-20 flex justify-center"
+            >
+              <div className="inline-flex items-center gap-1 rounded-full bg-black/25 px-2 py-0.5">
+                {HERO_SLIDES.map((slide, idx) => {
+                  const isSelected = idx === activeIndex;
+                  return (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      aria-label={`Tampilan ${idx + 1}: ${slide.title}`}
+                      onClick={() => setActiveIndex(idx)}
+                      className="inline-flex h-7 w-7 cursor-pointer items-center justify-center"
+                    >
+                      <span
+                        className={`block h-1.5 rounded-full transition-all duration-300 ${
+                          isSelected ? 'w-5 bg-pure' : 'w-1.5 bg-pure/65 hover:bg-pure'
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* TYPOGRAPHY & CONVERSION HALF (Directly Below Photo on Pure White on Mobile, Left 50% on Desktop) */}
+          <div className="order-2 flex flex-col justify-between bg-pure px-5 pt-6 pb-7 sm:px-8 sm:pt-8 sm:pb-9 lg:order-1 lg:col-span-6 lg:p-12 xl:p-14">
+            <div className="space-y-3 sm:space-y-4">
+              <p className="eyebrow-label text-primary/70">{activeSlide.eyebrow}</p>
+
+              <h1 className="font-sans text-[26px] font-semibold leading-[1.16] tracking-[-0.025em] text-primary sm:text-[36px] lg:text-[42px] xl:text-[46px]">
+                {activeSlide.title}
+              </h1>
+
+              <p className="max-w-md text-[13.5px] leading-relaxed text-secondary sm:text-[15px]">
+                {activeSlide.subtitle}
+              </p>
+
+              {/* Crisp Dual Pill CTAs (100% Readable on Pure White) */}
+              <div className="flex flex-row items-center gap-2.5 pt-2 sm:pt-3">
+                <a
+                  href={activeSlide.ctaHref}
+                  className="ow-btn-pill flex-1 !min-h-[44px] !px-4 !text-[12.5px] sm:flex-none sm:!px-7 sm:!text-[13px]"
+                >
+                  <span>{activeSlide.ctaLabel}</span>
+                  <span aria-hidden="true">›</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new CustomEvent('open-booking-modal'))}
+                  className="ow-btn-pill-outline flex-1 !min-h-[44px] cursor-pointer !px-4 !text-[12.5px] sm:flex-none sm:!px-6 sm:!text-[13px]"
+                >
+                  <span>Cek Mata Gratis</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Desktop Clean Editorial Slide Controls */}
+            <div className="mt-8 hidden items-center justify-between border-t border-border-subtle pt-5 lg:flex">
+              <p className="price-tabular text-xs font-medium text-secondary">
+                0{activeIndex + 1} / 0{HERO_SLIDES.length} ·{' '}
+                <span className="text-primary">{storeConfig.brandName}</span>
+              </p>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  aria-label="Slide hero sebelumnya"
+                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border-subtle text-primary transition-colors hover:border-primary hover:bg-surface"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={goNext}
+                  aria-label="Slide hero berikutnya"
+                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-border-subtle text-primary transition-colors hover:border-primary hover:bg-surface"
+                >
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* 80% OWNDAYS Signature Attached Rp 0 All-In Lens Band (Zero Horizontal Cutoff on Mobile) */}
-        <div className="bg-surface-mid px-4 py-3.5 sm:bg-transparent sm:px-0 sm:pt-4 sm:pb-0">
-          <a
-            href="/lensa-dan-layanan"
-            className="group flex items-center justify-between gap-3 rounded-2xl bg-pure px-4 py-3.5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition-colors hover:bg-surface sm:border sm:border-border-subtle sm:px-6 sm:py-4"
+        {/* JINS-Style Crisp 3-Pillar Optical Proof Bar (Fits 100% on 360px Mobile, Zero Cutoff) */}
+        <div className="mt-0 grid grid-cols-3 divide-x divide-border-subtle border-y border-border-subtle bg-canvas py-3.5 text-center lg:mt-5 lg:rounded-2xl lg:border">
+          <a href="/lensa-dan-layanan" className="px-2 transition-opacity hover:opacity-70">
+            <p className="price-tabular text-[12px] font-semibold text-primary sm:text-[13.5px]">
+              Lensa CRMC Rp0
+            </p>
+            <p className="mt-0.5 text-[10.5px] text-secondary sm:text-xs">Gratis sepaket frame</p>
+          </a>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent('open-booking-modal'))}
+            className="cursor-pointer px-2 transition-opacity hover:opacity-70"
           >
-            <div className="min-w-0 space-y-0.5">
-              <p className="text-[13px] font-semibold leading-snug text-primary sm:text-[14.5px]">
-                Lensa Standar CRMC Gratis Sepaket Frame
-              </p>
-              <p className="text-[11.5px] leading-snug text-secondary sm:text-xs">
-                Cek mata presisi gratis · Garansi adaptasi 14 hari · Siap reimburse kantor
-              </p>
-            </div>
-
-            <div className="flex shrink-0 items-center gap-1.5 pl-2">
-              <span className="price-tabular text-[20px] font-bold tracking-tight text-primary sm:text-[24px]">
-                Rp0
-              </span>
-              <ChevronRight
-                className="h-4 w-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
-                aria-hidden="true"
-              />
-            </div>
+            <p className="text-[12px] font-semibold text-primary sm:text-[13.5px]">
+              Cek Mata Gratis
+            </p>
+            <p className="mt-0.5 text-[10.5px] text-secondary sm:text-xs">Refraksi presisi</p>
+          </button>
+          <a href="/lensa-dan-layanan#asuransi-reimburse" className="px-2 transition-opacity hover:opacity-70">
+            <p className="text-[12px] font-semibold text-primary sm:text-[13.5px]">
+              Garansi 14 Hari
+            </p>
+            <p className="mt-0.5 text-[10.5px] text-secondary sm:text-xs">Siap reimburse</p>
           </a>
         </div>
       </div>

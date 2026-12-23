@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
+import JinsTrendCarousel from '../components/home/JinsTrendCarousel';
 import EyewearShowcase from '../components/home/EyewearShowcase';
-import VisualHighlights from '../components/home/VisualHighlights.astro';
+import JinsEyewearTech from '../components/home/JinsEyewearTech';
 import StyleLookbook from '../components/home/StyleLookbook';
 import BrandStrip from '../components/home/BrandStrip.astro';
 import StoreLocation from '../components/home/StoreLocation.astro';
@@ -10,7 +11,7 @@ import { sortedCuratedFrames } from '../data/frames';
 import { storeConfig } from '../data/store';
 
 const pageTitle = `${storeConfig.brandName} Poris Indah — Kacamata Mulai Rp250rb Gratis Lensa CRMC`;
-const pageDescription = `${storeConfig.tagline}. Koleksi ${sortedCuratedFrames.length} kacamata optik & sunglasses original mulai Rp250.000 sudah termasuk lensa standar CRMC Rp0 dan cek mata gratis di Poris Indah Blok A1, Cipondoh, Tangerang.`;
+const pageDescription = `${storeConfig.tagline}. Koleksi ${sortedCuratedFrames.length} kacamata optik & sunglasses original mulai Rp250.000 sudah termasuk lensa standar CRMC Rp0 dan cek mata gratis di Poris Indah Blok A1, Pondok Petir Depok, dan PGC Cililitan.`;
 ---
 
 <BaseLayout
@@ -18,21 +19,22 @@ const pageDescription = `${storeConfig.tagline}. Koleksi ${sortedCuratedFrames.l
   description={pageDescription}
   ogImage="/images/hero/hero-editorial.webp"
 >
-  <!-- 1. Modern Rounded Full-Impact Hero Carousel + 1-Line Value Pill Strip -->
+  <!-- 1. Warby Parker Split Clean x JINS Product-First Hero + 3-Pillar Trust Bar -->
   <Hero />
 
-  <!-- 2. Visual-First Eyewear Showcase (Category Pills + Wireframe Shapes + Rounded 4-Col Grid) -->
+  <!-- 2. JINS "Pilihan Bulan Ini" Pure Studio Eyewear Carousel -->
+  <JinsTrendCarousel client:visible frames={sortedCuratedFrames} />
+
+  <!-- 3. Filterable Eyewear Catalog Grid + 2x2 Shape Finder (Zero Photo Badges) -->
   <EyewearShowcase client:load frames={sortedCuratedFrames} />
 
-  <!-- 3. Dual Rounded Visual Cards (CRMC Rp0 Lens Guide + 30-Sec Face Shape Style Quiz) -->
-  <VisualHighlights />
+  <!-- 4. JINS Material Precision (12-15g) & Interactive Optical Lens Clarity Section -->
+  <JinsEyewearTech client:visible />
 
-  <!-- 4. Editorial Portrait Lookbook (Minimal Text, Real Model Styling) -->
+  <!-- 5. Editorial Model Lookbook + Official Frame & Lens Partners -->
   <StyleLookbook client:visible frames={sortedCuratedFrames} />
-
-  <!-- 5. Compact Official Frame & Lens Brand Bar -->
   <BrandStrip />
 
-  <!-- 6. Rounded Store Location Card (Optik Astra Poris Indah Blok A1 & Cabang Lainnya) -->
+  <!-- 6. Interactive 3-Branch Store Locator (Poris Indah, Pondok Petir, PGC Cililitan) -->
   <StoreLocation />
 </BaseLayout>

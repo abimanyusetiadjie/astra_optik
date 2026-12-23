@@ -249,6 +249,11 @@ export default function EyewearShowcase({ frames }: EyewearShowcaseProps) {
                     <div className="flex items-center justify-between gap-1.5">
                       <p className="truncate text-[10.5px] font-medium text-muted sm:text-[11px]">
                         {frame.brand}
+                        <span className="price-tabular hidden sm:inline">
+                          {' '}
+                          · {frame.dimensions.lensWidthMm}□{frame.dimensions.bridgeMm} ·{' '}
+                          {frame.dimensions.weightGrams}g
+                        </span>
                       </p>
                       <div
                         role="group"
