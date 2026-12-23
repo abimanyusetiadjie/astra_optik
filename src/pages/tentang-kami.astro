@@ -35,8 +35,8 @@ const pageDescription = `Mengenal standar pemeriksaan mata Refraksionis Optisien
           </p>
         </div>
 
-        <div class="overflow-hidden bg-pure p-3 shadow-sm lg:col-span-6">
-          <div class="aspect-[4/3] overflow-hidden bg-surface-alt">
+        <div class="overflow-hidden rounded-3xl bg-pure p-3 shadow-sm lg:col-span-6">
+          <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-surface-alt">
             <img
               src="/images/hero/store-experience.webp"
               alt={`Suasana ruang konsultasi dan pemeriksaan mata ${storeConfig.brandName}`}
@@ -62,7 +62,7 @@ const pageDescription = `Mengenal standar pemeriksaan mata Refraksionis Optisien
       <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {
           authorizedDealerPillars.map((pillar) => (
-            <article class="border border-border-subtle bg-pure p-6">
+            <article class="rounded-2xl border border-border-subtle bg-pure p-6">
               <span class="price-tabular text-xs font-bold tracking-[0.14em] text-muted">
                 {pillar.code}
               </span>
@@ -76,7 +76,7 @@ const pageDescription = `Mengenal standar pemeriksaan mata Refraksionis Optisien
       </div>
 
       <!-- Reimburse & Corporate Commitment -->
-      <div class="mt-14 border border-border-subtle bg-surface-cool p-6 sm:p-10">
+      <div class="mt-14 rounded-3xl border border-border-subtle bg-surface-cool p-6 sm:p-10">
         <div class="max-w-2xl space-y-2">
           <p class="eyebrow-label">DUKUNGAN KLAIM &amp; PERAWATAN</p>
           <h2 class="ow-section-title text-2xl md:text-[28px]">
@@ -87,7 +87,7 @@ const pageDescription = `Mengenal standar pemeriksaan mata Refraksionis Optisien
         <div class="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
           {
             insuranceReimburseDocs.map((doc) => (
-              <div class="border border-border-subtle bg-pure p-5">
+              <div class="rounded-2xl border border-border-subtle bg-pure p-5">
                 <h3 class="text-sm font-semibold text-primary">{doc.title}</h3>
                 <p class="mt-1.5 text-xs leading-relaxed text-secondary">{doc.description}</p>
               </div>

@@ -1,145 +1,110 @@
 ---
 import { storeConfig } from '../../data/store';
-import { buildGeneralConsultUrl } from '../../lib/whatsapp';
-
-const consultWaUrl = buildGeneralConsultUrl();
 ---
 
-<!-- "Pencarian toko" Split Store Banner -->
 <section
   id="shops"
   aria-labelledby="shops-heading"
-  class="relative scroll-mt-20 border-t border-border-subtle bg-surface py-16 md:py-24"
+  class="relative scroll-mt-20 bg-canvas py-10 pb-16 md:py-14 md:pb-20"
 >
-  <!-- Alias anchor for existing /#lokasi links -->
   <span id="lokasi" aria-hidden="true" class="absolute -top-20 left-0" />
 
-  <div data-reveal class="mx-auto max-w-[1152px] px-5 md:px-8">
-    <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-      <!-- Kolom Kiri: Store Map & Live Area Badge -->
-      <div class="flex flex-col overflow-hidden border border-border-subtle bg-pure lg:col-span-6">
-        <div class="flex items-center justify-between gap-3 border-b border-border-subtle bg-pure px-5 py-3.5">
-          <div class="flex items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              class="inline-flex h-5 w-7 overflow-hidden rounded-[2px] border border-border-subtle"
-            >
-              <span class="block h-1/2 w-full bg-[#CE1126]" />
-            </span>
-            <p class="text-xs font-medium text-primary">
-              Indonesia · Gerai {storeConfig.cityArea}
-            </p>
+  <div data-reveal class="mx-auto max-w-[1380px] px-4 sm:px-6">
+    <div class="overflow-hidden rounded-[28px] bg-surface">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Map Column -->
+        <div class="flex flex-col lg:col-span-6">
+          <div class="relative min-h-[280px] flex-1 lg:min-h-[390px]">
+            <iframe
+              src={storeConfig.googleMapsEmbedUrl}
+              title={`Peta lokasi ${storeConfig.brandName} Poris Indah Blok A1 Cipondoh Tangerang`}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="h-full min-h-[280px] w-full border-0 lg:min-h-[390px]"
+            ></iframe>
           </div>
-
-          <span
-            id="store-live-status"
-            class="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-[11px] font-medium text-primary"
-          >
-            <span aria-hidden="true" data-status-dot class="h-2 w-2 rounded-full bg-emerald-600"></span>
-            <span data-status-text>Buka Hari Ini</span>
-          </span>
         </div>
 
-        <div class="relative min-h-[300px] flex-1 lg:min-h-[380px]">
-          <iframe
-            src={storeConfig.googleMapsEmbedUrl}
-            title={`Peta lokasi gerai ${storeConfig.brandName} di ${storeConfig.cityArea}`}
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            class="h-full min-h-[300px] w-full border-0 lg:min-h-[380px]"
-          ></iframe>
-        </div>
+        <!-- Clean Concise Store Info -->
+        <div class="flex flex-col justify-between p-6 sm:p-9 lg:col-span-6 lg:p-11">
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full bg-pure px-3 py-1 text-[11px] font-semibold text-primary">
+                Cabang Poris Indah Blok A1 &amp; Cabang Lainnya
+              </span>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle bg-surface-alt px-5 py-3 text-[11.5px] text-secondary">
-          <span>Parkir luas &amp; ruang periksa mata pribadi</span>
-          <span class="price-tabular">
-            {storeConfig.coordinates.lat.toFixed(4)}, {storeConfig.coordinates.lng.toFixed(4)}
-          </span>
-        </div>
-      </div>
+              <span
+                id="store-live-status"
+                class="inline-flex items-center gap-1.5 rounded-full bg-pure px-3 py-1 text-[11px] font-medium text-primary"
+              >
+                <span aria-hidden="true" data-status-dot class="h-2 w-2 rounded-full bg-emerald-600"></span>
+                <span data-status-text>Buka Hari Ini</span>
+              </span>
+            </div>
 
-      <!-- Kolom Kanan: Pencarian Toko Details & Pill CTAs -->
-      <div class="flex flex-col justify-between bg-pure p-5 sm:p-7 md:p-10 lg:col-span-6">
-        <div class="space-y-5">
-          <div class="space-y-2.5">
-            <h2 id="shops-heading" class="ow-section-title text-[26px] md:text-[32px]">
-              Pencarian toko
-            </h2>
-            <p class="text-[13.5px] leading-[1.75] text-secondary">
-              {storeConfig.brandName} melayani Anda langsung di {storeConfig.cityArea} dengan
-              pemeriksaan mata presisi gratis, uji coba puluhan frame original, hingga perawatan
-              cuci ultrasonik seumur hidup untuk pengalaman berkacamata yang nyaman setiap hari.
-            </p>
-          </div>
-
-          <div class="space-y-4 border-t border-border-subtle pt-5">
             <div class="space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <p class="text-[11px] font-medium tracking-[0.12em] text-muted uppercase">
-                  Alamat Gerai
-                </p>
+              <h2 id="shops-heading" class="ow-section-title text-[24px] sm:text-[30px]">
+                Kunjungi {storeConfig.brandName}
+              </h2>
+              <p class="text-[13.5px] leading-relaxed text-secondary">
+                Cek mata presisi gratis, coba langsung seluruh frame, serta dukungan dokumen
+                reimburse kantor &amp; asuransi.
+              </p>
+            </div>
+
+            <div class="space-y-3 rounded-2xl bg-pure p-4 sm:p-5">
+              <div class="flex items-start justify-between gap-3">
+                <address class="not-italic text-[13.5px] leading-relaxed font-medium text-primary">
+                  {storeConfig.address}
+                </address>
                 <button
                   type="button"
                   id="copy-address-btn"
                   data-address={storeConfig.address}
-                  class="inline-flex min-h-[40px] cursor-pointer items-center rounded-full border border-border-subtle px-3.5 py-1 text-[11px] font-medium text-primary transition-colors hover:border-primary hover:bg-surface"
+                  class="inline-flex min-h-[36px] shrink-0 cursor-pointer items-center rounded-full bg-surface px-3 py-1 text-[11px] font-semibold text-primary transition-colors hover:bg-surface-mid"
                 >
-                  Salin Alamat
+                  Salin
                 </button>
               </div>
-              <address class="not-italic text-[14px] leading-relaxed text-primary">
-                {storeConfig.address}
-              </address>
-            </div>
 
-            <div class="space-y-2">
-              <p class="text-[11px] font-medium tracking-[0.12em] text-muted uppercase">
-                Jam Operasional &amp; Optometris
-              </p>
-              <dl class="space-y-2 text-[13px]">
-                {
-                  storeConfig.openingHours.map((slot) => (
-                    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border-subtle pb-2">
-                      <dt class="font-medium text-primary">{slot.days}</dt>
-                      <dd class="price-tabular text-secondary">{slot.hours}</dd>
-                    </div>
-                  ))
-                }
-              </dl>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[13px]">
-              <span class="text-secondary">WhatsApp &amp; Konsultasi Resep</span>
-              <a
-                href={consultWaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="price-tabular font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
-              >
-                {storeConfig.displayPhone}
-              </a>
+              <div class="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-3 text-xs">
+                <div>
+                  <p class="text-muted">Jam Buka</p>
+                  <p class="price-tabular font-semibold text-primary">
+                    {storeConfig.openingHours[0]?.days} · {storeConfig.openingHours[0]?.hours}
+                  </p>
+                </div>
+                <div class="text-left sm:text-right">
+                  <p class="text-muted">Telepon Gerai</p>
+                  <a
+                    href={`tel:${storeConfig.displayPhone.replace(/[^0-9+]/g, '')}`}
+                    class="price-tabular font-semibold text-primary hover:underline"
+                  >
+                    {storeConfig.displayPhone}
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <button
-            type="button"
-            data-open-booking
-            class="ow-btn-pill flex-1 cursor-pointer"
-          >
-            <span>Booking Cek Mata Gratis</span>
-            <span aria-hidden="true">›</span>
-          </button>
+          <div class="mt-6 flex flex-col gap-2.5 sm:flex-row">
+            <button
+              type="button"
+              data-open-booking
+              class="ow-btn-pill flex-1 cursor-pointer"
+            >
+              <span>Booking Cek Mata Gratis ›</span>
+            </button>
 
-          <a
-            href={storeConfig.googleMapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="ow-btn-pill-outline w-full sm:w-auto"
-          >
-            <span>Google Maps ↗</span>
-          </a>
+            <a
+              href={storeConfig.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ow-btn-pill-outline w-full sm:w-auto"
+            >
+              <span>Google Maps ↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -147,39 +112,44 @@ const consultWaUrl = buildGeneralConsultUrl();
 </section>
 
 <script>
-  const statusWrap = document.getElementById('store-live-status');
-  if (statusWrap) {
-    const nowUtc = new Date();
-    const wib = new Date(nowUtc.getTime() + 7 * 60 * 60 * 1000);
-    const day = wib.getUTCDay();
-    const mins = wib.getUTCHours() * 60 + wib.getUTCMinutes();
-    const isOpen =
-      day === 0 ? mins >= 10 * 60 && mins < 19 * 60 : mins >= 9 * 60 + 30 && mins < 20 * 60 + 30;
-    const dot = statusWrap.querySelector('[data-status-dot]');
-    const label = statusWrap.querySelector('[data-status-text]');
-    if (dot && label) {
-      if (isOpen) {
-        dot.className = 'h-2 w-2 rounded-full bg-emerald-600';
-        label.textContent = 'Sedang Buka (WIB)';
-      } else {
-        dot.className = 'h-2 w-2 rounded-full bg-neutral-400';
-        label.textContent = day === 0 ? 'Tutup · Buka 10.00 WIB' : 'Tutup · Buka 09.30 WIB';
+  function initStoreLocationWidgets() {
+    const statusWrap = document.getElementById('store-live-status');
+    if (statusWrap) {
+      const nowUtc = new Date();
+      const wib = new Date(nowUtc.getTime() + 7 * 60 * 60 * 1000);
+      const mins = wib.getUTCHours() * 60 + wib.getUTCMinutes();
+      const isOpen = mins >= 10 * 60 && mins < 21 * 60;
+      const dot = statusWrap.querySelector('[data-status-dot]');
+      const label = statusWrap.querySelector('[data-status-text]');
+      if (dot && label) {
+        if (isOpen) {
+          dot.className = 'h-2 w-2 rounded-full bg-emerald-600';
+          label.textContent = 'Sedang Buka (WIB)';
+        } else {
+          dot.className = 'h-2 w-2 rounded-full bg-neutral-400';
+          label.textContent = 'Tutup · Buka 10.00 WIB';
+        }
       }
+    }
+
+    const copyBtn = document.getElementById('copy-address-btn');
+    if (copyBtn && !copyBtn.hasAttribute('data-copy-bound')) {
+      copyBtn.setAttribute('data-copy-bound', 'true');
+      copyBtn.addEventListener('click', async () => {
+        const addr = copyBtn.getAttribute('data-address');
+        if (!addr) return;
+        try {
+          await navigator.clipboard.writeText(addr);
+          copyBtn.textContent = 'Tersalin ✓';
+          window.setTimeout(() => {
+            copyBtn.textContent = 'Salin';
+          }, 2000);
+        } catch {
+          copyBtn.textContent = 'Salin';
+        }
+      });
     }
   }
 
-  const copyBtn = document.getElementById('copy-address-btn');
-  copyBtn?.addEventListener('click', async () => {
-    const addr = copyBtn.getAttribute('data-address');
-    if (!addr) return;
-    try {
-      await navigator.clipboard.writeText(addr);
-      copyBtn.textContent = 'Tersalin ✓';
-      window.setTimeout(() => {
-        copyBtn.textContent = 'Salin Alamat';
-      }, 2000);
-    } catch {
-      copyBtn.textContent = 'Salin Alamat';
-    }
-  });
+  document.addEventListener('astro:page-load', initStoreLocationWidgets);
 </script>

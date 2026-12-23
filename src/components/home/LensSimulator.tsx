@@ -263,7 +263,7 @@ export default function LensSimulator() {
         : 'Sangat direkomendasikan memakai High-Index 1.67 Aspheric agar tepi lensa tidak menonjol keluar bingkai dan mata tidak tampak mengecil.';
 
   return (
-    <div className="mt-10 border border-border-subtle bg-pure p-6 md:mt-12 md:p-9">
+    <div className="mt-10 rounded-3xl border border-border-subtle bg-pure p-6 shadow-[0_4px_18px_rgba(0,0,0,0.03)] md:mt-12 md:p-9">
       {/* Top Interactive Mode Switcher (2-Tab OWNDAYS Lens Lab) */}
       <div className="flex flex-col justify-between gap-5 border-b border-border-subtle pb-6 lg:flex-row lg:items-end">
         <div className="max-w-xl space-y-1.5">
@@ -313,7 +313,7 @@ export default function LensSimulator() {
       {activeTab === 'thickness' && (
         <div className="mt-7 space-y-7">
           {/* Interactive Range Slider Control */}
-          <div className="border border-border-subtle bg-surface p-5 sm:p-6">
+          <div className="rounded-2xl border border-border-subtle bg-surface p-5 sm:p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <label htmlFor="minus-slider" className="text-xs font-bold tracking-[0.1em] text-primary uppercase">
                 Geser Ukuran Minus Anda (Spheris)
@@ -347,7 +347,7 @@ export default function LensSimulator() {
 
           {/* Visual Cross-Section Comparison */}
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <div className="border border-border-subtle bg-pure p-6">
+            <div className="rounded-2xl border border-border-subtle bg-pure p-6">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-[10px] font-bold tracking-[0.12em] text-secondary uppercase">
@@ -372,7 +372,7 @@ export default function LensSimulator() {
               </p>
             </div>
 
-            <div className="border-[1.5px] border-primary bg-surface/55 p-6">
+            <div className="rounded-2xl border-[1.5px] border-primary bg-surface/55 p-6">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-[10px] font-bold tracking-[0.12em] text-primary uppercase">
@@ -456,7 +456,7 @@ export default function LensSimulator() {
               return (
                 <div
                   key={lens.packageId}
-                  className="flex flex-col justify-between border border-border-subtle bg-surface/65 p-5"
+                  className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface/65 p-5"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">

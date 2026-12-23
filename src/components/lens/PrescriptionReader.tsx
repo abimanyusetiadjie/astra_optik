@@ -110,7 +110,7 @@ export default function PrescriptionReader() {
   const consultWaUrl = buildPrescriptionConsultUrl(rxSummaryText);
 
   return (
-    <div className="mt-10 border border-border-subtle bg-pure p-5 sm:p-8 md:mt-12">
+    <div className="mt-10 rounded-3xl border border-border-subtle bg-pure p-5 shadow-[0_4px_18px_rgba(0,0,0,0.03)] sm:p-8 md:mt-12">
       <div className="space-y-2 border-b border-border-subtle pb-5">
         <p className="eyebrow-label">PANDUAN RESEP OPTIK INTERAKTIF</p>
         <h3 className="ow-section-title text-xl leading-snug md:text-2xl">
@@ -125,7 +125,7 @@ export default function PrescriptionReader() {
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Kiri: Visual Kartu Resep Interaktif */}
         <div className="space-y-4 lg:col-span-7">
-          <div className="border border-border-subtle bg-surface-cool p-4 sm:p-5">
+          <div className="rounded-2xl border border-border-subtle bg-surface-cool p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
               <p className="text-[11px] font-bold tracking-[0.12em] text-primary uppercase">
                 CONTOH KARTU RESEP OPTOMETRIS (KLIK ISTILAH)
@@ -142,7 +142,7 @@ export default function PrescriptionReader() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => setActiveTerm(term.key)}
-                    className={`min-h-[48px] cursor-pointer border px-2 py-2 text-center transition-colors ${
+                    className={`min-h-[48px] cursor-pointer rounded-xl border px-2 py-2 text-center transition-colors ${
                       isSelected
                         ? 'border-primary bg-primary text-white'
                         : 'border-border-subtle bg-pure text-primary hover:border-primary'
@@ -185,7 +185,7 @@ export default function PrescriptionReader() {
         </div>
 
         {/* Kanan: Cek Rekomendasi Lensa dari Perkiraan Ukuran */}
-        <div className="flex flex-col justify-between border border-border-subtle bg-surface-alt p-5 sm:p-6 lg:col-span-5">
+        <div className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-surface-alt p-5 sm:p-6 lg:col-span-5">
           <div className="space-y-4">
             <p className="text-[11px] font-bold tracking-[0.12em] text-primary uppercase">
               CEK REKOMENDASI LENSA CEPAT
@@ -244,7 +244,7 @@ export default function PrescriptionReader() {
               </label>
             </div>
 
-            <div className="border border-primary bg-pure p-4">
+            <div className="rounded-2xl border border-primary bg-pure p-4">
               <p className="text-[10px] font-bold tracking-[0.12em] text-muted uppercase">
                 REKOMENDASI OPTOMETRIS
               </p>

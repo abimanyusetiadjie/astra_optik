@@ -61,12 +61,12 @@ export default function SoftlensCatalog({ products }: SoftlensCatalogProps) {
           return (
             <article
               key={item.id}
-              className="flex flex-col justify-between border border-border-subtle bg-pure"
+              className="flex flex-col justify-between overflow-hidden rounded-3xl border border-border-subtle bg-pure shadow-[0_4px_18px_rgba(0,0,0,0.03)]"
             >
               <div>
                 <div className="relative aspect-[16/10] overflow-hidden bg-surface-alt">
                   {item.badge && (
-                    <span className="absolute top-3 left-3 z-10 bg-primary px-2.5 py-1 text-[10px] font-medium tracking-[0.1em] text-white uppercase">
+                    <span className="absolute top-3 left-3 z-10 rounded-full bg-pure/95 px-3 py-1 text-[10px] font-semibold text-primary shadow-2xs">
                       {item.badge}
                     </span>
                   )}

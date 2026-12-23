@@ -5,15 +5,11 @@ import { buildGeneralConsultUrl, buildLensReplaceUrl } from '../../lib/whatsapp'
 const currentYear = new Date().getFullYear();
 const generalWaUrl = buildGeneralConsultUrl();
 const replaceLensWaUrl = buildLensReplaceUrl();
-const instagramUrl = storeConfig.instagramHandle
-  ? `https://instagram.com/${storeConfig.instagramHandle.replace(/^@/, '')}`
-  : undefined;
 
 interface FooterLinkItem {
   label: string;
   href?: string;
   external?: boolean;
-  shapeFilter?: string;
   openBooking?: boolean;
 }
 
@@ -24,55 +20,44 @@ interface FooterColumn {
 
 const footerColumns: readonly FooterColumn[] = [
   {
-    title: 'Mencari produk',
+    title: 'Koleksi',
     links: [
       { label: 'Kacamata Optik', href: '/kacamata' },
-      { label: 'Kacamata Hitam', href: '/kacamata-hitam' },
+      { label: 'Sunglasses Polarized', href: '/kacamata-hitam' },
       { label: 'Softlens & Cairan', href: '/softlens' },
-      { label: 'Lensa & Progresif', href: '/lensa-dan-layanan' },
       { label: 'Direktori Merek', href: '/merek' },
     ],
   },
   {
-    title: 'Tentang pembelian',
+    title: 'Lensa & Layanan',
     links: [
-      { label: 'Reimburse Asuransi & Kantor', href: '/lensa-dan-layanan#asuransi-reimburse' },
-      { label: 'Garansi Konsumen', href: '/lensa-dan-layanan#merek-lensa' },
-      { label: 'Private & Home Try-On', href: '/lokasi' },
+      { label: 'Paket Lensa & Progresif', href: '/lensa-dan-layanan' },
       { label: 'Ganti Lensa Frame Lama', href: '/lensa-dan-layanan#ganti-lensa' },
-    ],
-  },
-  {
-    title: `Tentang ${storeConfig.brandName}`,
-    links: [
-      { label: 'Lokasi & Jadwal Gerai', href: '/lokasi' },
-      { label: 'Tentang Kami & RO', href: '/tentang-kami' },
-      { label: 'Panduan & Artikel Optik', href: '/panduan' },
-    ],
-  },
-  {
-    title: 'Dukungan',
-    links: [
+      { label: 'Reimburse Asuransi & Kantor', href: '/lensa-dan-layanan#asuransi-reimburse' },
       { label: 'Cara Baca Resep Mata', href: '/lensa-dan-layanan#panduan-resep' },
-      { label: 'FAQ', href: '/lensa-dan-layanan#faq' },
-      { label: 'Booking Cek Mata Gratis', openBooking: true },
-      { label: 'Konsultasi Resep via WA', href: replaceLensWaUrl, external: true },
+    ],
+  },
+  {
+    title: storeConfig.brandName,
+    links: [
+      { label: 'Lokasi & Cabang', href: '/lokasi' },
+      { label: 'Tentang Kami', href: '/tentang-kami' },
+      { label: 'Panduan & Artikel', href: '/panduan' },
+      { label: 'Booking Cek Mata', openBooking: true },
     ],
   },
 ];
 ---
 
-<!-- Light Gray Multi-Column Footer (#f4f4f4) — Collapsed Accordion on Mobile, Always-Open 5 Columns on Desktop -->
 <footer class="border-t border-border-subtle bg-surface text-primary">
-  <div class="mx-auto max-w-[1296px] px-4 pt-8 pb-10 sm:px-5 md:px-8 md:pt-14">
+  <div class="mx-auto max-w-[1380px] px-4 pt-10 pb-10 sm:px-6 md:pt-14">
     <div class="grid grid-cols-1 gap-0 divide-y divide-border-subtle md:grid-cols-12 md:gap-8 md:divide-y-0">
       {
         footerColumns.map((col) => (
           <div class="py-1 md:col-span-2 md:py-0">
-            {/* Desktop Always-Visible Column */}
             <div class="hidden md:block">
-              <p class="text-[13px] font-medium text-primary">{col.title}</p>
-              <ul class="mt-3.5 space-y-2 text-[12px] text-secondary">
+              <p class="text-[13px] font-semibold text-primary">{col.title}</p>
+              <ul class="mt-3.5 space-y-2 text-[12.5px] text-secondary">
                 {col.links.map((item) => (
                   <li>
                     {item.openBooking ? (
@@ -86,7 +71,6 @@ const footerColumns: readonly FooterColumn[] = [
                     ) : (
                       <a
                         href={item.href}
-                        data-nav-shape-filter={item.shapeFilter}
                         target={item.external ? '_blank' : undefined}
                         rel={item.external ? 'noopener noreferrer' : undefined}
                         class="inline-flex min-h-[32px] items-center transition-colors hover:text-primary"
@@ -99,9 +83,8 @@ const footerColumns: readonly FooterColumn[] = [
               </ul>
             </div>
 
-            {/* Mobile Clean Collapsible Accordion */}
             <details class="group md:hidden">
-              <summary class="flex min-h-[48px] cursor-pointer list-none items-center justify-between text-[13.5px] font-medium text-primary [&::-webkit-details-marker]:hidden">
+              <summary class="flex min-h-[48px] cursor-pointer list-none items-center justify-between text-[13.5px] font-semibold text-primary [&::-webkit-details-marker]:hidden">
                 <span>{col.title}</span>
                 <span aria-hidden="true" class="text-base text-muted transition-transform duration-200 group-open:rotate-45">
                   +
@@ -121,7 +104,6 @@ const footerColumns: readonly FooterColumn[] = [
                     ) : (
                       <a
                         href={item.href}
-                        data-nav-shape-filter={item.shapeFilter}
                         target={item.external ? '_blank' : undefined}
                         rel={item.external ? 'noopener noreferrer' : undefined}
                         class="inline-flex min-h-[40px] w-full items-center transition-colors hover:text-primary"
@@ -137,65 +119,67 @@ const footerColumns: readonly FooterColumn[] = [
         ))
       }
 
-      <!-- Kolom 5: Hubungi Kami & Alamat Gerai -->
-      <div class="pt-6 md:col-span-4 md:border-l md:border-border-subtle md:pt-0 md:pl-8">
-        <p class="text-[12px] font-medium text-primary">Hubungi Kami</p>
-        <a
-          href={generalWaUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="price-tabular mt-1 inline-flex min-h-[40px] items-center gap-2 text-[22px] font-light tracking-[0.02em] text-primary transition-opacity hover:opacity-70"
-        >
-          <span>{storeConfig.displayPhone}</span>
-        </a>
-        <p class="mt-1 text-[11.5px] leading-relaxed text-secondary">
-          {storeConfig.openingHours.map((slot) => `${slot.days}: ${slot.hours}`).join(' · ')}
+      <!-- Contact & Real Poris Indah Branch Info (No Instagram per Client Spec) -->
+      <div class="pt-6 md:col-span-6 md:border-l md:border-border-subtle md:pt-0 md:pl-8">
+        <p class="text-[12px] font-semibold text-primary">
+          {storeConfig.brandName} — Poris Indah Blok A1 &amp; Cabang Lainnya
         </p>
 
-        <address class="mt-3.5 not-italic text-[12px] leading-relaxed text-secondary">
+        <div class="mt-2 flex flex-wrap items-baseline gap-x-5 gap-y-1">
+          <a
+            href={`tel:${storeConfig.displayPhone.replace(/[^0-9+]/g, '')}`}
+            class="price-tabular inline-flex min-h-[40px] items-center text-[22px] font-semibold tracking-tight text-primary transition-opacity hover:opacity-70"
+          >
+            {storeConfig.displayPhone}
+          </a>
+          <span class="price-tabular text-xs text-secondary">
+            {storeConfig.openingHours[0]?.days} · {storeConfig.openingHours[0]?.hours}
+          </span>
+        </div>
+
+        <address class="mt-2 not-italic text-[12.5px] leading-relaxed text-secondary">
           {storeConfig.address}
         </address>
 
-        <div class="mt-4 flex flex-wrap items-center gap-3">
+        <div class="mt-4 flex flex-wrap items-center gap-2.5">
+          <a
+            href={generalWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ow-btn-pill !min-h-[40px] !px-5 !py-1.5 !text-xs"
+          >
+            Chat WhatsApp ›
+          </a>
+          <a
+            href={replaceLensWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ow-btn-pill-outline !min-h-[40px] !px-4 !py-1.5 !text-xs"
+          >
+            Tanya Ganti Lensa
+          </a>
           <a
             href={storeConfig.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[40px] items-center gap-1 text-[12px] font-medium text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary"
+            class="inline-flex min-h-[40px] items-center px-2 text-xs font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
           >
-            Buka di Google Maps ↗
+            Google Maps ↗
           </a>
-          {
-            instagramUrl && storeConfig.instagramHandle && (
-              <a
-                href={instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex min-h-[40px] items-center text-[12px] text-secondary transition-colors hover:text-primary"
-              >
-                {storeConfig.instagramHandle}
-              </a>
-            )
-          }
         </div>
       </div>
     </div>
 
-    <!-- Bottom Brand + Copyright Strip -->
-    <div class="mt-8 flex flex-col items-start justify-between gap-3 border-t border-border-subtle pt-6 text-[11px] text-secondary sm:flex-row sm:items-center md:mt-10">
-      <div class="flex items-center gap-2.5">
+    <div class="mt-8 flex flex-col items-start justify-between gap-3 border-t border-border-subtle pt-6 text-[11.5px] text-secondary sm:flex-row sm:items-center md:mt-10">
+      <div class="flex items-center gap-2">
         <svg width="20" height="11" viewBox="0 0 26 14" fill="none" aria-hidden="true" class="text-primary">
           <rect x="1.5" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="2" />
           <rect x="15" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="2" />
           <path d="M11 6.2H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
         </svg>
-        <span class="font-semibold tracking-[0.12em] text-primary uppercase">
-          {storeConfig.brandName}
-        </span>
+        <span class="font-bold tracking-[0.1em] text-primary uppercase">{storeConfig.brandName}</span>
       </div>
-      <p>
-        Copyright (c) {currentYear} {storeConfig.brandName}. Seluruh hak cipta dilindungi.
-      </p>
+      <p>© {currentYear} {storeConfig.brandName}. Seluruh hak cipta dilindungi.</p>
     </div>
   </div>
 </footer>

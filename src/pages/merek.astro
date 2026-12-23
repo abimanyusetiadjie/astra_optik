@@ -55,7 +55,7 @@ const pageDescription = `Daftar merek frame kacamata multi-brand original dan pa
             return (
               <a
                 href={targetHref}
-                class="group flex flex-col overflow-hidden border border-border-subtle bg-pure transition-colors hover:border-primary"
+                class="group flex flex-col overflow-hidden rounded-3xl border border-border-subtle bg-pure transition-all hover:-translate-y-1 hover:border-primary hover:shadow-[0_12px_28px_rgba(0,0,0,0.06)]"
               >
                 <div class="relative aspect-[16/10] overflow-hidden bg-surface-alt">
                   <img
@@ -114,7 +114,7 @@ const pageDescription = `Daftar merek frame kacamata multi-brand original dan pa
         <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {
             lensPartners.map((partner) => (
-              <div class="flex h-24 items-center justify-center border border-border-subtle bg-surface-alt p-5">
+              <div class="flex h-24 items-center justify-center rounded-2xl border border-border-subtle bg-surface-alt p-5">
                 <img
                   src={partner.logoSvgPath}
                   alt={`Logo resmi ${partner.name}`}

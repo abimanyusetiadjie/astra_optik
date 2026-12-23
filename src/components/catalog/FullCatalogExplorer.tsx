@@ -143,7 +143,7 @@ export default function FullCatalogExplorer({
   return (
     <div className="space-y-6">
       {/* Multi-Criteria Filter Panel */}
-      <div className="space-y-4 border border-border-subtle bg-pure p-4 sm:p-6">
+      <div className="space-y-4 rounded-3xl border border-border-subtle bg-pure p-4 shadow-[0_4px_20px_rgba(0,0,0,0.03)] sm:p-6">
         {!hideShapeFilter && (
           <div className="space-y-2">
             <p className="text-[10.5px] font-semibold tracking-[0.12em] text-muted uppercase">
@@ -241,7 +241,7 @@ export default function FullCatalogExplorer({
               id="catalog-brand-select"
               value={brandFilter}
               onChange={(e) => setBrandFilter(e.target.value)}
-              className="min-h-[40px] w-full cursor-pointer border border-border-subtle bg-pure px-3 py-1.5 text-xs font-medium text-primary focus:border-primary focus:outline-none"
+              className="min-h-[40px] w-full cursor-pointer rounded-xl border border-border-subtle bg-pure px-3 py-1.5 text-xs font-medium text-primary focus:border-primary focus:outline-none"
             >
               <option value="all">Semua Merek ({availableBrands.length})</option>
               {availableBrands.map((b) => (
@@ -297,7 +297,7 @@ export default function FullCatalogExplorer({
             id="full-catalog-sort"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortKey)}
-            className="min-h-[40px] cursor-pointer border border-border-subtle bg-pure px-3 py-1.5 text-xs font-medium text-primary focus:border-primary focus:outline-none"
+            className="min-h-[40px] cursor-pointer rounded-xl border border-border-subtle bg-pure px-3 py-1.5 text-xs font-medium text-primary focus:border-primary focus:outline-none"
           >
             <option value="featured">Paling Populer</option>
             <option value="price-asc">Harga Terendah</option>
@@ -337,9 +337,9 @@ export default function FullCatalogExplorer({
 
             return (
               <article key={frame.id} className="group flex flex-col">
-                <div className="relative aspect-[4/3] overflow-hidden bg-surface-alt">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface transition-shadow duration-300 group-hover:shadow-[0_14px_30px_rgba(0,0,0,0.07)]">
                   {frame.badge && (
-                    <span className="absolute top-2 left-2 z-10 bg-primary px-2 py-0.5 text-[9px] font-medium tracking-[0.08em] text-white uppercase sm:top-3 sm:left-3 sm:px-2.5 sm:py-1 sm:text-[10px]">
+                    <span className="absolute top-2.5 left-2.5 z-10 rounded-full bg-pure/95 px-2.5 py-0.5 text-[10px] font-semibold text-primary shadow-2xs">
                       {frame.badge}
                     </span>
                   )}

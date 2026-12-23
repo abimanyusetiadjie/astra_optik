@@ -199,8 +199,8 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
             return (
               <article
                 class:list={[
-                  'flex flex-col justify-between border bg-pure p-6 sm:p-8',
-                  isPopular ? 'border-primary border-t-[3px]' : 'border-border-subtle',
+                  'flex flex-col justify-between rounded-3xl border bg-pure p-6 shadow-[0_4px_18px_rgba(0,0,0,0.03)] sm:p-8',
+                  isPopular ? 'border-primary ring-1 ring-primary' : 'border-border-subtle',
                 ]}
               >
                 <div class="space-y-5">
@@ -212,20 +212,20 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
 
                     <div class="text-left sm:text-right">
                       <p class="text-[10px] font-bold tracking-[0.1em] text-secondary uppercase">
-                        Mulai dari
+                        {pkg.addonPrice === 0 ? 'Sepaket Frame' : 'Upgrade Mulai'}
                       </p>
                       <p class="price-tabular text-2xl font-extrabold text-primary">
-                        {formatRupiah(pkg.addonPrice)}
+                        {pkg.addonPrice === 0 ? 'Gratis (Rp0)' : formatRupiah(pkg.addonPrice)}
                       </p>
                       <p class="price-tabular text-[11px] text-secondary">
-                        ({formatAddonRupiah(pkg.addonPrice)} sepaket frame)
+                        ({pkg.addonPrice === 0 ? 'Termasuk pembelian frame' : `${formatAddonRupiah(pkg.addonPrice)} sepaket frame`})
                       </p>
                     </div>
                   </div>
 
                   <p class="text-[15px] leading-relaxed text-secondary">{pkg.summary}</p>
 
-                  <dl class="grid grid-cols-1 gap-3 bg-surface p-4 sm:grid-cols-2">
+                  <dl class="grid grid-cols-1 gap-3 rounded-2xl bg-surface p-4 sm:grid-cols-2">
                     <div>
                       <dt class="text-[10px] font-bold tracking-[0.1em] text-primary uppercase">
                         Cocok untuk Siapa
@@ -284,7 +284,7 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
       </div>
 
       <!-- Tabel Ringkas Cepat (Desktop Quick Scan) -->
-      <div class="mt-10 hidden overflow-x-auto border border-border-subtle bg-pure lg:block">
+      <div class="mt-10 hidden overflow-x-auto rounded-3xl border border-border-subtle bg-pure lg:block">
         <table class="w-full border-collapse text-left text-sm">
           <thead class="border-b border-border-subtle bg-surface text-xs tracking-[0.08em] text-secondary uppercase">
             <tr>
@@ -357,7 +357,7 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
       <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {
           insuranceReimburseDocs.map((doc) => (
-            <article class="border border-border-subtle bg-pure p-5">
+            <article class="rounded-2xl border border-border-subtle bg-pure p-5">
               <h3 class="text-sm font-semibold text-primary">{doc.title}</h3>
               <p class="mt-2 text-xs leading-relaxed text-secondary">{doc.description}</p>
             </article>
@@ -373,7 +373,7 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
     class="scroll-mt-20 border-y border-border-subtle bg-surface py-16 md:py-24"
   >
     <div class="mx-auto max-w-7xl px-5 md:px-8">
-      <div class="bg-ink-dark p-7 text-white sm:p-10 md:p-12">
+      <div class="rounded-3xl bg-ink-dark p-7 text-white sm:p-10 md:p-12">
         <div class="max-w-2xl space-y-3">
           <p class="text-[11px] font-bold tracking-[0.16em] text-neutral-300 uppercase">
             LENS REPLACEMENT SERVICE
@@ -391,8 +391,8 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
         <ol class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
           {
             replaceSteps.map((item) => (
-              <li class="border border-white/15 bg-white/5 p-6">
-                <span class="price-tabular inline-flex h-9 w-9 items-center justify-center bg-white text-xs font-extrabold text-primary">
+              <li class="rounded-2xl border border-white/15 bg-white/5 p-6">
+                <span class="price-tabular inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-xs font-extrabold text-primary">
                   {item.step}
                 </span>
                 <h3 class="mt-4 text-base font-bold leading-snug text-white">
@@ -447,7 +447,7 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
       <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {
           officialLensBrands.map((brand) => (
-            <article class="flex flex-col justify-between border border-border-subtle bg-pure p-6">
+            <article class="flex flex-col justify-between rounded-2xl border border-border-subtle bg-pure p-6">
               <div class="space-y-4">
                 <div class="flex h-12 items-center justify-between border-b border-border-subtle pb-3">
                   <img
@@ -492,7 +492,7 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
         </p>
       </div>
 
-      <div class="mt-10 divide-y divide-border-subtle border border-border-subtle bg-pure">
+      <div class="mt-10 divide-y divide-border-subtle overflow-hidden rounded-3xl border border-border-subtle bg-pure">
         {
           opticalFaqs.map((faq, index) => (
             <details open={index === 0} class="group">
@@ -515,7 +515,7 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
         }
       </div>
 
-      <div class="mt-10 flex flex-col items-start justify-between gap-5 border border-border-subtle bg-pure px-6 py-6 sm:flex-row sm:items-center sm:px-8">
+      <div class="mt-10 flex flex-col items-start justify-between gap-5 rounded-3xl border border-border-subtle bg-pure px-6 py-6 sm:flex-row sm:items-center sm:px-8">
         <div class="space-y-1">
           <p class="text-base font-bold text-primary">
             Punya resep mata khusus atau ingin tanya estimasi dulu?

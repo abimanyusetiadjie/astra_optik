@@ -191,9 +191,9 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
             {/* ========== KOLOM KIRI: GALERI PRODUK + LIGHTBOX ZOOM (6 KOLOM) ========== */}
             <div className="space-y-3.5 lg:sticky lg:top-24 lg:col-span-6">
-              <div className="group relative aspect-[4/3] overflow-hidden bg-surface">
+              <div className="group relative aspect-[4/3] overflow-hidden rounded-3xl bg-surface">
                 {frame.badge && (
-                  <span className="absolute top-3.5 left-3.5 z-10 bg-primary px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-white uppercase">
+                  <span className="absolute top-3.5 left-3.5 z-10 rounded-full bg-pure/95 px-3 py-1 text-[10px] font-semibold text-primary shadow-2xs">
                     {frame.badge}
                   </span>
                 )}
@@ -220,7 +220,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                   <ZoomIn className="h-4 w-4" aria-hidden="true" />
                 </button>
 
-                <span className="absolute right-3.5 bottom-3 bg-pure/95 px-2.5 py-1 text-[11px] font-medium text-primary">
+                <span className="absolute right-3.5 bottom-3 rounded-full bg-pure/95 px-3 py-1 text-[11px] font-medium text-primary shadow-2xs">
                   {activeGalleryItem.label} · {activeVariant.name}
                 </span>
               </div>
@@ -240,7 +240,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setSelectedView(item.id)}
-                      className={`group flex cursor-pointer flex-col overflow-hidden border bg-pure transition-colors ${
+                      className={`group flex cursor-pointer flex-col overflow-hidden rounded-2xl border bg-pure transition-colors ${
                         isActive
                           ? 'border-primary ring-1 ring-primary'
                           : 'border-border-subtle hover:border-primary/50'
@@ -430,7 +430,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                         type="button"
                         aria-pressed={isSelected}
                         onClick={() => handleSelectRxStatus(opt)}
-                        className={`min-h-[44px] cursor-pointer border px-3 py-2 text-left text-xs font-medium transition-colors ${
+                        className={`min-h-[44px] cursor-pointer rounded-xl border px-3 py-2 text-left text-xs font-medium transition-colors ${
                           isSelected
                             ? 'border-primary bg-surface-cool text-primary ring-1 ring-primary'
                             : 'border-border-subtle bg-pure text-secondary hover:border-primary/60 hover:text-primary'
@@ -474,7 +474,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                     return (
                       <label
                         key={pkg.id}
-                        className={`flex min-h-[56px] cursor-pointer items-start justify-between gap-4 border p-4 transition-colors ${
+                        className={`flex min-h-[56px] cursor-pointer items-start justify-between gap-4 rounded-2xl border p-4 transition-colors ${
                           isSelected
                             ? 'border-[1.5px] border-primary bg-surface/80'
                             : 'border-border-subtle bg-pure hover:border-primary/50'
@@ -533,7 +533,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
               </div>
 
               {/* Blok Ringkasan Simple Pricing Real-Time */}
-              <div className="space-y-4 border border-primary bg-surface p-5 sm:p-6">
+              <div className="space-y-4 rounded-3xl border border-border-subtle bg-surface p-5 sm:p-6">
                 <dl className="space-y-2.5 text-sm">
                   <div className="flex items-baseline justify-between gap-4">
                     <dt className="text-secondary">
@@ -649,7 +649,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
 
-          <div className="max-h-[86dvh] w-full max-w-4xl overflow-hidden bg-pure p-2 sm:p-3">
+          <div className="max-h-[86dvh] w-full max-w-4xl overflow-hidden rounded-3xl bg-pure p-2 sm:p-3">
             <img
               src={activeGalleryItem.src}
               alt={activeGalleryItem.alt}

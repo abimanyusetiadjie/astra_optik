@@ -2,28 +2,24 @@ import type { StoreConfig } from '../types/optical';
 
 export const storeConfig: StoreConfig = {
   brandName: 'Optik Astra',
-  tagline: 'Butik Optik Multi-Brand Resmi — Pemeriksaan Mata Presisi, Harga Lensa Transparan',
+  tagline: 'Kacamata Multi-Brand & Lensa Standar CRMC Gratis — Cabang Poris Indah Blok A1 & Cabang Lainnya',
   whatsappNumber: '6281234567890',
-  displayPhone: '0812-3456-7890',
+  displayPhone: '(021) 55744243',
   address:
-    'Ruko Boulevard Gading Serpong Blok BA-2 No. 18, Kelapa Dua, Tangerang, Banten 15810',
+    'Ruko Poris Indah Blok A1, Cipondoh Indah, Kec. Cipondoh, Kota Tangerang, Banten 15148',
   cityArea: 'Tangerang',
-  googleMapsUrl: 'https://maps.google.com/?q=-6.2415,106.6290',
+  googleMapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Optik+Astra+Poris+Indah+Blok+A1+Cipondoh+Tangerang',
   googleMapsEmbedUrl:
-    'https://www.google.com/maps?q=-6.2415,106.6290&hl=id&z=16&output=embed',
+    'https://www.google.com/maps?q=Optik+Astra+Poris+Indah+Blok+A1+Cipondoh+Tangerang&hl=id&z=17&output=embed',
   coordinates: {
-    lat: -6.2415,
-    lng: 106.629,
+    lat: -6.1748,
+    lng: 106.6873,
   },
   openingHours: [
     {
-      days: 'Senin – Sabtu',
-      hours: '09.30 – 20.30 WIB',
-    },
-    {
-      days: 'Minggu & Hari Libur',
-      hours: '10.00 – 19.00 WIB',
+      days: 'Senin – Minggu (Setiap Hari)',
+      hours: '10.00 – 21.00 WIB',
     },
   ],
-  instagramHandle: '@optikastra.id',
 };

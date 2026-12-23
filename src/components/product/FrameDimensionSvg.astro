@@ -14,7 +14,7 @@ const { lensWidthMm, bridgeMm, templeMm, weightGrams } = dimensions;
 
 <section
   aria-labelledby="dimensions-heading"
-  class="border border-border-subtle bg-pure p-6 md:p-8"
+  class="rounded-3xl border border-border-subtle bg-pure p-6 md:p-8"
 >
   <div class="flex flex-wrap items-baseline justify-between gap-3">
     <div class="space-y-1">
@@ -23,13 +23,13 @@ const { lensWidthMm, bridgeMm, templeMm, weightGrams } = dimensions;
         Ukuran &amp; Konstruksi Frame
       </h2>
     </div>
-    <span class="price-tabular bg-primary px-3 py-1 text-xs font-bold text-white">
+    <span class="price-tabular rounded-full bg-primary px-3.5 py-1 text-xs font-bold text-white">
       {formatDimensions(dimensions)}
     </span>
   </div>
 
   <!-- Diagram Teknis Monochrome Presisi -->
-  <div class="mt-6 border border-border-subtle bg-surface/60 px-4 py-6 sm:px-6">
+  <div class="mt-6 rounded-2xl border border-border-subtle bg-surface/60 px-4 py-6 sm:px-6">
     <svg
       viewBox="0 0 640 216"
       fill="none"
@@ -105,19 +105,19 @@ const { lensWidthMm, bridgeMm, templeMm, weightGrams } = dimensions;
   </div>
 
   <dl class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-    <div class="border border-border-subtle bg-surface/60 px-4 py-3.5">
+    <div class="rounded-2xl border border-border-subtle bg-surface/60 px-4 py-3.5">
       <dt class="text-[10px] font-bold tracking-[0.1em] text-secondary uppercase">Berat</dt>
       <dd class="price-tabular mt-1 text-sm font-bold text-primary">
         {weightGrams}g <span class="text-xs font-normal text-secondary">(tanpa lensa)</span>
       </dd>
     </div>
 
-    <div class="border border-border-subtle bg-surface/60 px-4 py-3.5">
+    <div class="rounded-2xl border border-border-subtle bg-surface/60 px-4 py-3.5">
       <dt class="text-[10px] font-bold tracking-[0.1em] text-secondary uppercase">Material</dt>
       <dd class="mt-1 text-sm font-bold text-primary">{material}</dd>
     </div>
 
-    <div class="border border-border-subtle bg-surface/60 px-4 py-3.5">
+    <div class="rounded-2xl border border-border-subtle bg-surface/60 px-4 py-3.5">
       <dt class="text-[10px] font-bold tracking-[0.1em] text-secondary uppercase">Engsel</dt>
       <dd class="mt-1 text-sm font-bold text-primary">{hingeType}</dd>
     </div>

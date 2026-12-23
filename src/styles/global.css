@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  /* Color Palette — Exact OWNDAYS Japanese Minimalist Monochrome System */
+  /* Modern Fluid Eyewear System — Clean Studio White + Soft Rounded Surfaces */
   --color-canvas: #FFFFFF;
-  --color-surface: #F4F4F4;
-  --color-surface-alt: #F7F7F7;
-  --color-surface-mid: #E3E3E3;
-  --color-surface-cool: #F3F5F6;
-  --color-surface-editorial: #F6F7F8;
-  --color-slate-tint: #EBF0F0;
-  --color-slate-ink: #355452;
+  --color-surface: #F5F5F7;
+  --color-surface-alt: #F8F8FA;
+  --color-surface-mid: #ECECEF;
+  --color-surface-cool: #F3F5F7;
+  --color-surface-editorial: #F6F7F9;
+  --color-slate-tint: #EAF0F0;
+  --color-slate-ink: #2E4B49;
   --color-pure: #FFFFFF;
-  --color-ink-dark: #111111;
-  --color-primary: #111111;
-  --color-secondary: #666666;
-  --color-muted: #999999;
-  --color-accent-primary: #000000;
-  --color-accent-hover: #2B2B2B;
+  --color-ink-dark: #111113;
+  --color-primary: #141416;
+  --color-secondary: #68686F;
+  --color-muted: #8E8E95;
+  --color-accent-primary: #111113;
+  --color-accent-hover: #2C2C30;
   --color-accent-warm: #8B6B43;
-  --color-border-subtle: #E5E5E5;
-  --color-border-mid: #CCCCCC;
+  --color-border-subtle: #EAEAEF;
+  --color-border-mid: #D4D4DC;
   --color-whatsapp: #25D366;
   --color-whatsapp-hover: #1EBE57;
 
@@ -31,19 +31,19 @@
   color-scheme: light;
 
   --bg-canvas: #FFFFFF;
-  --bg-surface: #F4F4F4;
-  --bg-surface-alt: #F7F7F7;
-  --bg-surface-mid: #E3E3E3;
+  --bg-surface: #F5F5F7;
+  --bg-surface-alt: #F8F8FA;
+  --bg-surface-mid: #ECECEF;
   --bg-pure: #FFFFFF;
-  --bg-dark: #111111;
-  --text-primary: #111111;
-  --text-secondary: #666666;
-  --text-muted: #999999;
-  --accent-primary: #000000;
-  --accent-hover: #2B2B2B;
+  --bg-dark: #111113;
+  --text-primary: #141416;
+  --text-secondary: #68686F;
+  --text-muted: #8E8E95;
+  --accent-primary: #111113;
+  --accent-hover: #2C2C30;
   --accent-warm: #8B6B43;
-  --border-subtle: #E5E5E5;
-  --border-mid: #CCCCCC;
+  --border-subtle: #EAEAEF;
+  --border-mid: #D4D4DC;
   --whatsapp-green: #25D366;
 
   --font-serif: "DM Serif Display", Georgia, serif;
@@ -56,7 +56,7 @@
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     font-family: var(--font-sans);
-    letter-spacing: 0.01em;
+    letter-spacing: -0.005em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -66,24 +66,24 @@
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     font-size: 0.9375rem;
-    line-height: 1.6;
+    line-height: 1.55;
     overflow-x: clip;
   }
 
   h1,
   h2 {
     color: var(--text-primary);
-    letter-spacing: 0.02em;
+    letter-spacing: -0.02em;
   }
 
   h3 {
     font-family: var(--font-sans);
     color: var(--text-primary);
-    font-weight: 500;
+    font-weight: 600;
   }
 
   ::selection {
-    background-color: rgba(0, 0, 0, 0.12);
+    background-color: rgba(17, 17, 19, 0.12);
     color: var(--text-primary);
   }
 
@@ -97,11 +97,11 @@
   }
 }
 
-/* Signature OWNDAYS Centered Section Title (Light Grotesque) */
+/* Fluid Contemporary Section Heading */
 .ow-section-title {
   font-family: var(--font-sans);
-  font-weight: 300;
-  letter-spacing: 0.04em;
+  font-weight: 500;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
 }
 
@@ -111,7 +111,7 @@
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
 .price-tabular {
@@ -119,7 +119,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Signature OWNDAYS Rounded Pill Primary CTA (.c-btn--primary .c-btn--rd) */
+/* Tactile Modern Rounded Pill Buttons */
 .ow-btn-pill {
   display: inline-flex;
   align-items: center;
@@ -127,19 +127,24 @@
   gap: 0.5rem;
   min-height: 46px;
   border-radius: 9999px;
-  border: 1px solid #000000;
-  background-color: #000000;
+  border: 1px solid #111113;
+  background-color: #111113;
   color: #FFFFFF;
-  padding: 0.75rem 2rem;
+  padding: 0.7rem 1.75rem;
   font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
-  transition: background-color 220ms ease, color 220ms ease, transform 220ms ease;
+  letter-spacing: 0.01em;
+  transition:
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ow-btn-pill:hover {
-  background-color: #FFFFFF;
-  color: #000000;
+  background-color: #2C2C30;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(17, 17, 19, 0.16);
 }
 
 .ow-btn-pill-outline {
@@ -149,22 +154,27 @@
   gap: 0.5rem;
   min-height: 46px;
   border-radius: 9999px;
-  border: 1px solid #000000;
+  border: 1px solid #D4D4DC;
   background-color: #FFFFFF;
-  color: #000000;
-  padding: 0.75rem 2rem;
+  color: #141416;
+  padding: 0.7rem 1.75rem;
   font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
-  transition: background-color 220ms ease, color 220ms ease;
+  letter-spacing: 0.01em;
+  transition:
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ow-btn-pill-outline:hover {
-  background-color: #000000;
-  color: #FFFFFF;
+  border-color: #111113;
+  background-color: #F5F5F7;
+  transform: translateY(-1px);
 }
 
-/* Smooth Scroll-Reveal Micro-Motion (Zero External Libraries) */
+/* Smooth Scroll-Reveal Micro-Motion */
 [data-reveal] {
   opacity: 0;
   transform: translateY(16px);
@@ -179,7 +189,7 @@
   transform: translateY(0);
 }
 
-/* Clean Scrollbar Hide for Horizontal Ranking/Carousel Tracks */
+/* Clean Scrollbar Hide for Horizontal Tracks */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -189,12 +199,12 @@
   display: none;
 }
 
-/* Custom Crisp Range Slider for Minus Thickness Simulator */
+/* Custom Crisp Range Slider */
 input[type="range"].owndays-range {
   -webkit-appearance: none;
   appearance: none;
-  height: 4px;
-  background: #d4d4d4;
+  height: 5px;
+  background: #DFDFE6;
   border-radius: 9999px;
   outline: none;
 }
@@ -205,9 +215,9 @@ input[type="range"].owndays-range::-webkit-slider-thumb {
   width: 22px;
   height: 22px;
   border-radius: 9999px;
-  background: #000000;
+  background: #111113;
   border: 3px solid #ffffff;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   cursor: pointer;
   transition: transform 150ms ease;
 }
@@ -220,23 +230,23 @@ input[type="range"].owndays-range::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 9999px;
-  background: #000000;
+  background: #111113;
   border: 3px solid #ffffff;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   cursor: pointer;
 }
 
 @keyframes waPulseHalo {
   0% {
     transform: scale(1);
-    opacity: 0.45;
+    opacity: 0.42;
   }
   70% {
-    transform: scale(1.28);
+    transform: scale(1.26);
     opacity: 0;
   }
   100% {
-    transform: scale(1.28);
+    transform: scale(1.26);
     opacity: 0;
   }
 }

@@ -174,7 +174,7 @@ export default function BookingModal() {
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descId}
-        className="relative max-h-[92dvh] w-full overflow-y-auto border border-border-subtle bg-pure p-6 text-primary shadow-2xl sm:max-w-lg sm:p-8"
+        className="relative max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-border-subtle bg-pure p-6 text-primary shadow-2xl sm:max-w-lg sm:rounded-3xl sm:p-8"
       >
         <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-5">
           <div className="space-y-1">
@@ -195,7 +195,7 @@ export default function BookingModal() {
             type="button"
             onClick={handleClose}
             aria-label="Tutup modal booking cek mata"
-            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border border-border-subtle text-secondary transition-colors hover:bg-surface hover:text-primary"
+            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border-subtle text-secondary transition-colors hover:bg-surface hover:text-primary"
           >
             <X className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
           </button>
@@ -219,7 +219,7 @@ export default function BookingModal() {
                 if (errorMessage) setErrorMessage(null);
               }}
               placeholder="Contoh: Nadia Pramesti"
-              className="min-h-[44px] w-full border border-border-subtle bg-surface px-3.5 py-2.5 text-[15px] text-primary placeholder:text-secondary/65 transition-colors focus:border-accent-primary focus:bg-pure focus:outline-none"
+              className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-[15px] text-primary placeholder:text-secondary/65 transition-colors focus:border-accent-primary focus:bg-pure focus:outline-none"
             />
             {errorMessage && (
               <p role="alert" className="text-xs font-medium text-accent-warm">
@@ -244,7 +244,7 @@ export default function BookingModal() {
               required
               value={preferredDate}
               onChange={(event) => setPreferredDate(event.target.value)}
-              className="min-h-[44px] w-full min-w-0 max-w-full border border-border-subtle bg-surface px-3.5 py-2.5 text-[15px] text-primary transition-colors focus:border-accent-primary focus:bg-pure focus:outline-none"
+              className="min-h-[44px] w-full min-w-0 max-w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-[15px] text-primary transition-colors focus:border-accent-primary focus:bg-pure focus:outline-none"
             />
           </div>
 

@@ -130,7 +130,7 @@ export default function TryOnCompareDrawer({
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="relative max-h-[92dvh] w-full max-w-4xl overflow-y-auto border border-border-subtle bg-pure p-5 text-primary shadow-2xl sm:p-8"
+            className="relative max-h-[92dvh] w-full max-w-4xl overflow-y-auto rounded-t-3xl border border-border-subtle bg-pure p-5 text-primary shadow-2xl sm:rounded-3xl sm:p-8"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
@@ -220,11 +220,11 @@ export default function TryOnCompareDrawer({
                     return (
                       <div
                         key={frame.id}
-                        className="flex items-center gap-3.5 border border-border-subtle bg-pure p-3"
+                        className="flex items-center gap-3.5 rounded-2xl border border-border-subtle bg-pure p-3"
                       >
                         <a
                           href={`/koleksi/${frame.slug}`}
-                          className="h-20 w-24 shrink-0 overflow-hidden bg-surface-alt"
+                          className="h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-surface-alt"
                         >
                           <img
                             src={preview?.frontImage ?? ''}
@@ -270,7 +270,7 @@ export default function TryOnCompareDrawer({
               </div>
             ) : (
               /* Side-by-Side Technical Comparison Table */
-              <div className="mt-6 overflow-x-auto border border-border-subtle">
+              <div className="mt-6 overflow-x-auto rounded-2xl border border-border-subtle">
                 <table className="w-full min-w-[520px] border-collapse text-left text-xs">
                   <thead>
                     <tr className="border-b border-border-subtle bg-surface-alt">

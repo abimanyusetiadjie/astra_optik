@@ -1,85 +1,36 @@
 ---
 import { brandPartners } from '../../data/content';
-import { sortedCuratedFrames } from '../../data/frames';
-import { storeConfig } from '../../data/store';
-
-const lensPartners = brandPartners.filter((b) => b.category === 'lens');
 ---
 
-<!-- "Brand populer" 3x2 Visual Brand Grid -->
-<section
-  id="brands"
-  aria-labelledby="popular-brands-heading"
-  class="scroll-mt-20 border-t border-border-subtle bg-canvas py-16 md:py-24"
->
-  <div data-reveal class="mx-auto max-w-[1152px] px-5 md:px-8">
-    <h2
-      id="popular-brands-heading"
-      class="ow-section-title text-center text-[24px] md:text-[30px]"
-    >
-      Brand populer
-    </h2>
+<section id="brands" aria-label="Merek frame dan lensa resmi" class="bg-canvas py-6 md:py-10">
+  <div data-reveal class="mx-auto max-w-[1380px] px-4 sm:px-6">
+    <div class="rounded-[26px] bg-surface px-5 py-7 sm:px-8 sm:py-9">
+      <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <p class="eyebrow-label text-center sm:text-left">
+          MEREK FRAME &amp; LENSA RESMI BERGARANSI
+        </p>
+        <div class="flex items-center gap-3 text-xs font-medium">
+          <a href="/merek" class="text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary">
+            Semua Merek ›
+          </a>
+          <a href="/panduan" class="text-secondary hover:text-primary">
+            Panduan Optik ›
+          </a>
+        </div>
+      </div>
 
-    <!-- 3x2 Visual Brand Tiles -->
-    <ul class="mt-9 grid grid-cols-2 gap-4 sm:gap-5 md:mt-11 md:grid-cols-3">
-      {
-        sortedCuratedFrames.slice(0, 6).map((frame) => {
-          const heroImg = frame.variants[0]?.angleImage ?? frame.variants[0]?.frontImage;
-          const brandHref =
-            frame.shape === 'sunglasses'
-              ? `/kacamata-hitam?brand=${encodeURIComponent(frame.brand)}`
-              : `/kacamata?brand=${encodeURIComponent(frame.brand)}`;
-          return (
-            <li>
-              <a
-                href={brandHref}
-                class="group relative block aspect-[16/10] overflow-hidden bg-surface-alt"
-              >
-                <img
-                  src={heroImg}
-                  alt={`Koleksi resmi brand ${frame.brand} di ${storeConfig.brandName}`}
-                  width="640"
-                  height="400"
-                  loading="lazy"
-                  decoding="async"
-                  class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                />
-                <div
-                  aria-hidden="true"
-                  class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10 transition-opacity duration-300 group-hover:from-black/82"
-                />
-                <div class="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
-                  <p class="text-[16px] font-medium tracking-[0.12em] uppercase sm:text-[18px]">
-                    {frame.brand}
-                  </p>
-                  <p class="mt-0.5 truncate text-[11px] font-light text-white/80">
-                    {frame.material}
-                  </p>
-                </div>
-              </a>
-            </li>
-          );
-        })
-      }
-    </ul>
-
-    <!-- Official Lens Partners Strip -->
-    <div class="mt-10 border-t border-border-subtle pt-8">
-      <p class="text-center text-[11px] font-medium tracking-[0.14em] text-muted uppercase">
-        Merek Lensa Rekanan Resmi Bergaransi
-      </p>
-      <ul class="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-5 sm:gap-x-14">
+      <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-5 sm:justify-between sm:gap-x-10">
         {
-          lensPartners.map((partner) => (
+          brandPartners.map((partner) => (
             <li class="flex items-center justify-center">
               <img
                 src={partner.logoSvgPath}
-                alt={`Logo lensa resmi ${partner.name}`}
-                width="132"
-                height="34"
+                alt={`Logo resmi ${partner.name}`}
+                width="124"
+                height="32"
                 loading="lazy"
                 decoding="async"
-                class="h-6 w-auto max-w-[115px] object-contain opacity-75 grayscale transition-opacity hover:opacity-100 sm:h-7"
+                class="h-5 w-auto max-w-[105px] object-contain opacity-70 grayscale transition-opacity hover:opacity-100 sm:h-6"
               />
             </li>
           ))
@@ -87,22 +38,15 @@ const lensPartners = brandPartners.filter((b) => b.category === 'lens');
         <li class="flex items-center justify-center">
           <img
             src="/images/brands/domas.svg"
-            alt="Logo lensa resmi Domas"
-            width="132"
-            height="34"
+            alt="Logo resmi Domas"
+            width="124"
+            height="32"
             loading="lazy"
             decoding="async"
-            class="h-6 w-auto max-w-[115px] object-contain opacity-75 grayscale transition-opacity hover:opacity-100 sm:h-7"
+            class="h-5 w-auto max-w-[105px] object-contain opacity-70 grayscale transition-opacity hover:opacity-100 sm:h-6"
           />
         </li>
       </ul>
-
-      <div class="mt-8 flex justify-center">
-        <a href="/merek" class="ow-btn-pill-outline !min-h-[42px] !px-6 !text-xs">
-          <span>Lihat Semua Merek Resmi</span>
-          <span aria-hidden="true">›</span>
-        </a>
-      </div>
     </div>
   </div>
 </section>

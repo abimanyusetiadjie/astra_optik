@@ -40,7 +40,7 @@ const pageDescription = `Artikel edukasi praktis seputar cara membaca resep kaca
       <div class="grid grid-cols-1 gap-7 md:grid-cols-2">
         {
           opticalGuideArticles.map((article) => (
-            <article class="group flex flex-col overflow-hidden border border-border-subtle bg-pure transition-colors hover:border-primary">
+            <article class="group flex flex-col overflow-hidden rounded-3xl border border-border-subtle bg-pure transition-all hover:-translate-y-1 hover:border-primary hover:shadow-[0_12px_28px_rgba(0,0,0,0.06)]">
               <a href={`/panduan/${article.slug}`} class="block aspect-[16/9] overflow-hidden bg-surface-alt">
                 <img
                   src={article.coverImage}

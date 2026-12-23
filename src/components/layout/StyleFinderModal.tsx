@@ -197,7 +197,7 @@ export default function StyleFinderModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto border border-border-subtle bg-pure p-6 text-primary shadow-2xl sm:p-8"
+        className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-border-subtle bg-pure p-6 text-primary shadow-2xl sm:rounded-3xl sm:p-8"
       >
         {/* Top Modal Header */}
         <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
@@ -245,7 +245,7 @@ export default function StyleFinderModal() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => setSelectedFace(guide.shape)}
-                    className={`flex min-h-[96px] cursor-pointer items-start gap-3.5 border p-4 text-left transition-all ${
+                    className={`flex min-h-[96px] cursor-pointer items-start gap-3.5 rounded-2xl border p-4 text-left transition-all ${
                       isSelected
                         ? 'border-primary bg-surface-cool ring-1 ring-primary'
                         : 'border-border-subtle bg-pure hover:border-primary/60'
@@ -293,7 +293,7 @@ export default function StyleFinderModal() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => setSelectedActivity(opt.id)}
-                    className={`min-h-[88px] cursor-pointer border p-4 text-left transition-all ${
+                    className={`min-h-[88px] cursor-pointer rounded-2xl border p-4 text-left transition-all ${
                       isSelected
                         ? 'border-primary bg-surface-cool ring-1 ring-primary'
                         : 'border-border-subtle bg-pure hover:border-primary/60'
@@ -345,7 +345,7 @@ export default function StyleFinderModal() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => setSelectedVibe(opt.id)}
-                    className={`flex min-h-[76px] w-full cursor-pointer items-center justify-between gap-4 border p-4 text-left transition-all ${
+                    className={`flex min-h-[76px] w-full cursor-pointer items-center justify-between gap-4 rounded-2xl border p-4 text-left transition-all ${
                       isSelected
                         ? 'border-primary bg-surface-cool ring-1 ring-primary'
                         : 'border-border-subtle bg-pure hover:border-primary/60'
@@ -407,10 +407,10 @@ export default function StyleFinderModal() {
                 return (
                   <article
                     key={frame.id}
-                    className="flex flex-col justify-between border border-border-subtle bg-pure p-4"
+                    className="flex flex-col justify-between rounded-2xl border border-border-subtle bg-pure p-4"
                   >
                     <div>
-                      <div className="relative aspect-[4/3] overflow-hidden bg-surface-alt">
+                      <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-surface-alt">
                         <span className="absolute top-2.5 left-2.5 z-10 bg-primary px-2.5 py-0.5 text-[10px] font-medium tracking-[0.08em] text-white uppercase">
                           {index === 0 ? 'Cocok #1' : 'Alternatif #2'}
                         </span>

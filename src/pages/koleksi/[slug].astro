@@ -136,10 +136,10 @@ const pageDescription = `${frame.shortDescription} Harga frame mulai ${formatRup
                 <a
                   href={`/koleksi/${item.slug}`}
                   aria-label={`Lihat detail ${item.brand} ${item.modelName}`}
-                  class="relative block aspect-[4/3] overflow-hidden bg-surface"
+                  class="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-surface"
                 >
                   {item.badge && (
-                    <span class="absolute top-3 left-3 z-10 bg-primary px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-white uppercase">
+                    <span class="absolute top-3 left-3 z-10 rounded-full bg-pure/95 px-2.5 py-0.5 text-[10px] font-semibold text-primary shadow-2xs">
                       {item.badge}
                     </span>
                   )}
