@@ -14,13 +14,13 @@ import { storeConfig } from '../../data/store';
       <div class="grid grid-cols-1 lg:grid-cols-12">
         <!-- Map Column -->
         <div class="flex flex-col lg:col-span-6">
-          <div class="relative min-h-[280px] flex-1 lg:min-h-[390px]">
+          <div class="relative min-h-[220px] flex-1 lg:min-h-[390px]">
             <iframe
               src={storeConfig.googleMapsEmbedUrl}
               title={`Peta lokasi ${storeConfig.brandName} Poris Indah Blok A1 Cipondoh Tangerang`}
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
-              class="h-full min-h-[280px] w-full border-0 lg:min-h-[390px]"
+              class="h-full min-h-[220px] w-full border-0 lg:min-h-[390px]"
             ></iframe>
           </div>
         </div>
@@ -96,14 +96,23 @@ import { storeConfig } from '../../data/store';
               <span>Booking Cek Mata Gratis ›</span>
             </button>
 
-            <a
-              href={storeConfig.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="ow-btn-pill-outline w-full sm:w-auto"
-            >
-              <span>Google Maps ↗</span>
-            </a>
+            <div class="grid grid-cols-2 gap-2.5 sm:flex">
+              <a
+                href={storeConfig.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ow-btn-pill-outline w-full !px-4 !text-xs sm:w-auto sm:!px-6 sm:!text-[13px]"
+              >
+                <span>Google Maps ↗</span>
+              </a>
+
+              <a
+                href={`tel:${storeConfig.displayPhone.replace(/[^0-9+]/g, '')}`}
+                class="ow-btn-pill-outline w-full !px-4 !text-xs sm:hidden"
+              >
+                <span>Telepon Gerai</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

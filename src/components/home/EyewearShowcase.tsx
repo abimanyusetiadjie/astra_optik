@@ -274,7 +274,7 @@ export default function EyewearShowcase({ frames }: EyewearShowcaseProps) {
                         ? `Hapus ${frame.brand} ${frame.modelName} dari daftar coba`
                         : `Simpan ${frame.brand} ${frame.modelName} ke daftar coba`
                     }
-                    className={`absolute right-2.5 bottom-2.5 z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full shadow-xs transition-all ${
+                    className={`absolute right-2 bottom-2 z-20 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full shadow-xs transition-all active:scale-95 sm:right-2.5 sm:bottom-2.5 sm:h-9 sm:w-9 ${
                       isSaved
                         ? 'bg-primary text-white'
                         : 'bg-pure/92 text-primary hover:bg-primary hover:text-white md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100'
@@ -311,7 +311,7 @@ export default function EyewearShowcase({ frames }: EyewearShowcaseProps) {
                             }
                             aria-label={`Warna ${variant.name}`}
                             aria-pressed={isSelected}
-                            className="inline-flex h-8 w-6 cursor-pointer items-center justify-center rounded-full"
+                            className="inline-flex h-10 w-7 cursor-pointer items-center justify-center rounded-full sm:h-9 sm:w-7"
                           >
                             <span
                               style={{ backgroundColor: variant.hex }}
@@ -331,10 +331,10 @@ export default function EyewearShowcase({ frames }: EyewearShowcaseProps) {
                     </a>
                   </h3>
 
-                  <p className="price-tabular text-[14px] font-bold text-primary sm:text-[15px]">
+                  <p className="price-tabular text-[14px] font-bold leading-snug text-primary sm:text-[15px]">
                     {formatRupiah(frame.basePrice)}
-                    <span className="ml-1.5 text-[11px] font-normal text-secondary">
-                      {frame.shape === 'sunglasses' ? '· Polarized' : '· Gratis CRMC'}
+                    <span className="block text-[10.5px] font-normal text-secondary sm:ml-1.5 sm:inline sm:text-[11px]">
+                      {frame.shape === 'sunglasses' ? 'Polarized UV400' : 'Gratis Lensa CRMC'}
                     </span>
                   </p>
                 </div>

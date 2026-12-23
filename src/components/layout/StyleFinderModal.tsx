@@ -197,8 +197,13 @@ export default function StyleFinderModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-border-subtle bg-pure p-6 text-primary shadow-2xl sm:rounded-3xl sm:p-8"
+        className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-border-subtle bg-pure px-5 pt-3.5 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-primary shadow-2xl sm:rounded-3xl sm:p-8"
       >
+        <div
+          aria-hidden="true"
+          className="mx-auto mb-3.5 h-1 w-10 rounded-full bg-border-mid sm:hidden"
+        />
+
         {/* Top Modal Header */}
         <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
           <div className="space-y-1">

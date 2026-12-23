@@ -26,9 +26,9 @@ function isActive(prefix: string): boolean {
 <header
   id="site-navbar"
   data-scrolled="false"
-  class="sticky top-0 z-40 w-full border-b border-border-subtle/80 bg-pure/95 transition-shadow duration-200 data-[scrolled=true]:shadow-[0_6px_24px_rgba(0,0,0,0.06)]"
+  class="sticky top-0 z-40 w-full border-b border-border-subtle/80 bg-pure/98 pt-[env(safe-area-inset-top)] transition-shadow duration-200 data-[scrolled=true]:shadow-[0_6px_24px_rgba(0,0,0,0.06)]"
 >
-  <div class="relative mx-auto flex h-[60px] max-w-[1380px] items-center justify-between gap-4 px-4 sm:px-6 lg:h-[70px]">
+  <div class="relative mx-auto flex h-[56px] max-w-[1380px] items-center justify-between gap-3 px-4 sm:px-6 lg:h-[70px]">
     <!-- Brand Wordmark -->
     <a
       href="/"
@@ -264,44 +264,64 @@ function isActive(prefix: string): boolean {
     </div>
   </div>
 
-  <!-- Clean Rounded Mobile Drawer -->
+  <!-- Clean Rounded Mobile Drawer with 2x2 Visual Category Tiles -->
   <div
     id="mobile-nav-drawer"
     hidden
-    class="max-h-[calc(100dvh-60px)] overflow-y-auto border-t border-border-subtle bg-pure px-4 pt-4 pb-8 md:hidden"
+    class="max-h-[calc(100dvh-56px)] overflow-y-auto border-t border-border-subtle bg-pure px-4 pt-4 pb-[calc(6rem+env(safe-area-inset-bottom))] md:hidden"
   >
     <div class="mb-4 flex items-center justify-between rounded-2xl bg-surface px-4 py-3 text-xs text-primary">
       <span class="font-medium">Beli Frame, Gratis Lensa CRMC</span>
       <span class="price-tabular rounded-full bg-pure px-2.5 py-0.5 font-bold">Rp0</span>
     </div>
 
-    <nav aria-label="Navigasi mobile" class="space-y-1.5">
-      <a href="/kacamata" data-mobile-nav-link class="flex min-h-[46px] items-center justify-between rounded-xl px-3.5 text-sm font-semibold text-primary hover:bg-surface">
-        <span>Kacamata Optik</span>
+    <!-- Top 2x2 Visual Quick-Access Tiles (Modern Eyewear Mobile Drawer) -->
+    <div class="mb-4 grid grid-cols-2 gap-2.5">
+      <a href="/kacamata" data-mobile-nav-link class="rounded-2xl bg-surface p-3.5 transition-colors active:bg-surface-mid">
+        <p class="text-[10px] font-semibold tracking-[0.1em] text-muted uppercase">11 Model</p>
+        <p class="mt-0.5 text-sm font-semibold text-primary">Kacamata Optik</p>
+        <p class="price-tabular mt-0.5 text-[11px] text-secondary">Mulai Rp250rb</p>
+      </a>
+      <a href="/kacamata-hitam" data-mobile-nav-link class="rounded-2xl bg-surface p-3.5 transition-colors active:bg-surface-mid">
+        <p class="text-[10px] font-semibold tracking-[0.1em] text-muted uppercase">UV 400</p>
+        <p class="mt-0.5 text-sm font-semibold text-primary">Sunglasses</p>
+        <p class="price-tabular mt-0.5 text-[11px] text-secondary">Mulai Rp350rb</p>
+      </a>
+      <a href="/lensa-dan-layanan" data-mobile-nav-link class="rounded-2xl bg-surface p-3.5 transition-colors active:bg-surface-mid">
+        <p class="text-[10px] font-semibold tracking-[0.1em] text-muted uppercase">All-In</p>
+        <p class="mt-0.5 text-sm font-semibold text-primary">Paket Lensa</p>
+        <p class="mt-0.5 text-[11px] text-secondary">CRMC Gratis Rp0</p>
+      </a>
+      <a href="/softlens" data-mobile-nav-link class="rounded-2xl bg-surface p-3.5 transition-colors active:bg-surface-mid">
+        <p class="text-[10px] font-semibold tracking-[0.1em] text-muted uppercase">Harian &amp; Bulanan</p>
+        <p class="mt-0.5 text-sm font-semibold text-primary">Softlens</p>
+        <p class="mt-0.5 text-[11px] text-secondary">Konsultasi Pemula</p>
+      </a>
+    </div>
+
+    <nav aria-label="Navigasi mobile" class="space-y-1">
+      <a href="/merek" data-mobile-nav-link class="flex min-h-[46px] items-center justify-between rounded-xl px-3.5 text-sm font-medium text-primary hover:bg-surface">
+        <span>Direktori Merek Resmi</span>
         <span aria-hidden="true" class="text-muted">›</span>
       </a>
-      <a href="/kacamata-hitam" data-mobile-nav-link class="flex min-h-[46px] items-center justify-between rounded-xl px-3.5 text-sm font-semibold text-primary hover:bg-surface">
-        <span>Sunglasses Polarized</span>
+      <a href="/lensa-dan-layanan#panduan-resep" data-mobile-nav-link class="flex min-h-[46px] items-center justify-between rounded-xl px-3.5 text-sm font-medium text-primary hover:bg-surface">
+        <span>Cara Baca Resep Mata</span>
         <span aria-hidden="true" class="text-muted">›</span>
       </a>
-      <a href="/lensa-dan-layanan" data-mobile-nav-link class="flex min-h-[46px] items-center justify-between rounded-xl px-3.5 text-sm font-semibold text-primary hover:bg-surface">
-        <span>Paket Lensa &amp; Reimburse</span>
-        <span aria-hidden="true" class="text-muted">›</span>
-      </a>
-      <a href="/softlens" data-mobile-nav-link class="flex min-h-[46px] items-center justify-between rounded-xl px-3.5 text-sm font-semibold text-primary hover:bg-surface">
-        <span>Softlens &amp; Cairan</span>
-        <span aria-hidden="true" class="text-muted">›</span>
-      </a>
-      <a href="/merek" data-mobile-nav-link class="flex min-h-[46px] items-center justify-between rounded-xl px-3.5 text-sm font-medium text-secondary hover:bg-surface hover:text-primary">
-        <span>Merek Resmi</span>
+      <a href="/lensa-dan-layanan#asuransi-reimburse" data-mobile-nav-link class="flex min-h-[46px] items-center justify-between rounded-xl px-3.5 text-sm font-medium text-primary hover:bg-surface">
+        <span>Reimburse Kantor &amp; Asuransi</span>
         <span aria-hidden="true" class="text-muted">›</span>
       </a>
       <a href="/panduan" data-mobile-nav-link class="flex min-h-[46px] items-center justify-between rounded-xl px-3.5 text-sm font-medium text-secondary hover:bg-surface hover:text-primary">
-        <span>Panduan &amp; Cara Baca Resep</span>
+        <span>Panduan &amp; Artikel Optik</span>
+        <span aria-hidden="true" class="text-muted">›</span>
+      </a>
+      <a href="/tentang-kami" data-mobile-nav-link class="flex min-h-[46px] items-center justify-between rounded-xl px-3.5 text-sm font-medium text-secondary hover:bg-surface hover:text-primary">
+        <span>Tentang {storeConfig.brandName}</span>
         <span aria-hidden="true" class="text-muted">›</span>
       </a>
       <a href="/lokasi" data-mobile-nav-link class="flex min-h-[46px] items-center justify-between rounded-xl px-3.5 text-sm font-semibold text-primary hover:bg-surface">
-        <span>Lokasi Cabang</span>
+        <span>Lokasi Cabang Poris Indah</span>
         <span aria-hidden="true" class="text-muted">›</span>
       </a>
     </nav>
@@ -311,7 +331,7 @@ function isActive(prefix: string): boolean {
         Booking Cek Mata Gratis ›
       </button>
       <button type="button" data-open-style-finder data-mobile-nav-link class="ow-btn-pill-outline w-full cursor-pointer">
-        Mulai Quiz Bentuk Wajah
+        Mulai Quiz Bentuk Wajah (30 Detik)
       </button>
     </div>
   </div>

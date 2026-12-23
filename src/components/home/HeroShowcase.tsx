@@ -110,7 +110,7 @@ export default function HeroShowcase() {
                   aria-hidden={idx !== activeIndex}
                   className="relative min-w-full shrink-0"
                 >
-                  <div className="relative h-[430px] w-full sm:h-[490px] lg:h-[540px]">
+                  <div className="relative h-[400px] min-[390px]:h-[440px] w-full sm:h-[490px] lg:h-[540px]">
                     {isFirst ? (
                       <img
                         src={slide.image}
@@ -156,7 +156,7 @@ export default function HeroShowcase() {
                           <a
                             href={slide.ctaHref}
                             tabIndex={idx === activeIndex ? 0 : -1}
-                            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-pure px-6 py-2.5 text-[13px] font-semibold text-primary transition-transform hover:-translate-y-0.5 sm:w-auto sm:px-7"
+                            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-pure px-6 py-2.5 text-[13px] font-semibold text-primary transition-transform active:scale-[0.98] hover:-translate-y-0.5 sm:w-auto sm:px-7"
                           >
                             {slide.ctaLabel} <span aria-hidden="true" className="ml-1.5">›</span>
                           </a>
@@ -167,7 +167,7 @@ export default function HeroShowcase() {
                               window.dispatchEvent(new CustomEvent('open-booking-modal'))
                             }
                             tabIndex={idx === activeIndex ? 0 : -1}
-                            className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-full border border-white/70 bg-black/30 px-6 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-pure hover:text-primary sm:w-auto"
+                            className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-full border border-white/70 bg-black/30 px-6 py-2.5 text-[13px] font-medium text-white transition-all active:scale-[0.98] hover:bg-pure hover:text-primary sm:w-auto"
                           >
                             Booking Cek Mata Gratis
                           </button>
@@ -179,6 +179,14 @@ export default function HeroShowcase() {
               );
             })}
           </div>
+
+          {/* Mobile Swipe Counter Badge */}
+          <span
+            aria-hidden="true"
+            className="price-tabular pointer-events-none absolute top-3.5 right-3.5 z-20 rounded-full bg-black/45 px-2.5 py-1 text-[10.5px] font-semibold text-white sm:hidden"
+          >
+            {activeIndex + 1} / {HERO_SLIDES.length}
+          </span>
 
           {/* Desktop Circular Arrows */}
           <button

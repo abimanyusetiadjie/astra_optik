@@ -67,8 +67,8 @@ export default function StyleLookbook({ frames }: StyleLookbookProps) {
           </a>
         </div>
 
-        {/* 4 Rounded Portrait Lookbook Cards */}
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {/* 4 Rounded Portrait Lookbook Cards (Horizontal Snap Swipe on Mobile, 2/4-Col Grid on Tablet/Desktop) */}
+        <div className="no-scrollbar -mx-4 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 py-1.5 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:py-0 lg:grid-cols-4">
           {LOOKBOOK_ENTRIES.map((entry) => {
             const frame = frames.find((f) => f.slug === entry.slug);
             if (!frame) return null;
@@ -77,7 +77,7 @@ export default function StyleLookbook({ frames }: StyleLookbookProps) {
             return (
               <div
                 key={entry.slug}
-                className={`group overflow-hidden rounded-2xl bg-surface transition-all duration-300 ${
+                className={`group w-[60vw] max-w-[220px] shrink-0 snap-start overflow-hidden rounded-2xl bg-surface transition-all duration-300 sm:w-auto sm:max-w-none ${
                   isSelected
                     ? 'ring-2 ring-primary ring-offset-2 ring-offset-canvas'
                     : 'hover:-translate-y-1'

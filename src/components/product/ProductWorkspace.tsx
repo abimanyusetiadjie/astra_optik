@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Bookmark, Check, MessageCircle, Store, X, ZoomIn } from 'lucide-react';
 import { storeConfig } from '../../data/store';
 import { formatAddonRupiah, formatDimensions, formatRupiah } from '../../lib/format';
@@ -65,6 +65,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [isSavedTryOn, setIsSavedTryOn] = useState(false);
   const [tryOnNotice, setTryOnNotice] = useState<string | null>(null);
+  const touchStartXRef = useRef<number | null>(null);
 
   const lensGroupName = useId();
 
@@ -139,10 +140,32 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
 
   const activeGalleryItem =
     galleryItems.find((item) => item.id === selectedView) ?? galleryItems[0];
+  const activeGalleryIndex = Math.max(
+    0,
+    galleryItems.findIndex((item) => item.id === activeGalleryItem?.id)
+  );
 
   if (!activeVariant || !activeLens || !activeGalleryItem) {
     return null;
   }
+
+  const handleGalleryTouchStart = (clientX: number | undefined) => {
+    touchStartXRef.current = clientX ?? null;
+  };
+
+  const handleGalleryTouchEnd = (clientX: number | undefined) => {
+    const startX = touchStartXRef.current;
+    touchStartXRef.current = null;
+    if (startX === null || clientX === undefined || galleryItems.length <= 1) return;
+    const delta = clientX - startX;
+    if (Math.abs(delta) < 40) return;
+    const nextIdx =
+      delta < 0
+        ? (activeGalleryIndex + 1) % galleryItems.length
+        : (activeGalleryIndex - 1 + galleryItems.length) % galleryItems.length;
+    const nextItem = galleryItems[nextIdx];
+    if (nextItem) setSelectedView(nextItem.id);
+  };
 
   const estimatedTotal = frame.basePrice + activeLens.addonPrice;
 
@@ -186,12 +209,16 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
 
   return (
     <>
-      <section className="bg-canvas pt-6 pb-14 md:pt-12 md:pb-20">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
-            {/* ========== KOLOM KIRI: GALERI PRODUK + LIGHTBOX ZOOM (6 KOLOM) ========== */}
-            <div className="space-y-3.5 lg:sticky lg:top-24 lg:col-span-6">
-              <div className="group relative aspect-[4/3] overflow-hidden rounded-3xl bg-surface">
+      <section className="bg-canvas pt-4 pb-12 md:pt-12 md:pb-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-5 md:px-8">
+          <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start lg:gap-12">
+            {/* ========== KOLOM KIRI: GALERI PRODUK (TOUCH-SWIPEABLE) + LIGHTBOX ZOOM (6 KOLOM) ========== */}
+            <div className="space-y-3 lg:sticky lg:top-24 lg:col-span-6">
+              <div
+                onTouchStart={(e) => handleGalleryTouchStart(e.touches[0]?.clientX)}
+                onTouchEnd={(e) => handleGalleryTouchEnd(e.changedTouches[0]?.clientX)}
+                className="group relative aspect-[4/3] overflow-hidden rounded-3xl bg-surface select-none"
+              >
                 {frame.badge && (
                   <span className="absolute top-3.5 left-3.5 z-10 rounded-full bg-pure/95 px-3 py-1 text-[10px] font-semibold text-primary shadow-2xs">
                     {frame.badge}
@@ -220,10 +247,38 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                   <ZoomIn className="h-4 w-4" aria-hidden="true" />
                 </button>
 
+                <span className="absolute bottom-3 left-3.5 rounded-full bg-black/50 px-2.5 py-0.5 text-[10.5px] font-semibold text-white sm:hidden">
+                  {activeGalleryIndex + 1} / {galleryItems.length} · Geser
+                </span>
+
                 <span className="absolute right-3.5 bottom-3 rounded-full bg-pure/95 px-3 py-1 text-[11px] font-medium text-primary shadow-2xs">
                   {activeGalleryItem.label} · {activeVariant.name}
                 </span>
               </div>
+
+              {/* Mobile Swipe Indicator Dots (< sm) */}
+              {galleryItems.length > 1 && (
+                <div className="flex items-center justify-center gap-1.5 sm:hidden">
+                  {galleryItems.map((item) => {
+                    const isActive = item.id === activeGalleryItem.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setSelectedView(item.id)}
+                        aria-label={`Tampilkan sudut ${item.label}`}
+                        className="inline-flex h-7 w-7 cursor-pointer items-center justify-center"
+                      >
+                        <span
+                          className={`block h-1.5 rounded-full transition-all ${
+                            isActive ? 'w-5 bg-primary' : 'w-1.5 bg-border-mid'
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
               {/* Thumbnail Sudut (Foto Studio, Dipakai Model, Detail) */}
               <div
@@ -649,7 +704,11 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
 
-          <div className="max-h-[86dvh] w-full max-w-4xl overflow-hidden rounded-3xl bg-pure p-2 sm:p-3">
+          <div
+            onTouchStart={(e) => handleGalleryTouchStart(e.touches[0]?.clientX)}
+            onTouchEnd={(e) => handleGalleryTouchEnd(e.changedTouches[0]?.clientX)}
+            className="max-h-[86dvh] w-full max-w-4xl overflow-hidden rounded-3xl bg-pure p-2 sm:p-3"
+          >
             <img
               src={activeGalleryItem.src}
               alt={activeGalleryItem.alt}
@@ -689,7 +748,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
             href={orderUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ow-btn-pill !min-h-[44px] shrink-0 whitespace-nowrap !px-4 !py-2 !text-xs"
+            className="ow-btn-pill !min-h-[44px] shrink-0 whitespace-nowrap !px-4 !py-2 !text-xs active:scale-[0.98]"
           >
             <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
             <span>Tanya via WA</span>

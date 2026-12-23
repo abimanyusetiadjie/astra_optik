@@ -59,6 +59,8 @@
     letter-spacing: -0.005em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -68,6 +70,14 @@
     font-size: 0.9375rem;
     line-height: 1.55;
     overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button,
+  summary,
+  label {
+    touch-action: manipulation;
   }
 
   h1,
@@ -189,10 +199,12 @@
   transform: translateY(0);
 }
 
-/* Clean Scrollbar Hide for Horizontal Tracks */
+/* Clean Scrollbar Hide & Native iOS Momentum Scroll for Horizontal Tracks */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
 }
 
 .no-scrollbar::-webkit-scrollbar {

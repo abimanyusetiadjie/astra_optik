@@ -50,7 +50,7 @@ const footerColumns: readonly FooterColumn[] = [
 ---
 
 <footer class="border-t border-border-subtle bg-surface text-primary">
-  <div class="mx-auto max-w-[1380px] px-4 pt-10 pb-10 sm:px-6 md:pt-14">
+  <div class="mx-auto max-w-[1380px] px-4 pt-10 pb-[calc(5.75rem+env(safe-area-inset-bottom))] sm:px-6 md:pt-14 md:pb-10">
     <div class="grid grid-cols-1 gap-0 divide-y divide-border-subtle md:grid-cols-12 md:gap-8 md:divide-y-0">
       {
         footerColumns.map((col) => (

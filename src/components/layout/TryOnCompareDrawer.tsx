@@ -99,7 +99,7 @@ export default function TryOnCompareDrawer({
           className={`fixed left-4 z-30 md:left-6 ${
             hasMobileStickyBar
               ? 'bottom-[calc(5.65rem+env(safe-area-inset-bottom))] md:bottom-6'
-              : 'bottom-[max(1.25rem,env(safe-area-inset-bottom))] md:bottom-6'
+              : 'bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-6'
           }`}
         >
           <button
@@ -130,8 +130,10 @@ export default function TryOnCompareDrawer({
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="relative max-h-[92dvh] w-full max-w-4xl overflow-y-auto rounded-t-3xl border border-border-subtle bg-pure p-5 text-primary shadow-2xl sm:rounded-3xl sm:p-8"
+            className="relative max-h-[90dvh] w-full max-w-4xl overflow-y-auto rounded-t-3xl border border-border-subtle bg-pure p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-primary shadow-2xl sm:rounded-3xl sm:p-8"
           >
+            {/* Mobile Bottom-Sheet Drag Pill */}
+            <div aria-hidden="true" className="mx-auto mb-3 h-1 w-10 rounded-full bg-border-mid sm:hidden" />
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
               <div className="space-y-1">

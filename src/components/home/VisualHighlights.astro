@@ -4,14 +4,14 @@ import { storeConfig } from '../../data/store';
 
 <section aria-label="Keunggulan lensa dan panduan gaya" class="bg-canvas py-6 md:py-10">
   <div data-reveal class="mx-auto max-w-[1380px] px-4 sm:px-6">
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+    <div class="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
       <!-- Card 1: All-In CRMC Rp0 Visual Banner -->
-      <div class="relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[26px] bg-surface-mid p-6 sm:min-h-[340px] sm:p-9">
+      <div class="relative flex min-h-[268px] w-[86vw] max-w-[336px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[24px] bg-surface-mid p-6 sm:rounded-[26px] sm:p-9 md:min-h-[340px] md:w-auto md:max-w-none">
         <div class="relative z-10 max-w-sm space-y-2.5">
           <span class="inline-block rounded-full bg-pure px-3 py-1 text-[10.5px] font-semibold text-primary">
             PAKET ALL-IN {storeConfig.brandName.toUpperCase()}
           </span>
-          <h2 class="text-[24px] font-semibold leading-tight text-primary sm:text-[30px]">
+          <h2 class="text-[22px] font-semibold leading-tight text-primary sm:text-[30px]">
             Gratis Lensa CRMC <span class="price-tabular">Rp0</span> &amp; Cek Mata
           </h2>
           <p class="text-xs leading-relaxed text-secondary sm:text-[13.5px]">
@@ -20,18 +20,18 @@ import { storeConfig } from '../../data/store';
           </p>
         </div>
 
-        <div class="relative z-10 mt-6 flex flex-wrap gap-2.5">
+        <div class="relative z-10 mt-5 flex flex-wrap gap-2">
           <a href="/lensa-dan-layanan" class="ow-btn-pill !min-h-[42px] !px-5 !text-xs">
             <span>Paket Lensa &amp; Simulasi ›</span>
           </a>
-          <a href="/softlens" class="ow-btn-pill-outline !min-h-[42px] !px-5 !text-xs">
+          <a href="/softlens" class="ow-btn-pill-outline !min-h-[42px] !px-4 !text-xs">
             <span>Softlens</span>
           </a>
         </div>
       </div>
 
       <!-- Card 2: Interactive Face Shape Style Guide Visual -->
-      <div class="relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[26px] bg-ink-dark p-6 text-white sm:min-h-[340px] sm:p-9">
+      <div class="relative flex min-h-[268px] w-[86vw] max-w-[336px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[24px] bg-ink-dark p-6 text-white sm:rounded-[26px] sm:p-9 md:min-h-[340px] md:w-auto md:max-w-none">
         <img
           src="/images/frames/levis-lv5016-heritage-round-antique-bronze-angle.webp"
           alt="Panduan memilih kacamata sesuai bentuk wajah"

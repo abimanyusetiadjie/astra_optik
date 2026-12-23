@@ -174,8 +174,9 @@ export default function BookingModal() {
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descId}
-        className="relative max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-border-subtle bg-pure p-6 text-primary shadow-2xl sm:max-w-lg sm:rounded-3xl sm:p-8"
+        className="relative max-h-[90dvh] w-full overflow-y-auto rounded-t-3xl border border-border-subtle bg-pure p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-primary shadow-2xl sm:max-w-lg sm:rounded-3xl sm:p-8"
       >
+        <div aria-hidden="true" className="mx-auto mb-3 h-1 w-10 rounded-full bg-border-mid sm:hidden" />
         <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-5">
           <div className="space-y-1">
             <p className="eyebrow-label">Reservasi Gerai {storeConfig.cityArea}</p>
@@ -219,7 +220,7 @@ export default function BookingModal() {
                 if (errorMessage) setErrorMessage(null);
               }}
               placeholder="Contoh: Nadia Pramesti"
-              className="min-h-[44px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-[15px] text-primary placeholder:text-secondary/65 transition-colors focus:border-accent-primary focus:bg-pure focus:outline-none"
+              className="min-h-[46px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-[16px] text-primary placeholder:text-secondary/65 transition-colors focus:border-accent-primary focus:bg-pure focus:outline-none sm:text-[15px]"
             />
             {errorMessage && (
               <p role="alert" className="text-xs font-medium text-accent-warm">
@@ -244,7 +245,7 @@ export default function BookingModal() {
               required
               value={preferredDate}
               onChange={(event) => setPreferredDate(event.target.value)}
-              className="min-h-[44px] w-full min-w-0 max-w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-[15px] text-primary transition-colors focus:border-accent-primary focus:bg-pure focus:outline-none"
+              className="min-h-[46px] w-full min-w-0 max-w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-[16px] text-primary transition-colors focus:border-accent-primary focus:bg-pure focus:outline-none sm:text-[15px]"
             />
           </div>
 
