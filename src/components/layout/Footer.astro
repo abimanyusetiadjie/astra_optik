@@ -119,16 +119,16 @@ const footerColumns: readonly FooterColumn[] = [
         ))
       }
 
-      <!-- Contact & Real Poris Indah Branch Info (No Instagram per Client Spec) -->
-      <div class="pt-6 md:col-span-6 md:border-l md:border-border-subtle md:pt-0 md:pl-8">
+      <!-- Contact & Real Poris Indah Branch Info (OWNDAYS Centered Mobile Hotline + Desktop 6-Col) -->
+      <div class="pt-6 text-center md:col-span-6 md:border-l md:border-border-subtle md:pt-0 md:pl-8 md:text-left">
         <p class="text-[12px] font-semibold text-primary">
           {storeConfig.brandName} — Poris Indah Blok A1 &amp; Cabang Lainnya
         </p>
 
-        <div class="mt-2 flex flex-wrap items-baseline gap-x-5 gap-y-1">
+        <div class="mt-2 flex flex-col items-center gap-0.5 md:flex-row md:flex-wrap md:items-baseline md:gap-x-5 md:gap-y-1">
           <a
             href={`tel:${storeConfig.displayPhone.replace(/[^0-9+]/g, '')}`}
-            class="price-tabular inline-flex min-h-[40px] items-center text-[22px] font-semibold tracking-tight text-primary transition-opacity hover:opacity-70"
+            class="price-tabular inline-flex min-h-[40px] items-center text-[24px] font-bold tracking-tight text-primary transition-opacity hover:opacity-70 md:text-[22px] md:font-semibold"
           >
             {storeConfig.displayPhone}
           </a>
@@ -137,16 +137,16 @@ const footerColumns: readonly FooterColumn[] = [
           </span>
         </div>
 
-        <address class="mt-2 not-italic text-[12.5px] leading-relaxed text-secondary">
+        <address class="mx-auto mt-2 max-w-sm not-italic text-[12px] leading-relaxed text-secondary md:mx-0 md:max-w-none md:text-[12.5px]">
           {storeConfig.address}
         </address>
 
-        <div class="mt-4 flex flex-wrap items-center gap-2.5">
+        <div class="mt-5 grid grid-cols-2 gap-2.5 md:mt-4 md:flex md:flex-wrap md:items-center">
           <a
             href={generalWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="ow-btn-pill !min-h-[40px] !px-5 !py-1.5 !text-xs"
+            class="ow-btn-pill col-span-2 !min-h-[42px] !px-5 !py-1.5 !text-xs md:col-span-1"
           >
             Chat WhatsApp ›
           </a>
@@ -154,15 +154,15 @@ const footerColumns: readonly FooterColumn[] = [
             href={replaceLensWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="ow-btn-pill-outline !min-h-[40px] !px-4 !py-1.5 !text-xs"
+            class="ow-btn-pill-outline !min-h-[42px] !px-3.5 !py-1.5 !text-xs md:!px-4"
           >
-            Tanya Ganti Lensa
+            Ganti Lensa
           </a>
           <a
             href={storeConfig.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[40px] items-center px-2 text-xs font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
+            class="ow-btn-pill-outline !min-h-[42px] !px-3.5 !py-1.5 !text-xs md:border-0 md:bg-transparent md:!px-2 md:underline md:decoration-primary/35 md:underline-offset-4"
           >
             Google Maps ↗
           </a>
