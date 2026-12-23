@@ -1,8 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Bookmark, Check } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { formatRupiah } from '../../lib/format';
-import { getTryOnSlugs, MAX_TRY_ON_ITEMS, toggleTryOnSlug } from '../../lib/tryOnStore';
-import { trackEvent } from '../../lib/analytics';
 import type { FrameProduct, FrameShape } from '../../types/optical';
 
 interface EyewearShowcaseProps {
@@ -88,8 +85,6 @@ function ShapeCardIllustration({ shape }: { shape: FrameShape }) {
 export default function EyewearShowcase({ frames }: EyewearShowcaseProps) {
   const [activeTab, setActiveTab] = useState<MainCategoryTab>('bestseller');
   const [subFilter, setSubFilter] = useState<SubFilterKey>('all');
-  const [savedSlugs, setSavedSlugs] = useState<string[]>([]);
-  const [limitNotice, setLimitNotice] = useState<string | null>(null);
 
   const [selectedVariantByFrame, setSelectedVariantByFrame] = useState<Record<string, string>>(
     () => {
@@ -101,16 +96,6 @@ export default function EyewearShowcase({ frames }: EyewearShowcaseProps) {
       return init;
     }
   );
-
-  useEffect(() => {
-    setSavedSlugs(getTryOnSlugs());
-    const onChanged = (e: Event) => {
-      const slugs = (e as CustomEvent<{ slugs?: string[] }>).detail?.slugs ?? getTryOnSlugs();
-      setSavedSlugs(slugs);
-    };
-    window.addEventListener('try-on-list-changed', onChanged);
-    return () => window.removeEventListener('try-on-list-changed', onChanged);
-  }, []);
 
   const displayedFrames = useMemo(() => {
     let list = [...frames];
@@ -132,18 +117,6 @@ export default function EyewearShowcase({ frames }: EyewearShowcaseProps) {
     return list.slice(0, 8);
   }, [frames, activeTab, subFilter]);
 
-  const handleToggleTryOn = (frame: FrameProduct) => {
-    const res = toggleTryOnSlug(frame.slug);
-    setSavedSlugs(res.slugs);
-    if (res.limitReached) {
-      setLimitNotice(`Maksimal ${MAX_TRY_ON_ITEMS} frame di Daftar Coba.`);
-      window.setTimeout(() => setLimitNotice(null), 3000);
-      return;
-    }
-    setLimitNotice(null);
-    if (res.added) trackEvent('home_try_on_save', { slug: frame.slug });
-  };
-
   return (
     <section
       id="koleksi"
@@ -151,7 +124,7 @@ export default function EyewearShowcase({ frames }: EyewearShowcaseProps) {
       className="scroll-mt-20 bg-canvas pt-8 pb-10 md:py-16"
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6">
-        {/* 80% OWNDAYS Mobile Header: Equal-Width 3-Col Underline Tabs + Centered Sub-Filter Bar */}
+        {/* Clean Header + 3-Col Underline Tabs on Mobile / Pill Tabs on Desktop */}
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="text-center md:text-left">
             <h2 id="eyewear-showcase-heading" className="ow-section-title text-[22px] sm:text-[28px]">
@@ -159,7 +132,6 @@ export default function EyewearShowcase({ frames }: EyewearShowcaseProps) {
             </h2>
           </div>
 
-          {/* 3-Col Equal-Width Underline Tabs on Mobile (Zero Cutoff!), Pill Group on Desktop */}
           <div
             role="tablist"
             aria-label="Kategori koleksi kacamata"
@@ -190,7 +162,7 @@ export default function EyewearShowcase({ frames }: EyewearShowcaseProps) {
           </div>
         </div>
 
-        {/* Centered Single-Line Segment Pills (100% Visible on 360px Mobile, Zero Scroll Cutoff) */}
+        {/* Centered Single-Line Segment Pills */}
         <div
           role="group"
           aria-label="Saring cepat koleksi"
@@ -216,13 +188,7 @@ export default function EyewearShowcase({ frames }: EyewearShowcaseProps) {
           })}
         </div>
 
-        {limitNotice && (
-          <p role="status" className="mt-3 rounded-xl bg-surface px-4 py-2 text-xs font-medium text-primary">
-            {limitNotice}
-          </p>
-        )}
-
-        {/* Visual-First Rounded Product Grid (2-Col Mobile / 4-Col Desktop) */}
+        {/* Pure Visual-First Rounded Product Grid (Zero Overlay Badges or Save Icons on Photos) */}
         {displayedFrames.length === 0 ? (
           <div className="mt-6 rounded-2xl bg-surface px-6 py-10 text-center">
             <p className="text-sm font-medium text-primary">
@@ -243,21 +209,14 @@ export default function EyewearShowcase({ frames }: EyewearShowcaseProps) {
               const activeVariant =
                 frame.variants.find((v) => v.id === activeVariantId) ?? frame.variants[0];
               if (!activeVariant) return null;
-              const isSaved = savedSlugs.includes(frame.slug);
 
               return (
                 <article
                   key={frame.id}
                   className="group flex flex-col transition-transform duration-300 hover:-translate-y-1"
                 >
-                  {/* Rounded Visual Studio Container */}
+                  {/* Unobstructed Rounded Studio Photo */}
                   <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface transition-shadow duration-300 group-hover:shadow-[0_14px_32px_rgba(0,0,0,0.08)]">
-                    {frame.badge && (
-                      <span className="absolute top-2 left-2 z-10 rounded-full bg-pure/95 px-2.5 py-0.5 text-[10px] font-semibold text-primary shadow-2xs sm:top-2.5 sm:left-2.5">
-                        {frame.badge}
-                      </span>
-                    )}
-
                     <a
                       href={`/koleksi/${frame.slug}`}
                       aria-label={`Lihat detail ${frame.brand} ${frame.modelName}`}
@@ -283,28 +242,6 @@ export default function EyewearShowcase({ frames }: EyewearShowcaseProps) {
                         className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-all duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
                       />
                     </a>
-
-                    <button
-                      type="button"
-                      onClick={() => handleToggleTryOn(frame)}
-                      aria-pressed={isSaved}
-                      aria-label={
-                        isSaved
-                          ? `Hapus ${frame.brand} ${frame.modelName} dari daftar coba`
-                          : `Simpan ${frame.brand} ${frame.modelName} ke daftar coba`
-                      }
-                      className={`absolute right-2 bottom-2 z-20 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full shadow-xs transition-all active:scale-95 sm:right-2.5 sm:bottom-2.5 sm:h-9 sm:w-9 ${
-                        isSaved
-                          ? 'bg-primary text-white'
-                          : 'bg-pure/92 text-primary hover:bg-primary hover:text-white md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100'
-                      }`}
-                    >
-                      {isSaved ? (
-                        <Check className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
-                      ) : (
-                        <Bookmark className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
-                      )}
-                    </button>
                   </div>
 
                   {/* Minimal Clean Card Footer */}
@@ -365,7 +302,7 @@ export default function EyewearShowcase({ frames }: EyewearShowcaseProps) {
           </div>
         )}
 
-        {/* OWNDAYS-Style Outlined Full-Width Mobile CTA */}
+        {/* Clean Outlined View-All CTA */}
         <div className="mt-8 flex justify-center sm:mt-10">
           <a
             href={activeTab === 'sunglasses' ? '/kacamata-hitam' : '/kacamata'}
@@ -376,7 +313,7 @@ export default function EyewearShowcase({ frames }: EyewearShowcaseProps) {
           </a>
         </div>
 
-        {/* 80% OWNDAYS Signature Mobile 2x2 Shape Finder Grid ("Cari Berdasarkan Bentuk") */}
+        {/* Clean 2x2 Shape Finder Grid ("Cari Berdasarkan Bentuk") */}
         <div className="mt-12 border-t border-border-subtle pt-10 md:mt-14 md:pt-12">
           <div className="text-center md:flex md:items-end md:justify-between md:text-left">
             <h3 className="ow-section-title text-[20px] sm:text-[24px]">

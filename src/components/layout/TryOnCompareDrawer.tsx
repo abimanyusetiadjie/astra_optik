@@ -99,7 +99,7 @@ export default function TryOnCompareDrawer({
           className={`fixed left-4 z-30 md:left-6 ${
             hasMobileStickyBar
               ? 'bottom-[calc(5.65rem+env(safe-area-inset-bottom))] md:bottom-6'
-              : 'bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-6'
+              : 'bottom-[calc(1rem+env(safe-area-inset-bottom))] md:bottom-6'
           }`}
         >
           <button

@@ -3,6 +3,20 @@ export type FrameFit = 'narrow' | 'medium' | 'wide';
 export type FaceShape = 'bulat' | 'oval' | 'kotak' | 'hati';
 export type PriceTier = 'ekonomis' | 'menengah' | 'premium';
 
+export interface StoreBranch {
+  id: string;
+  name: string;
+  shortLabel: string;
+  cityArea: string;
+  isPrimary?: boolean;
+  address: string;
+  displayPhone?: string;
+  hoursLabel: string;
+  googleMapsUrl: string;
+  googleMapsEmbedUrl: string;
+  landmarkNote?: string;
+}
+
 export interface StoreConfig {
   brandName: string;
   tagline: string;

@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Bookmark, Check, ChevronDown, RotateCcw, SlidersHorizontal } from 'lucide-react';
+import { ChevronDown, RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { formatRupiah } from '../../lib/format';
-import { getTryOnSlugs, MAX_TRY_ON_ITEMS, toggleTryOnSlug } from '../../lib/tryOnStore';
-import { trackEvent } from '../../lib/analytics';
 import type { FrameFit, FrameProduct, FrameShape } from '../../types/optical';
 
 interface FullCatalogExplorerProps {
@@ -48,8 +46,6 @@ export default function FullCatalogExplorer({
   const [fitFilter, setFitFilter] = useState<FitFilter>('all');
   const [brandFilter, setBrandFilter] = useState<string>('all');
   const [sortBy, setSortBy] = useState<SortKey>('featured');
-  const [savedSlugs, setSavedSlugs] = useState<string[]>([]);
-  const [limitNotice, setLimitNotice] = useState<string | null>(null);
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   const [selectedVariantByFrame, setSelectedVariantByFrame] = useState<Record<string, string>>(
@@ -65,7 +61,6 @@ export default function FullCatalogExplorer({
 
   // Read optional ?brand=... or ?shape=... URL param cleanly on mount
   useEffect(() => {
-    setSavedSlugs(getTryOnSlugs());
     const params = new URLSearchParams(window.location.search);
     const qBrand = params.get('brand');
     const qShape = params.get('shape');
@@ -80,13 +75,6 @@ export default function FullCatalogExplorer({
     if (qFit === 'narrow' || qFit === 'medium' || qFit === 'wide' || qFit === 'lightweight') {
       setFitFilter(qFit);
     }
-
-    const onTryOnChanged = (e: Event) => {
-      const detail = (e as CustomEvent<{ slugs?: string[] }>).detail;
-      setSavedSlugs(Array.isArray(detail?.slugs) ? detail.slugs : getTryOnSlugs());
-    };
-    window.addEventListener('try-on-list-changed', onTryOnChanged);
-    return () => window.removeEventListener('try-on-list-changed', onTryOnChanged);
   }, [hideShapeFilter]);
 
   const availableBrands = useMemo(() => {
@@ -125,22 +113,6 @@ export default function FullCatalogExplorer({
     (brandFilter !== 'all' ? 1 : 0);
 
   const hasFilters = shapeFilter !== initialShape || activeSecondaryCount > 0;
-
-  const handleToggleTryOn = (frame: FrameProduct) => {
-    const res = toggleTryOnSlug(frame.slug);
-    setSavedSlugs(res.slugs);
-    if (res.limitReached) {
-      setLimitNotice(
-        `Maksimal ${MAX_TRY_ON_ITEMS} frame di Daftar Coba. Hapus salah satu di tombol Daftar Coba kiri bawah.`
-      );
-      window.setTimeout(() => setLimitNotice(null), 3500);
-    } else {
-      setLimitNotice(null);
-      if (res.added) {
-        trackEvent('try_on_save', { slug: frame.slug, brand: frame.brand });
-      }
-    }
-  };
 
   return (
     <div className="space-y-6">
@@ -282,16 +254,6 @@ export default function FullCatalogExplorer({
         </div>
       </div>
 
-      {/* Limit Notice Toast */}
-      {limitNotice && (
-        <div
-          role="status"
-          className="border-l-[3px] border-primary bg-surface-cool px-4 py-3 text-xs font-medium text-primary"
-        >
-          {limitNotice}
-        </div>
-      )}
-
       {/* Result Count + Sort Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
         <div className="flex flex-wrap items-center gap-2 text-xs text-secondary">
@@ -361,17 +323,10 @@ export default function FullCatalogExplorer({
             const activeVariant =
               frame.variants.find((v) => v.id === activeVariantId) ?? frame.variants[0];
             if (!activeVariant) return null;
-            const isSaved = savedSlugs.includes(frame.slug);
 
             return (
               <article key={frame.id} className="group flex flex-col">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface transition-shadow duration-300 group-hover:shadow-[0_14px_30px_rgba(0,0,0,0.07)]">
-                  {frame.badge && (
-                    <span className="absolute top-2.5 left-2.5 z-10 rounded-full bg-pure/95 px-2.5 py-0.5 text-[10px] font-semibold text-primary shadow-2xs">
-                      {frame.badge}
-                    </span>
-                  )}
-
                   <a
                     href={`/koleksi/${frame.slug}`}
                     aria-label={`Lihat detail ${frame.brand} ${frame.modelName}`}
@@ -397,30 +352,6 @@ export default function FullCatalogExplorer({
                       className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-all duration-400 group-hover:scale-[1.03] group-hover:opacity-100"
                     />
                   </a>
-
-                  {/* Save to Try-On & Compare Toggle Button */}
-                  <button
-                    type="button"
-                    onClick={() => handleToggleTryOn(frame)}
-                    aria-pressed={isSaved}
-                    aria-label={
-                      isSaved
-                        ? `Hapus ${frame.brand} ${frame.modelName} dari daftar coba`
-                        : `Simpan ${frame.brand} ${frame.modelName} ke daftar coba di gerai`
-                    }
-                    className={`absolute right-2 bottom-2 z-20 inline-flex h-9 cursor-pointer items-center justify-center gap-1 rounded-full border px-2.5 text-[10.5px] font-medium shadow-sm transition-colors sm:right-3 sm:bottom-3 sm:min-h-[38px] sm:px-3.5 sm:text-[11px] ${
-                      isSaved
-                        ? 'border-primary bg-primary text-white'
-                        : 'border-border-subtle bg-pure/95 text-primary hover:border-primary hover:bg-primary hover:text-white'
-                    }`}
-                  >
-                    {isSaved ? (
-                      <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    ) : (
-                      <Bookmark className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    )}
-                    <span className="hidden sm:inline">{isSaved ? 'Tersimpan' : 'Simpan Coba'}</span>
-                  </button>
                 </div>
 
                 <div className="mt-3 flex flex-1 flex-col justify-between space-y-2 sm:mt-4 sm:space-y-2.5">

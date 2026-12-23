@@ -219,12 +219,6 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                 onTouchEnd={(e) => handleGalleryTouchEnd(e.changedTouches[0]?.clientX)}
                 className="group relative aspect-[4/3] overflow-hidden rounded-3xl bg-surface select-none"
               >
-                {frame.badge && (
-                  <span className="absolute top-3.5 left-3.5 z-10 rounded-full bg-pure/95 px-3 py-1 text-[10px] font-semibold text-primary shadow-2xs">
-                    {frame.badge}
-                  </span>
-                )}
-
                 <img
                   key={`${activeVariant.id}-${activeGalleryItem.id}`}
                   src={activeGalleryItem.src}

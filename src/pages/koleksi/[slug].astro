@@ -118,7 +118,7 @@ const pageDescription = `${frame.shortDescription} Harga frame mulai ${formatRup
         </div>
 
         <a
-          href="/#search-frame"
+          href="/kacamata"
           class="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
         >
           <span>Lihat Semua Frame</span>
@@ -138,12 +138,6 @@ const pageDescription = `${frame.shortDescription} Harga frame mulai ${formatRup
                   aria-label={`Lihat detail ${item.brand} ${item.modelName}`}
                   class="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-surface"
                 >
-                  {item.badge && (
-                    <span class="absolute top-3 left-3 z-10 rounded-full bg-pure/95 px-2.5 py-0.5 text-[10px] font-semibold text-primary shadow-2xs">
-                      {item.badge}
-                    </span>
-                  )}
-
                   <img
                     src={previewVariant.frontImage}
                     alt={`${item.brand} ${item.modelName} warna ${previewVariant.name} foto studio`}

@@ -24,18 +24,18 @@ const pageDescription = `Alamat lengkap, peta Google Maps, jam operasional haria
       </nav>
 
       <div class="mt-5 max-w-2xl space-y-3">
-        <p class="eyebrow-label">STORE LOCATOR · {storeConfig.cityArea}</p>
+        <p class="eyebrow-label">STORE LOCATOR · JABODETABEK</p>
         <h1 class="ow-section-title text-[28px] leading-tight sm:text-[38px]">
-          Gerai &amp; Jadwal Praktik Optometris
+          Lokasi Cabang &amp; Jadwal Optometris
         </h1>
         <p class="text-[14px] leading-relaxed text-secondary">
-          Kunjungi langsung gerai {storeConfig.brandName} untuk mencoba seluruh koleksi frame,
-          melakukan pemeriksaan mata presisi gratis, maupun servis cuci ultrasonik kacamata Anda.
+          Pilih cabang {storeConfig.brandName} terdekat untuk mencoba seluruh koleksi frame,
+          pemeriksaan mata presisi gratis, maupun layanan ganti lensa &amp; cuci ultrasonik.
         </p>
       </div>
     </div>
   </section>
 
-  <StoreLocation />
+  <StoreLocation showDirectoryGrid={true} />
   <TryOnExperience />
 </BaseLayout>

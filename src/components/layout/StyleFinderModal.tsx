@@ -4,7 +4,7 @@ import { faceShapeGuides } from '../../data/content';
 import { sortedCuratedFrames } from '../../data/frames';
 import { upgradeLensPackages } from '../../data/lenses';
 import { storeConfig } from '../../data/store';
-import { formatAddonRupiah, formatDimensions, formatRupiah } from '../../lib/format';
+import { formatAddonRupiah, formatRupiah } from '../../lib/format';
 import { buildProductOrderUrl } from '../../lib/whatsapp';
 import type { FaceShape, FrameProduct, LensPackage } from '../../types/optical';
 
@@ -416,9 +416,6 @@ export default function StyleFinderModal() {
                   >
                     <div>
                       <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-surface-alt">
-                        <span className="absolute top-2.5 left-2.5 z-10 bg-primary px-2.5 py-0.5 text-[10px] font-medium tracking-[0.08em] text-white uppercase">
-                          {index === 0 ? 'Cocok #1' : 'Alternatif #2'}
-                        </span>
                         <img
                           src={variant.frontImage}
                           alt={`${frame.brand} ${frame.modelName}`}
@@ -431,8 +428,8 @@ export default function StyleFinderModal() {
                       </div>
 
                       <div className="mt-3 space-y-1">
-                        <p className="text-[10.5px] font-medium tracking-[0.12em] text-muted uppercase">
-                          {frame.brand} · {formatDimensions(frame.dimensions)}
+                        <p className="text-[10.5px] font-semibold tracking-[0.1em] text-primary uppercase">
+                          {index === 0 ? 'Rekomendasi #1' : 'Alternatif #2'} · {frame.brand}
                         </p>
                         <h3 className="text-[15px] font-semibold text-primary">
                           {frame.modelName}
