@@ -133,7 +133,7 @@ export default function EyewearShowcase({ frames }: EyewearShowcaseProps) {
                       {frame.dimensions.weightGrams}g
                     </p>
 
-                    <h3 className="mt-0.5 truncate text-[13.5px] font-medium text-primary sm:text-[15px]">
+                    <h3 className="mt-0.5 line-clamp-2 text-[13px] font-medium leading-snug text-primary sm:line-clamp-1 sm:text-[15px]">
                       <a href={`/koleksi/${frame.slug}`} className="hover:opacity-65">
                         {frame.modelName}
                       </a>

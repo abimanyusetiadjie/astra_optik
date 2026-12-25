@@ -21,7 +21,7 @@ const navLinks = [
 const mobileQuickStrip = [
   { label: 'Kacamata', href: '/kacamata' },
   { label: 'Sunglasses', href: '/kacamata-hitam' },
-  { label: 'Lensa Rp0', href: '/lensa-dan-layanan' },
+  { label: 'Lensa', href: '/lensa-dan-layanan' },
   { label: 'Softlens', href: '/softlens' },
   { label: 'Cabang', href: '/lokasi' },
 ] as const;
@@ -60,25 +60,25 @@ function isActive(prefix: string): boolean {
         </button>
       </div>
 
-      <!-- Brand Wordmark: Perfectly Centered on Mobile, Left-Aligned on Desktop -->
+      <!-- Brand Wordmark: Symmetrical Center on 360px Android & 375px iOS, Left-Aligned on Desktop -->
       <a
         href="/"
-        class="group absolute left-1/2 inline-flex min-h-[44px] -translate-x-1/2 items-center gap-2 text-primary transition-opacity hover:opacity-70 md:static md:translate-x-0"
+        class="group absolute left-1/2 inline-flex min-h-[44px] -translate-x-1/2 items-center gap-1.5 text-primary transition-opacity hover:opacity-70 sm:gap-2 md:static md:translate-x-0"
         aria-label={`${storeConfig.brandName} — Beranda`}
       >
         <svg
-          width="22"
-          height="12"
+          width="20"
+          height="11"
           viewBox="0 0 26 14"
           fill="none"
           aria-hidden="true"
-          class="shrink-0 text-primary"
+          class="shrink-0 text-primary sm:h-[12px] sm:w-[22px]"
         >
           <rect x="1.5" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="1.9" />
           <rect x="15" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="1.9" />
           <path d="M11 6.2H15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
         </svg>
-        <span class="whitespace-nowrap font-sans text-[14px] font-semibold tracking-[0.2em] text-primary uppercase sm:text-[15px]">
+        <span class="whitespace-nowrap font-sans text-[13px] font-semibold tracking-[0.16em] text-primary uppercase min-[380px]:text-[14px] min-[380px]:tracking-[0.2em] sm:text-[15px]">
           {storeConfig.brandName}
         </span>
       </a>
@@ -121,26 +121,15 @@ function isActive(prefix: string): boolean {
         }
       </nav>
 
-      <!-- Right Actions: Minimal Hairline Icons on Mobile (No Bulky Black Pill!) | Refined Button on Desktop -->
-      <div class="flex shrink-0 items-center gap-0.5 md:gap-3">
-        <a
-          href="/lokasi"
-          aria-label="Lokasi cabang Optik Astra"
-          class="inline-flex h-11 w-10 items-center justify-center text-primary transition-opacity active:opacity-50 md:hidden"
-        >
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-            <circle cx="12" cy="10" r="3" />
-          </svg>
-        </a>
-
+      <!-- Right Actions: Single Balanced Icon on Mobile (Perfect Symmetry with Left Hamburger!) | Refined Button on Desktop -->
+      <div class="flex shrink-0 items-center md:gap-3">
         <button
           type="button"
           data-open-booking
           aria-label="Booking Cek Mata Gratis"
-          class="inline-flex h-11 w-10 cursor-pointer items-center justify-center text-primary transition-opacity active:opacity-50 md:hidden"
+          class="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-primary transition-opacity active:opacity-50 md:hidden"
         >
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="4" width="18" height="18" rx="2" />
             <line x1="16" y1="2" x2="16" y2="6" />
             <line x1="8" y1="2" x2="8" y2="6" />
@@ -159,20 +148,20 @@ function isActive(prefix: string): boolean {
     </div>
   </div>
 
-  <!-- Warby Parker Signature Mobile Category Rail (Clean Single-Row Instant Access, Hidden on Desktop) -->
+  <!-- Warby Parker Signature Mobile Category Rail (Spacious 5-Col Even on 320px/360px Phones) -->
   <nav
     aria-label="Kategori cepat mobile"
     class="border-b border-border-subtle bg-pure md:hidden"
   >
-    <div class="mx-auto grid h-[40px] max-w-md grid-cols-5 items-center px-1 text-center">
+    <div class="mx-auto grid h-[42px] max-w-md grid-cols-5 items-center px-1.5 text-center">
       {
         mobileQuickStrip.map((item) => (
           <a
             href={item.href}
             class:list={[
-              'inline-flex h-full items-center justify-center text-[11.5px] tracking-[0.01em] transition-colors',
+              'inline-flex h-full items-center justify-center whitespace-nowrap text-[11px] tracking-[0.01em] transition-colors min-[375px]:text-[11.5px]',
               isActive(item.href)
-                ? 'font-semibold text-primary underline decoration-primary decoration-2 underline-offset-[10px]'
+                ? 'font-semibold text-primary underline decoration-primary decoration-2 underline-offset-[11px]'
                 : 'font-normal text-secondary hover:text-primary',
             ]}
           >

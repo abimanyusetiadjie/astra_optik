@@ -205,7 +205,7 @@ export default function FullCatalogExplorer({
               id="full-catalog-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortKey)}
-              className="h-[44px] cursor-pointer border border-border-subtle bg-pure px-3 text-[16px] font-medium text-primary focus:border-primary focus:outline-none sm:text-xs"
+              className="h-[44px] cursor-pointer border border-border-subtle bg-pure px-3 py-0 text-[16px] leading-[42px] font-medium text-primary focus:border-primary focus:outline-none sm:text-xs"
             >
               <option value="featured">Paling Populer</option>
               <option value="price-asc">Harga Terendah</option>
@@ -350,7 +350,7 @@ export default function FullCatalogExplorer({
                       {frame.dimensions.weightGrams}g
                     </p>
 
-                    <h3 className="mt-0.5 truncate text-[13.5px] font-medium text-primary sm:text-[15px]">
+                    <h3 className="mt-0.5 line-clamp-2 text-[13px] font-medium leading-snug text-primary sm:line-clamp-1 sm:text-[15px]">
                       <a href={`/koleksi/${frame.slug}`} className="hover:opacity-65">
                         {frame.modelName}
                       </a>

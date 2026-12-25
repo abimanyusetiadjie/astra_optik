@@ -2,10 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StoreLocation from '../components/home/StoreLocation.astro';
 import TryOnExperience from '../components/home/TryOnExperience.astro';
-import { storeConfig } from '../data/store';
+import { storeBranches, storeConfig } from '../data/store';
 
-const pageTitle = `Lokasi Gerai & Jadwal Optometris ${storeConfig.cityArea} — ${storeConfig.brandName}`;
-const pageDescription = `Alamat lengkap, peta Google Maps, jam operasional harian, dan jadwal pemeriksaan mata optometris di gerai ${storeConfig.brandName} ${storeConfig.cityArea}.`;
+const pageTitle = `Lokasi Cabang & Jadwal Optometris — ${storeConfig.brandName}`;
+const pageDescription = `Alamat lengkap, peta Google Maps, jam operasional harian, dan jadwal pemeriksaan mata optometris di ${storeBranches.length} cabang ${storeConfig.brandName}.`;
 ---
 
 <BaseLayout
@@ -13,24 +13,16 @@ const pageDescription = `Alamat lengkap, peta Google Maps, jam operasional haria
   description={pageDescription}
   ogImage="/images/hero/store-experience.webp"
 >
-  <section class="border-b border-border-subtle bg-surface-mid pt-10 pb-12 md:pt-14 md:pb-16">
-    <div class="mx-auto max-w-[1152px] px-5 md:px-8">
-      <nav aria-label="Breadcrumb" class="text-xs text-secondary">
-        <ol class="flex flex-wrap items-center gap-2">
-          <li><a href="/" class="hover:text-primary">Beranda</a></li>
-          <li aria-hidden="true" class="text-border-mid">/</li>
-          <li aria-current="page" class="font-medium text-primary">Lokasi Gerai</li>
-        </ol>
-      </nav>
-
-      <div class="mt-5 max-w-2xl space-y-3">
-        <p class="eyebrow-label">STORE LOCATOR · JABODETABEK</p>
-        <h1 class="ow-section-title text-[28px] leading-tight sm:text-[38px]">
+  <section class="border-b border-border-subtle bg-pure pt-5 pb-5 md:pt-10 md:pb-8">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div class="max-w-2xl space-y-1.5">
+        <p class="eyebrow-label">STORE LOCATOR · {storeBranches.length} CABANG JABODETABEK</p>
+        <h1 class="editorial-serif text-[26px] text-primary sm:text-[36px]">
           Lokasi Cabang &amp; Jadwal Optometris
         </h1>
-        <p class="text-[14px] leading-relaxed text-secondary">
-          Pilih cabang {storeConfig.brandName} terdekat untuk mencoba seluruh koleksi frame,
-          pemeriksaan mata presisi gratis, maupun layanan ganti lensa &amp; cuci ultrasonik.
+        <p class="text-xs leading-relaxed text-secondary sm:text-[13.5px]">
+          Pilih cabang {storeConfig.brandName} terdekat untuk coba langsung seluruh frame, cek mata
+          presisi gratis, maupun ganti lensa &amp; cuci ultrasonik.
         </p>
       </div>
     </div>

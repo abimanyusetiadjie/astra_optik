@@ -463,7 +463,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                   Status Resep Mata Anda
                 </p>
 
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 items-stretch gap-2">
                   {RX_STATUS_OPTIONS.map((opt) => {
                     const isSelected = rxStatus === opt.id;
                     return (
@@ -472,9 +472,9 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                         type="button"
                         aria-pressed={isSelected}
                         onClick={() => handleSelectRxStatus(opt)}
-                        className={`min-h-[44px] cursor-pointer rounded-xl border px-3 py-2 text-left text-xs font-medium transition-colors ${
+                        className={`flex min-h-[48px] cursor-pointer items-center border px-3 py-2 text-left text-xs leading-snug font-medium transition-colors ${
                           isSelected
-                            ? 'border-primary bg-surface-cool text-primary ring-1 ring-primary'
+                            ? 'border-primary bg-surface-cool text-primary'
                             : 'border-border-subtle bg-pure text-secondary hover:border-primary/60 hover:text-primary'
                         }`}
                       >
@@ -615,7 +615,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                     className="ow-btn-pill w-full !min-h-[50px]"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
-                    <span>Pesan / Tanya Resep via WhatsApp</span>
+                    <span className="whitespace-nowrap">Pesan / Tanya Resep via WA</span>
                   </a>
 
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">

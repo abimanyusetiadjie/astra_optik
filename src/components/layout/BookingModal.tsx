@@ -11,17 +11,17 @@ import { storeConfig } from '../../data/store';
 import { buildBookingUrl } from '../../lib/whatsapp';
 import type { BookingPurpose, BookingSession } from '../../types/optical';
 
-const SESSION_OPTIONS: readonly BookingSession[] = [
-  'Pagi 09:00-12:00',
-  'Siang 12:00-15:00',
-  'Sore 15:00-19:00',
+const SESSION_CHOICES: readonly { value: BookingSession; title: string; hours: string }[] = [
+  { value: 'Pagi 09:00-12:00', title: 'Pagi', hours: '09–12' },
+  { value: 'Siang 12:00-15:00', title: 'Siang', hours: '12–15' },
+  { value: 'Sore 15:00-19:00', title: 'Sore', hours: '15–19' },
 ];
 
-const PURPOSE_OPTIONS: readonly BookingPurpose[] = [
-  'Cek Mata & Cari Frame',
-  'Ganti Lensa Frame Lama',
-  'Servis / Stel Kacamata Gratis',
-  'Konsultasi Lensa Progresif / Softlens',
+const PURPOSE_CHOICES: readonly { value: BookingPurpose; shortLabel: string }[] = [
+  { value: 'Cek Mata & Cari Frame', shortLabel: 'Cek Mata & Frame' },
+  { value: 'Ganti Lensa Frame Lama', shortLabel: 'Ganti Lensa Lama' },
+  { value: 'Servis / Stel Kacamata Gratis', shortLabel: 'Servis / Stel Gratis' },
+  { value: 'Konsultasi Lensa Progresif / Softlens', shortLabel: 'Progresif / Softlens' },
 ];
 
 interface OpenBookingEventDetail {
@@ -53,8 +53,7 @@ function formatIndonesianDate(isoDate: string): string {
 
 function isBookingPurpose(value: unknown): value is BookingPurpose {
   return (
-    typeof value === 'string' &&
-    (PURPOSE_OPTIONS as readonly string[]).includes(value)
+    typeof value === 'string' && PURPOSE_CHOICES.some((item) => item.value === value)
   );
 }
 
@@ -105,10 +104,6 @@ export default function BookingModal() {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    const focusTimer = window.setTimeout(() => {
-      nameInputRef.current?.focus();
-    }, 30);
-
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -118,7 +113,6 @@ export default function BookingModal() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      window.clearTimeout(focusTimer);
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
       lastFocusedRef.current?.focus();
@@ -169,154 +163,165 @@ export default function BookingModal() {
       onClick={handleBackdropClick}
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-0 sm:items-center sm:p-5"
     >
-      <div
+      {/* Native Android & iOS Bottom-Sheet with Sticky Submit Footer (100% Visible at 360x800 & 375x812) */}
+      <form
+        onSubmit={handleSubmit}
+        noValidate
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descId}
-        className="relative max-h-[90dvh] w-full overflow-y-auto rounded-t-3xl border border-border-subtle bg-pure p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-primary shadow-2xl sm:max-w-lg sm:rounded-3xl sm:p-8"
+        className="flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-border-subtle bg-pure text-primary shadow-2xl sm:max-w-lg sm:rounded-2xl"
       >
-        <div aria-hidden="true" className="mx-auto mb-3 h-1 w-10 rounded-full bg-border-mid sm:hidden" />
-        <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-5">
-          <div className="space-y-1">
-            <p className="eyebrow-label">Reservasi Gerai {storeConfig.cityArea}</p>
-            <h2
-              id={titleId}
-              className="font-sans text-2xl font-bold tracking-[-0.02em] text-primary"
-            >
-              Booking Cek Mata Gratis
-            </h2>
-            <p id={descId} className="text-sm text-secondary">
-              Pilih hari &amp; sesi kunjungan di {storeConfig.brandName} agar langsung dilayani
-              optometris tanpa antre.
-            </p>
-          </div>
+        {/* Fixed Compact Sheet Header */}
+        <div className="shrink-0 border-b border-border-subtle px-5 pt-3 pb-3.5 sm:px-7 sm:pt-6 sm:pb-4">
+          <div aria-hidden="true" className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-border-mid sm:hidden" />
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="eyebrow-label">RESERVASI GERAI {storeConfig.brandName.toUpperCase()}</p>
+              <h2 id={titleId} className="editorial-serif mt-0.5 text-[22px] text-primary sm:text-[26px]">
+                Booking Cek Mata Gratis
+              </h2>
+              <p id={descId} className="mt-0.5 text-xs text-secondary">
+                Pilih jadwal agar langsung dilayani optometris tanpa antre.
+              </p>
+            </div>
 
-          <button
-            type="button"
-            onClick={handleClose}
-            aria-label="Tutup modal booking cek mata"
-            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border-subtle text-secondary transition-colors hover:bg-surface hover:text-primary"
-          >
-            <X className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
-          </button>
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Tutup modal booking cek mata"
+              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border-subtle text-secondary transition-colors hover:bg-surface hover:text-primary"
+            >
+              <X className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
-          <div className="space-y-2">
-            <label htmlFor={nameInputId} className="block text-xs font-bold tracking-[0.06em] text-primary uppercase">
-              Nama Lengkap
-            </label>
-            <input
-              ref={nameInputRef}
-              id={nameInputId}
-              name="customerName"
-              type="text"
-              autoComplete="name"
-              required
-              value={customerName}
-              onChange={(event) => {
-                setCustomerName(event.target.value);
-                if (errorMessage) setErrorMessage(null);
-              }}
-              placeholder="Contoh: Nadia Pramesti"
-              className="min-h-[46px] w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-[16px] text-primary placeholder:text-secondary/65 transition-colors focus:border-accent-primary focus:bg-pure focus:outline-none sm:text-[15px]"
-            />
-            {errorMessage && (
-              <p role="alert" className="text-xs font-medium text-accent-warm">
-                {errorMessage}
-              </p>
-            )}
+        {/* Scrollable Compact Form Fields */}
+        <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4 sm:px-7 sm:py-5">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <label htmlFor={nameInputId} className="eyebrow-label block text-primary">
+                Nama Lengkap
+              </label>
+              <input
+                ref={nameInputRef}
+                id={nameInputId}
+                name="customerName"
+                type="text"
+                autoComplete="name"
+                required
+                value={customerName}
+                onChange={(event) => {
+                  setCustomerName(event.target.value);
+                  if (errorMessage) setErrorMessage(null);
+                }}
+                placeholder="Contoh: Nadia Pramesti"
+                className="h-[44px] w-full rounded-lg border border-border-subtle bg-surface px-3.5 text-[16px] text-primary placeholder:text-secondary/65 transition-colors focus:border-primary focus:bg-pure focus:outline-none sm:text-[14px]"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor={dateInputId}
+                className="eyebrow-label inline-flex items-center gap-1 text-primary"
+              >
+                <Calendar className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+                <span>Tanggal Kunjungan</span>
+              </label>
+              <input
+                id={dateInputId}
+                name="preferredDate"
+                type="date"
+                min={todayIso}
+                required
+                value={preferredDate}
+                onChange={(event) => setPreferredDate(event.target.value)}
+                className="h-[44px] w-full min-w-0 max-w-full rounded-lg border border-border-subtle bg-surface px-3.5 text-[16px] text-primary transition-colors focus:border-primary focus:bg-pure focus:outline-none sm:text-[14px]"
+              />
+            </div>
           </div>
 
-          <div className="space-y-2">
-            <label
-              htmlFor={dateInputId}
-              className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.06em] text-primary uppercase"
-            >
-              <Calendar className="h-4 w-4 text-primary" strokeWidth={1.8} aria-hidden="true" />
-              <span>Pilihan Tanggal Kunjungan</span>
-            </label>
-            <input
-              id={dateInputId}
-              name="preferredDate"
-              type="date"
-              min={todayIso}
-              required
-              value={preferredDate}
-              onChange={(event) => setPreferredDate(event.target.value)}
-              className="min-h-[46px] w-full min-w-0 max-w-full rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-[16px] text-primary transition-colors focus:border-accent-primary focus:bg-pure focus:outline-none sm:text-[15px]"
-            />
-          </div>
+          {errorMessage && (
+            <p role="alert" className="text-xs font-medium text-accent-warm">
+              {errorMessage}
+            </p>
+          )}
 
-          <fieldset className="space-y-2.5">
-            <legend className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.06em] text-primary uppercase">
-              <Clock className="h-4 w-4 text-primary" strokeWidth={1.8} aria-hidden="true" />
+          {/* 3-Column Single-Row Session Selector (Zero Awkward Wrapping on 360px!) */}
+          <fieldset className="space-y-2">
+            <legend className="eyebrow-label inline-flex items-center gap-1 text-primary">
+              <Clock className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
               <span>Pilihan Sesi Jam</span>
             </legend>
-            <div className="flex flex-wrap gap-2">
-              {SESSION_OPTIONS.map((option) => {
-                const isSelected = session === option;
+            <div className="grid grid-cols-3 gap-2">
+              {SESSION_CHOICES.map((opt) => {
+                const isSelected = session === opt.value;
                 return (
                   <button
-                    key={option}
+                    key={opt.value}
                     type="button"
                     aria-pressed={isSelected}
-                    onClick={() => setSession(option)}
-                    className={`min-h-[42px] cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                    onClick={() => setSession(opt.value)}
+                    className={`flex min-h-[46px] cursor-pointer flex-col items-center justify-center rounded-lg border px-2 py-1.5 text-center transition-colors ${
                       isSelected
-                        ? 'border-accent-primary bg-accent-primary text-white'
-                        : 'border-border-subtle bg-pure text-primary hover:border-accent-primary hover:bg-surface'
+                        ? 'border-primary bg-primary text-white'
+                        : 'border-border-subtle bg-pure text-primary hover:border-primary'
                     }`}
                   >
-                    {option}
+                    <span className="text-xs font-semibold leading-tight">{opt.title}</span>
+                    <span
+                      className={`price-tabular text-[10.5px] ${
+                        isSelected ? 'text-white/80' : 'text-secondary'
+                      }`}
+                    >
+                      {opt.hours}
+                    </span>
                   </button>
                 );
               })}
             </div>
           </fieldset>
 
-          <fieldset className="space-y-2.5">
-            <legend className="block text-xs font-bold tracking-[0.06em] text-primary uppercase">
-              Keperluan Kunjungan
-            </legend>
-            <div className="flex flex-wrap gap-2">
-              {PURPOSE_OPTIONS.map((option) => {
-                const isSelected = purpose === option;
+          {/* Clean 2x2 Equal-Height Purpose Grid */}
+          <fieldset className="space-y-2">
+            <legend className="eyebrow-label block text-primary">Keperluan Kunjungan</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {PURPOSE_CHOICES.map((opt) => {
+                const isSelected = purpose === opt.value;
                 return (
                   <button
-                    key={option}
+                    key={opt.value}
                     type="button"
                     aria-pressed={isSelected}
-                    onClick={() => setPurpose(option)}
-                    className={`min-h-[42px] cursor-pointer rounded-full border px-4 py-2 text-left text-xs font-semibold transition-colors sm:text-sm ${
+                    onClick={() => setPurpose(opt.value)}
+                    className={`flex min-h-[44px] cursor-pointer items-center justify-center rounded-lg border px-2.5 py-2 text-center text-xs font-medium leading-tight transition-colors ${
                       isSelected
-                        ? 'border-accent-primary bg-accent-primary text-white'
-                        : 'border-border-subtle bg-pure text-primary hover:border-accent-primary hover:bg-surface'
+                        ? 'border-primary bg-primary text-white'
+                        : 'border-border-subtle bg-pure text-primary hover:border-primary'
                     }`}
                   >
-                    {option}
+                    {opt.shortLabel}
                   </button>
                 );
               })}
             </div>
           </fieldset>
+        </div>
 
-          <div className="space-y-3 border-t border-border-subtle pt-5">
-            <button
-              type="submit"
-              className="ow-btn-pill w-full cursor-pointer"
-            >
-              <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
-              <span>Konfirmasi Jadwal via WhatsApp</span>
-            </button>
+        {/* Sticky Always-Visible Bottom Submit Bar (iOS Home Indicator Safe) */}
+        <div className="shrink-0 space-y-2 border-t border-border-subtle bg-pure px-5 pt-3 pb-[max(0.9rem,env(safe-area-inset-bottom))] sm:px-7 sm:py-4">
+          <button type="submit" className="ow-btn-pill w-full cursor-pointer">
+            <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+            <span>Konfirmasi via WhatsApp</span>
+          </button>
 
-            <p className="text-center text-xs leading-relaxed text-secondary">
-              Gratis tanpa DP dan tanpa kewajiban membeli · Gerai {storeConfig.cityArea}.
-            </p>
-          </div>
-        </form>
-      </div>
+          <p className="text-center text-[11px] text-secondary">
+            Gratis tanpa DP &amp; tanpa kewajiban membeli.
+          </p>
+        </div>
+      </form>
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { authorizedDealerPillars, insuranceReimburseDocs } from '../data/melawai
 import { storeConfig } from '../data/store';
 
 const pageTitle = `Tentang ${storeConfig.brandName} — Butik Optik Multi-Brand ${storeConfig.cityArea}`;
-const pageDescription = `Mengenal standar pemeriksaan mata Refraksionis Optisien (RO), komitmen keaslian produk multi-brand, dan transparansi harga lensa di ${storeConfig.brandName} ${storeConfig.cityArea}.`;
+const pageDescription = `Mengenal standar pemeriksaan mata Refraksionis Optisien (RO), komitmen keaslian produk multi-brand, dan transparansi harga lensa di ${storeConfig.brandName}.`;
 ---
 
 <BaseLayout
@@ -12,92 +12,82 @@ const pageDescription = `Mengenal standar pemeriksaan mata Refraksionis Optisien
   description={pageDescription}
   ogImage="/images/hero/store-experience.webp"
 >
-  <section class="border-b border-border-subtle bg-surface-mid pt-10 pb-14 md:pt-16 md:pb-20">
-    <div class="mx-auto max-w-[1152px] px-5 md:px-8">
-      <nav aria-label="Breadcrumb" class="text-xs text-secondary">
-        <ol class="flex flex-wrap items-center gap-2">
-          <li><a href="/" class="hover:text-primary">Beranda</a></li>
-          <li aria-hidden="true" class="text-border-mid">/</li>
-          <li aria-current="page" class="font-medium text-primary">Tentang Kami</li>
-        </ol>
-      </nav>
-
-      <div class="mt-6 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-        <div class="space-y-4 lg:col-span-6">
-          <p class="eyebrow-label">ABOUT {storeConfig.brandName.toUpperCase()} · {storeConfig.cityArea}</p>
-          <h1 class="font-serif text-[30px] font-normal leading-tight text-primary sm:text-[42px]">
+  <section class="border-b border-border-subtle bg-surface-editorial py-8 md:py-16">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 items-center gap-7 lg:grid-cols-12">
+        <div class="space-y-3 lg:col-span-6">
+          <p class="eyebrow-label text-accent-warm">TENTANG {storeConfig.brandName.toUpperCase()}</p>
+          <h1 class="editorial-serif text-[28px] text-primary sm:text-[42px]">
             Penglihatan jernih dimulai dari konsultasi yang jujur.
           </h1>
-          <p class="text-[14.5px] leading-[1.8] text-secondary">
-            {storeConfig.brandName} hadir di {storeConfig.cityArea} untuk menjembatani kualitas
-            optik profesional dengan suasana butik yang santai dan harga terbuka. Kami percaya
-            memilih kacamata tidak seharusnya terburu-buru atau dipenuhi biaya tersembunyi.
+          <p class="text-[13.5px] leading-relaxed text-secondary sm:text-[15px]">
+            {storeConfig.brandName} menjembatani kualitas optik profesional dengan suasana gerai
+            yang santai dan harga terbuka — tanpa biaya tersembunyi dan selalu gratis pemeriksaan
+            mata presisi.
           </p>
         </div>
 
-        <div class="overflow-hidden rounded-3xl bg-pure p-3 shadow-sm lg:col-span-6">
-          <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-surface-alt">
-            <img
-              src="/images/hero/store-experience.webp"
-              alt={`Suasana ruang konsultasi dan pemeriksaan mata ${storeConfig.brandName}`}
-              width="900"
-              height="675"
-              loading="lazy"
-              decoding="async"
-              class="h-full w-full object-cover"
-            />
-          </div>
+        <div class="aspect-[4/3] overflow-hidden bg-surface lg:col-span-6">
+          <img
+            src="/images/hero/store-experience.webp"
+            alt={`Suasana ruang konsultasi dan pemeriksaan mata ${storeConfig.brandName}`}
+            width="900"
+            height="675"
+            loading="eager"
+            fetchpriority="high"
+            class="h-full w-full object-cover"
+          />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4 Core Standards -->
-  <section class="bg-canvas py-16 md:py-24">
-    <div class="mx-auto max-w-[1152px] px-5 md:px-8">
-      <h2 class="ow-section-title text-center text-2xl md:text-[30px]">
+  <!-- 4 Core Standards (Flat Hairline Grid — Zero Squeezed Nested Cards!) -->
+  <section class="bg-pure py-10 md:py-16">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <h2 class="editorial-serif text-[26px] text-primary sm:text-[32px]">
         Standar Pelayanan {storeConfig.brandName}
       </h2>
 
-      <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-6 grid grid-cols-1 divide-y divide-border-subtle border border-border-subtle sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0">
         {
           authorizedDealerPillars.map((pillar) => (
-            <article class="rounded-2xl border border-border-subtle bg-pure p-6">
-              <span class="price-tabular text-xs font-bold tracking-[0.14em] text-muted">
+            <article class="bg-pure p-5 sm:p-6">
+              <span class="price-tabular text-[11px] font-semibold tracking-[0.14em] text-muted">
                 {pillar.code}
               </span>
-              <h3 class="mt-2 text-[15px] font-semibold leading-snug text-primary">
+              <h3 class="mt-1.5 text-[15px] font-medium leading-snug text-primary">
                 {pillar.title}
               </h3>
-              <p class="mt-2.5 text-xs leading-relaxed text-secondary">{pillar.description}</p>
+              <p class="mt-2 text-xs leading-relaxed text-secondary">{pillar.description}</p>
             </article>
           ))
         }
       </div>
 
-      <!-- Reimburse & Corporate Commitment -->
-      <div class="mt-14 rounded-3xl border border-border-subtle bg-surface-cool p-6 sm:p-10">
-        <div class="max-w-2xl space-y-2">
+      <!-- Reimburse & Corporate Commitment (Full-Width Clean Padding on 360px Mobile) -->
+      <div class="mt-10 border-t border-border-subtle pt-10 md:mt-14 md:pt-12">
+        <div class="max-w-2xl space-y-1.5">
           <p class="eyebrow-label">DUKUNGAN KLAIM &amp; PERAWATAN</p>
-          <h2 class="ow-section-title text-2xl md:text-[28px]">
+          <h2 class="editorial-serif text-[24px] text-primary sm:text-[30px]">
             Terbuka untuk Reimburse Perusahaan &amp; Perawatan Jangka Panjang
           </h2>
         </div>
 
-        <div class="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div class="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           {
             insuranceReimburseDocs.map((doc) => (
-              <div class="rounded-2xl border border-border-subtle bg-pure p-5">
-                <h3 class="text-sm font-semibold text-primary">{doc.title}</h3>
+              <div class="border border-border-subtle bg-surface-alt p-4 sm:p-6">
+                <h3 class="text-sm font-medium text-primary">{doc.title}</h3>
                 <p class="mt-1.5 text-xs leading-relaxed text-secondary">{doc.description}</p>
               </div>
             ))
           }
         </div>
 
-        <div class="mt-8 flex flex-wrap items-center gap-3">
+        <div class="mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center">
           <button type="button" data-open-booking class="ow-btn-pill cursor-pointer">
-            <span>Jadwalkan Cek Mata Gratis ›</span>
+            <span>Jadwalkan Cek Mata Gratis</span>
           </button>
           <a href="/lokasi" class="ow-btn-pill-outline">
             <span>Lihat Lokasi &amp; Jam Buka</span>

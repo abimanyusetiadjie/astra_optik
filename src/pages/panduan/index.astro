@@ -12,36 +12,28 @@ const pageDescription = `Artikel edukasi praktis seputar cara membaca resep kaca
   description={pageDescription}
   ogImage="/images/hero/store-experience.webp"
 >
-  <section class="border-b border-border-subtle bg-surface-mid pt-10 pb-12 md:pt-14 md:pb-16">
-    <div class="mx-auto max-w-[1152px] px-5 md:px-8">
-      <nav aria-label="Breadcrumb" class="text-xs text-secondary">
-        <ol class="flex flex-wrap items-center gap-2">
-          <li><a href="/" class="hover:text-primary">Beranda</a></li>
-          <li aria-hidden="true" class="text-border-mid">/</li>
-          <li aria-current="page" class="font-medium text-primary">Panduan Optik</li>
-        </ol>
-      </nav>
-
-      <div class="mt-5 max-w-2xl space-y-3">
-        <p class="eyebrow-label">OPTICAL JOURNAL &amp; GUIDES · {storeConfig.brandName}</p>
-        <h1 class="ow-section-title text-[28px] leading-tight sm:text-[38px]">
-          Panduan Memilih Kacamata, Lensa &amp; Resep Mata
+  <section class="border-b border-border-subtle bg-pure pt-5 pb-5 md:pt-10 md:pb-8">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div class="max-w-2xl space-y-1.5">
+        <p class="eyebrow-label">OPTICAL JOURNAL &amp; GUIDES</p>
+        <h1 class="editorial-serif text-[26px] text-primary sm:text-[36px]">
+          Panduan Kacamata, Lensa &amp; Resep
         </h1>
-        <p class="text-[14px] leading-relaxed text-secondary">
+        <p class="text-xs leading-relaxed text-secondary sm:text-[13.5px]">
           Ditulis dalam bahasa sehari-hari yang lugas agar Anda percaya diri memilih frame,
-          lapisan lensa, hingga klaim asuransi tanpa bingung dengan istilah medis.
+          lapisan lensa, hingga klaim reimburse kantor.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="bg-canvas py-14 md:py-20">
-    <div class="mx-auto max-w-[1152px] px-5 md:px-8">
-      <div class="grid grid-cols-1 gap-7 md:grid-cols-2">
+  <section class="bg-pure py-6 pb-14 md:py-12 md:pb-20">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-7">
         {
           opticalGuideArticles.map((article) => (
-            <article class="group flex flex-col overflow-hidden rounded-3xl border border-border-subtle bg-pure transition-all hover:-translate-y-1 hover:border-primary hover:shadow-[0_12px_28px_rgba(0,0,0,0.06)]">
-              <a href={`/panduan/${article.slug}`} class="block aspect-[16/9] overflow-hidden bg-surface-alt">
+            <article class="group flex flex-col border border-border-subtle bg-pure transition-colors hover:border-primary">
+              <a href={`/panduan/${article.slug}`} class="block aspect-[16/9] overflow-hidden bg-surface">
                 <img
                   src={article.coverImage}
                   alt={article.coverAlt}
@@ -53,18 +45,19 @@ const pageDescription = `Artikel edukasi praktis seputar cara membaca resep kaca
                 />
               </a>
 
-              <div class="flex flex-1 flex-col justify-between p-6">
-                <div class="space-y-2.5">
-                  <div class="flex items-center gap-2 text-[11px] text-secondary">
-                    <span class="rounded-md bg-slate-tint px-2.5 py-0.5 font-semibold text-slate-ink">
+              <div class="flex flex-1 flex-col justify-between p-4 sm:p-6">
+                <div class="space-y-2">
+                  <!-- Clean Wrapped Metadata Row (Zero Mid-Date Line Breaks on 360px!) -->
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-secondary">
+                    <span class="whitespace-nowrap bg-surface px-2 py-0.5 font-medium text-primary">
                       {article.category}
                     </span>
-                    <span class="price-tabular">{article.publishedDate}</span>
-                    <span>·</span>
-                    <span>{article.readTimeMinutes} menit baca</span>
+                    <span class="price-tabular whitespace-nowrap">{article.publishedDate}</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="whitespace-nowrap">{article.readTimeMinutes} menit baca</span>
                   </div>
 
-                  <h2 class="text-lg font-semibold leading-snug text-primary">
+                  <h2 class="text-[16px] font-medium leading-snug text-primary sm:text-lg">
                     <a href={`/panduan/${article.slug}`} class="hover:opacity-70">
                       {article.title}
                     </a>
@@ -75,13 +68,13 @@ const pageDescription = `Artikel edukasi praktis seputar cara membaca resep kaca
                   </p>
                 </div>
 
-                <div class="mt-5 border-t border-border-subtle pt-4">
+                <div class="mt-4 border-t border-border-subtle pt-3.5">
                   <a
                     href={`/panduan/${article.slug}`}
-                    class="inline-flex min-h-[36px] items-center gap-1 text-xs font-semibold text-primary underline underline-offset-4"
+                    class="inline-flex min-h-[40px] items-center gap-1 text-xs font-medium text-primary underline underline-offset-4"
                   >
                     <span>Baca Panduan Lengkap</span>
-                    <span aria-hidden="true">›</span>
+                    <span aria-hidden="true">→</span>
                   </a>
                 </div>
               </div>

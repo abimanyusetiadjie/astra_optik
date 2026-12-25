@@ -10,13 +10,21 @@ const { hasMobileStickyBar = false } = Astro.props;
 const waUrl = buildGeneralConsultUrl();
 ---
 
-<!-- Hidden on Mobile PDP to Eliminate Duplicate Stacked WhatsApp Buttons Above Sticky Bar -->
+<!--
+  Android & iOS Polished Floating WhatsApp CTA:
+  - Hidden on Mobile PDP (sticky price bar owns WA conversion)
+  - High z-[45] so Google Maps iframe on /lokasi NEVER clips it
+  - Scroll-aware on mobile (hidden at top y=0 so Hero 3-pillar trust strip is 100% unobstructed; fades in smoothly once user scrolls >= 160px)
+-->
 <div
+  id="floating-wa-cta"
+  data-scroll-reveal-mobile="true"
+  data-visible="false"
   class:list={[
-    'fixed right-3.5 z-30 items-center md:right-6 md:bottom-6',
+    'fixed right-3.5 z-[45] items-center transition-all duration-300 md:right-6 md:bottom-6 md:translate-y-0 md:opacity-100 md:pointer-events-auto',
     hasMobileStickyBar
       ? 'hidden md:flex'
-      : 'flex bottom-[calc(1rem+env(safe-area-inset-bottom))]',
+      : 'flex bottom-[calc(1rem+env(safe-area-inset-bottom))] data-[visible=false]:pointer-events-none data-[visible=false]:translate-y-3 data-[visible=false]:opacity-0 data-[visible=true]:pointer-events-auto data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100',
   ]}
 >
   <a
@@ -54,3 +62,16 @@ const waUrl = buildGeneralConsultUrl();
     </span>
   </a>
 </div>
+
+<script>
+  function initFloatingWaScrollVisibility() {
+    const el = document.getElementById('floating-wa-cta');
+    if (!el) return;
+    const sync = () => {
+      el.setAttribute('data-visible', window.scrollY >= 160 ? 'true' : 'false');
+    };
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+  }
+  document.addEventListener('astro:page-load', initFloatingWaScrollVisibility);
+</script>

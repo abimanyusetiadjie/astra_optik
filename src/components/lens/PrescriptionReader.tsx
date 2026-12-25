@@ -117,7 +117,7 @@ export default function PrescriptionReader() {
   const consultWaUrl = buildPrescriptionConsultUrl(rxSummaryText);
 
   return (
-    <div className="mt-10 rounded-3xl border border-border-subtle bg-pure p-5 shadow-[0_4px_18px_rgba(0,0,0,0.03)] sm:p-8 md:mt-12">
+    <div className="mt-10 border border-border-subtle bg-pure p-4 sm:p-8 md:mt-12">
       <div className="space-y-2 border-b border-border-subtle pb-5">
         <p className="eyebrow-label">PANDUAN RESEP OPTIK INTERAKTIF</p>
         <h3 className="ow-section-title text-xl leading-snug md:text-2xl">
@@ -280,7 +280,7 @@ export default function PrescriptionReader() {
             className="ow-btn-pill mt-5 w-full !min-h-[44px] !px-4 !text-xs"
           >
             <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Kirim Foto Resep via WhatsApp</span>
+            <span className="whitespace-nowrap">Kirim Foto Resep via WA</span>
           </a>
         </div>
       </div>
