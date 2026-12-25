@@ -161,7 +161,7 @@ export default function BookingModal() {
     <div
       role="presentation"
       onClick={handleBackdropClick}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-0 sm:items-center sm:p-5"
+      className="fixed inset-0 z-[70] flex items-end justify-center bg-black/55 p-0 sm:items-center sm:p-5"
     >
       {/* Native Android & iOS Bottom-Sheet with Sticky Submit Footer (100% Visible at 360x800 & 375x812) */}
       <form

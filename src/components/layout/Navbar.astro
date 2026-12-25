@@ -3,6 +3,7 @@ import { storeBranches, storeConfig } from '../../data/store';
 import { sortedCuratedFrames } from '../../data/frames';
 import { upgradeLensPackages } from '../../data/lenses';
 import { formatAddonRupiah, formatRupiah } from '../../lib/format';
+import { buildGeneralConsultUrl } from '../../lib/whatsapp';
 
 interface Props {
   currentPath?: string;
@@ -10,6 +11,17 @@ interface Props {
 
 const { currentPath = '/' } = Astro.props;
 const featuredFrame = sortedCuratedFrames[0];
+const branchSummary = storeBranches.map((branch) => branch.shortLabel).join(' · ');
+const storeHoursShort = storeConfig.openingHours[0]?.hours ?? '10.00 – 21.00 WIB';
+const whatsappConsultUrl = buildGeneralConsultUrl();
+
+const mobilePrimaryLinks = [
+  { label: 'Kacamata', href: '/kacamata', matchPrefix: '/koleksi' },
+  { label: 'Sunglasses', href: '/kacamata-hitam' },
+  { label: 'Lensa', href: '/lensa-dan-layanan' },
+  { label: 'Softlens', href: '/softlens' },
+  { label: 'Merek', href: '/merek' },
+] as const;
 
 const navLinks = [
   { id: 'kacamata', label: 'Kacamata', href: '/kacamata', hasMenu: true },
@@ -52,10 +64,6 @@ function isActive(prefix: string): boolean {
           <svg data-menu-icon-open width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
             <line x1="3.5" y1="8" x2="20.5" y2="8" />
             <line x1="3.5" y1="16" x2="20.5" y2="16" />
-          </svg>
-          <svg data-menu-icon-close width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true" class="hidden">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
       </div>
@@ -359,81 +367,210 @@ function isActive(prefix: string): boolean {
     </div>
   </div>
 
-  <!-- Clean, Airy Mobile Hamburger Drawer -->
-  <div
-    id="mobile-nav-drawer"
-    hidden
-    class="max-h-[calc(100dvh-95px)] overflow-y-auto border-b border-border-subtle bg-pure px-6 pt-4 pb-[calc(2rem+env(safe-area-inset-bottom))] md:hidden"
-  >
-    <nav aria-label="Navigasi mobile" class="divide-y divide-border-subtle">
-      <a href="/kacamata" data-mobile-nav-link class="flex min-h-[54px] items-center justify-between text-[15px] font-normal text-primary">
-        <span>Kacamata Optik</span>
-        <span aria-hidden="true" class="text-muted">→</span>
-      </a>
-      <a href="/kacamata-hitam" data-mobile-nav-link class="flex min-h-[54px] items-center justify-between text-[15px] font-normal text-primary">
-        <span>Sunglasses Polarized</span>
-        <span aria-hidden="true" class="text-muted">→</span>
-      </a>
-      <a href="/lensa-dan-layanan" data-mobile-nav-link class="flex min-h-[54px] items-center justify-between text-[15px] font-normal text-primary">
-        <span>Paket Lensa &amp; Ganti Lensa</span>
-        <span aria-hidden="true" class="text-muted">→</span>
-      </a>
-      <a href="/softlens" data-mobile-nav-link class="flex min-h-[54px] items-center justify-between text-[15px] font-normal text-primary">
-        <span>Softlens &amp; Cairan</span>
-        <span aria-hidden="true" class="text-muted">→</span>
-      </a>
+</header>
 
-      <details class="group">
-        <summary class="flex min-h-[54px] cursor-pointer list-none items-center justify-between text-[15px] font-normal text-primary [&::-webkit-details-marker]:hidden">
-          <span>Lokasi &amp; Cabang ({storeBranches.length})</span>
-          <span aria-hidden="true" class="text-lg text-muted transition-transform duration-200 group-open:rotate-45">+</span>
-        </summary>
-        <div class="space-y-2 pb-4">
-          {
-            storeBranches.map((branch) => (
-              <a
-                href={`/lokasi?cabang=${branch.id}`}
-                data-mobile-nav-link
-                class="block border border-border-subtle bg-surface/60 px-4 py-3"
+<!-- Full-Screen JINS-Inspired Minimalist Mobile Menu Overlay (Independent Layer Above Header & WA FAB) -->
+<div
+  id="mobile-nav-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label={`Menu navigasi ${storeConfig.brandName}`}
+  hidden
+  class="fixed inset-0 z-[60] hidden flex-col overscroll-contain bg-pure pt-[env(safe-area-inset-top)] md:hidden"
+>
+  <!-- Matching Top Bar: Close X Aligned 1:1 with Hamburger Button, Zero Sub-Strip Duplication -->
+  <div class="relative flex h-[54px] shrink-0 items-center justify-between px-3">
+    <button
+      id="mobile-menu-close"
+      type="button"
+      aria-label="Tutup menu navigasi"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-primary transition-opacity active:opacity-50"
+    >
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+
+    <a
+      href="/"
+      data-mobile-nav-link
+      class="absolute left-1/2 inline-flex min-h-[44px] -translate-x-1/2 items-center gap-1.5 text-primary transition-opacity active:opacity-60"
+      aria-label={`${storeConfig.brandName} — Beranda`}
+    >
+      <svg
+        width="20"
+        height="11"
+        viewBox="0 0 26 14"
+        fill="none"
+        aria-hidden="true"
+        class="shrink-0 text-primary"
+      >
+        <rect x="1.5" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="1.9" />
+        <rect x="15" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="1.9" />
+        <path d="M11 6.2H15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+      </svg>
+      <span class="whitespace-nowrap font-sans text-[13px] font-semibold tracking-[0.16em] text-primary uppercase min-[380px]:text-[14px] min-[380px]:tracking-[0.2em]">
+        {storeConfig.brandName}
+      </span>
+    </a>
+
+    <span class="h-11 w-11 shrink-0" aria-hidden="true"></span>
+  </div>
+
+  <!-- Pure White Airy Canvas: Crisp Top-Level Navigation + Useful Bottom Utilities -->
+  <div class="flex min-h-0 flex-1 flex-col justify-between overflow-y-auto px-8 pt-6 pb-[calc(1.75rem+env(safe-area-inset-bottom))]">
+    <nav aria-label="Navigasi utama mobile" class="space-y-1">
+      {
+        mobilePrimaryLinks.map((item) => {
+          const active =
+            isActive(item.href) || ('matchPrefix' in item && isActive(item.matchPrefix));
+          return (
+            <a
+              href={item.href}
+              data-mobile-nav-link
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'group flex min-h-[50px] w-full items-center gap-2 text-[18px] tracking-[0.05em] uppercase transition-opacity active:opacity-50',
+                active ? 'font-bold text-primary' : 'font-semibold text-primary',
+              ]}
+            >
+              <span
+                class:list={[
+                  active ? 'underline decoration-[1.5px] underline-offset-[6px]' : undefined,
+                ]}
               >
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[13.5px] font-medium text-primary">{branch.shortLabel}</span>
-                  <span class="text-[11px] text-secondary">{branch.cityArea}</span>
-                </div>
-                <p class="mt-0.5 line-clamp-1 text-[11.5px] text-secondary">{branch.address}</p>
-              </a>
-            ))
-          }
-        </div>
-      </details>
+                {item.label}
+              </span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                class="text-muted transition-transform duration-150 group-active:translate-x-0.5"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          );
+        })
+      }
     </nav>
 
-    <div class="mt-6 space-y-4">
-      <button
-        type="button"
-        data-open-booking
-        data-mobile-nav-link
-        class="ow-btn-pill w-full cursor-pointer"
-      >
-        Booking Cek Mata Gratis
-      </button>
+    <!-- Bottom Useful Actions (Zero Clutter, Zero Accordion Cards) -->
+    <div class="mt-auto pt-10">
+      <div class="space-y-1">
+        <a
+          href="/lokasi"
+          data-mobile-nav-link
+          class="flex min-h-[50px] items-center gap-3.5 py-1.5 text-primary transition-opacity active:opacity-60"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="shrink-0 text-primary"
+          >
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <div class="min-w-0">
+            <span class="block text-[14.5px] font-medium leading-tight text-primary">
+              Lokasi {storeBranches.length} Cabang
+            </span>
+            <span class="mt-0.5 block truncate text-[12px] text-secondary">
+              {branchSummary}
+            </span>
+          </div>
+        </a>
 
-      <div class="flex items-center justify-center gap-6 text-xs text-secondary">
-        <a href="/merek" data-mobile-nav-link class="py-2 hover:text-primary">Merek Resmi</a>
-        <a href="/panduan" data-mobile-nav-link class="py-2 hover:text-primary">Panduan</a>
-        <a href="/tentang-kami" data-mobile-nav-link class="py-2 hover:text-primary">Tentang</a>
+        <button
+          type="button"
+          data-open-booking
+          class="flex min-h-[46px] w-full cursor-pointer items-center gap-3.5 py-1.5 text-left text-primary transition-opacity active:opacity-60"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="shrink-0 text-primary"
+          >
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span class="text-[14.5px] font-medium text-primary">Booking Cek Mata Gratis</span>
+        </button>
+
+        <a
+          href={whatsappConsultUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-mobile-nav-link
+          class="flex min-h-[46px] items-center gap-3.5 py-1.5 text-primary transition-opacity active:opacity-60"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="shrink-0 text-primary"
+          >
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+          <div class="flex min-w-0 flex-wrap items-baseline gap-x-2">
+            <span class="text-[14.5px] font-medium text-primary">Chat WhatsApp</span>
+            <span class="price-tabular text-[12px] text-secondary">{storeHoursShort}</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="mt-5 flex items-center gap-6 border-t border-border-subtle pt-4 text-[13px] text-secondary">
+        <a href="/panduan" data-mobile-nav-link class="inline-flex min-h-[40px] items-center hover:text-primary">
+          Panduan
+        </a>
+        <a href="/tentang-kami" data-mobile-nav-link class="inline-flex min-h-[40px] items-center hover:text-primary">
+          Tentang Kami
+        </a>
       </div>
     </div>
   </div>
-</header>
+</div>
 
 <script>
+  type NavWindow = Window & {
+    __optikAstraGlobalClickBound?: boolean;
+    __optikAstraCloseMobileMenu?: () => void;
+  };
+
   function initNavbarControls() {
     const navbar = document.getElementById('site-navbar');
     const toggleBtn = document.getElementById('mobile-menu-toggle');
+    const closeBtn = document.getElementById('mobile-menu-close');
     const drawer = document.getElementById('mobile-nav-drawer');
-    const iconOpen = toggleBtn?.querySelector('[data-menu-icon-open]');
-    const iconClose = toggleBtn?.querySelector('[data-menu-icon-close]');
 
     const megaTriggers = Array.from(document.querySelectorAll<HTMLElement>('[data-mega-trigger]'));
     const megaPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-mega-panel]'));
@@ -485,15 +622,29 @@ function isActive(prefix: string): boolean {
     function setDrawerOpen(open: boolean) {
       if (!drawer || !toggleBtn) return;
       drawer.hidden = !open;
+      drawer.classList.toggle('hidden', !open);
+      drawer.classList.toggle('flex', open);
       toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggleBtn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
-      iconOpen?.classList.toggle('hidden', open);
-      iconClose?.classList.toggle('hidden', !open);
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) {
+        closeBtn?.focus();
+      }
     }
+
+    // Ensure clean unlocked scroll state on every route load
+    setDrawerOpen(false);
+    (window as NavWindow).__optikAstraCloseMobileMenu = () => setDrawerOpen(false);
 
     toggleBtn?.addEventListener('click', () => {
       const open = toggleBtn.getAttribute('aria-expanded') === 'true';
       setDrawerOpen(!open);
+    });
+
+    closeBtn?.addEventListener('click', () => {
+      setDrawerOpen(false);
+      toggleBtn?.focus();
     });
 
     document.querySelectorAll('[data-mobile-nav-link]').forEach((el) => {
@@ -508,8 +659,11 @@ function isActive(prefix: string): boolean {
   }
 
   document.addEventListener('astro:page-load', initNavbarControls);
+  document.addEventListener('astro:before-swap', () => {
+    (window as NavWindow).__optikAstraCloseMobileMenu?.();
+  });
 
-  const navWin = window as Window & { __optikAstraGlobalClickBound?: boolean };
+  const navWin = window as NavWindow;
   if (!navWin.__optikAstraGlobalClickBound) {
     navWin.__optikAstraGlobalClickBound = true;
     document.addEventListener('click', (event) => {
@@ -524,6 +678,8 @@ function isActive(prefix: string): boolean {
 
       const bookingTrigger = target.closest('[data-open-booking]');
       if (bookingTrigger) {
+        // Always close mobile menu & unlock scroll BEFORE BookingModal captures overflow
+        navWin.__optikAstraCloseMobileMenu?.();
         const purpose = bookingTrigger.getAttribute('data-booking-purpose');
         window.dispatchEvent(
           new CustomEvent('open-booking-modal', {
@@ -534,12 +690,14 @@ function isActive(prefix: string): boolean {
       }
 
       if (target.closest('[data-open-style-finder]')) {
+        navWin.__optikAstraCloseMobileMenu?.();
         window.dispatchEvent(new CustomEvent('open-style-finder'));
       }
     });
 
     window.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
+        navWin.__optikAstraCloseMobileMenu?.();
         document.querySelectorAll<HTMLElement>('[data-mega-panel]').forEach((p) => {
           p.hidden = true;
         });
