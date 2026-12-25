@@ -49,30 +49,81 @@ const footerColumns: readonly FooterColumn[] = [
 ];
 ---
 
-<footer class="border-t border-border-subtle bg-surface text-primary">
-  <div class="mx-auto max-w-[1380px] px-4 pt-9 pb-[calc(2.25rem+env(safe-area-inset-bottom))] sm:px-6 md:pt-14 md:pb-10">
-    <div class="grid grid-cols-1 md:grid-cols-12 md:gap-8">
-      <!-- Desktop Only Navigation Columns (Removed on Mobile to Avoid Clutter — Mobile Uses Streamlined Hamburger Menu) -->
+<footer class="border-t border-border-subtle bg-pure text-primary">
+  <!-- Ultra-Clean Minimal Mobile Footer (Zero Duplication of BranchLocator Address Above!) -->
+  <div class="mx-auto max-w-[1440px] px-5 pt-8 pb-[calc(2rem+env(safe-area-inset-bottom))] md:hidden">
+    <div class="flex flex-col items-center text-center">
+      <div class="inline-flex items-center gap-2">
+        <svg width="20" height="11" viewBox="0 0 26 14" fill="none" aria-hidden="true" class="text-primary">
+          <rect x="1.5" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="1.9" />
+          <rect x="15" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="1.9" />
+          <path d="M11 6.2H15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+        </svg>
+        <span class="text-xs font-semibold tracking-[0.2em] text-primary uppercase">
+          {storeConfig.brandName}
+        </span>
+      </div>
+
+      <p class="mt-2 text-[11.5px] text-secondary">
+        {storeBranches.length} Cabang Jabodetabek · Setiap Hari 10.00–21.00 WIB
+      </p>
+
+      <a
+        href={`tel:${storeConfig.displayPhone.replace(/[^0-9+]/g, '')}`}
+        class="price-tabular mt-2 inline-flex min-h-[44px] items-center text-lg font-medium tracking-tight text-primary"
+      >
+        {storeConfig.displayPhone}
+      </a>
+
+      <div class="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs font-medium text-primary">
+        <a
+          href={generalWaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[40px] items-center underline decoration-primary/35 underline-offset-4"
+        >
+          WhatsApp
+        </a>
+        <a
+          href="/lokasi"
+          class="inline-flex min-h-[40px] items-center underline decoration-primary/35 underline-offset-4"
+        >
+          Lokasi Cabang
+        </a>
+        <a
+          href="/lensa-dan-layanan"
+          class="inline-flex min-h-[40px] items-center underline decoration-primary/35 underline-offset-4"
+        >
+          Panduan Lensa
+        </a>
+      </div>
+
+      <p class="mt-5 border-t border-border-subtle pt-4 text-[11px] text-muted">
+        © {currentYear} {storeConfig.brandName}. Seluruh hak cipta dilindungi.
+      </p>
+    </div>
+  </div>
+
+  <!-- Full Architectural Desktop Footer -->
+  <div class="mx-auto hidden max-w-[1440px] px-10 pt-14 pb-10 md:block">
+    <div class="grid grid-cols-12 gap-8">
       {
         footerColumns.map((col) => (
-          <div class="hidden md:col-span-2 md:block">
-            <p class="text-[13px] font-semibold text-primary">{col.title}</p>
-            <ul class="mt-3.5 space-y-2 text-[12.5px] text-secondary">
+          <div class="col-span-2">
+            <p class="eyebrow-label text-primary">{col.title}</p>
+            <ul class="mt-4 space-y-2.5 text-[13px] text-secondary">
               {col.links.map((item) => (
                 <li>
                   {item.openBooking ? (
                     <button
                       type="button"
                       data-open-booking
-                      class="inline-flex min-h-[32px] cursor-pointer items-center text-left transition-colors hover:text-primary"
+                      class="cursor-pointer text-left transition-colors hover:text-primary"
                     >
                       {item.label}
                     </button>
                   ) : (
-                    <a
-                      href={item.href}
-                      class="inline-flex min-h-[32px] items-center transition-colors hover:text-primary"
-                    >
+                    <a href={item.href} class="transition-colors hover:text-primary">
                       {item.label}
                     </a>
                   )}
@@ -83,27 +134,15 @@ const footerColumns: readonly FooterColumn[] = [
         ))
       }
 
-      <!-- Compact Store Info & Contact (Minimal on Mobile, 6-Col on Desktop) -->
-      <div class="text-center md:col-span-6 md:border-l md:border-border-subtle md:pl-8 md:text-left">
-        <div class="inline-flex items-center gap-2 md:hidden">
-          <svg width="20" height="11" viewBox="0 0 26 14" fill="none" aria-hidden="true" class="text-primary">
-            <rect x="1.5" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="2" />
-            <rect x="15" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="2" />
-            <path d="M11 6.2H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
-          <span class="text-xs font-bold tracking-[0.12em] text-primary uppercase">
-            {storeConfig.brandName}
-          </span>
-        </div>
-
-        <p class="mt-2 text-[12px] font-semibold text-primary md:mt-0">
+      <div class="col-span-6 border-l border-border-subtle pl-10">
+        <p class="eyebrow-label text-primary">
           {storeConfig.brandName} — {storeBranches.length} Cabang Jabodetabek
         </p>
 
-        <div class="mt-1.5 flex flex-col items-center gap-0.5 md:flex-row md:flex-wrap md:items-baseline md:gap-x-5 md:gap-y-1">
+        <div class="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1">
           <a
             href={`tel:${storeConfig.displayPhone.replace(/[^0-9+]/g, '')}`}
-            class="price-tabular inline-flex min-h-[40px] items-center text-[22px] font-bold tracking-tight text-primary transition-opacity hover:opacity-70 md:font-semibold"
+            class="price-tabular text-2xl font-medium tracking-tight text-primary transition-opacity hover:opacity-70"
           >
             {storeConfig.displayPhone}
           </a>
@@ -112,22 +151,22 @@ const footerColumns: readonly FooterColumn[] = [
           </span>
         </div>
 
-        <address class="mx-auto mt-1.5 max-w-sm not-italic text-[12px] leading-relaxed text-secondary md:mx-0 md:max-w-none md:text-[12.5px]">
+        <address class="mt-2.5 not-italic text-[13px] leading-relaxed text-secondary">
           {storeConfig.address}
         </address>
 
-        <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5 md:justify-start">
+        <div class="mt-5 flex items-center gap-3">
           <a
             href={generalWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="ow-btn-pill !min-h-[40px] !px-5 !py-1.5 !text-xs"
+            class="ow-btn-pill !min-h-[42px] !px-5 !text-xs"
           >
-            Chat WhatsApp ›
+            Chat WhatsApp
           </a>
           <a
             href="/lokasi"
-            class="ow-btn-pill-outline !min-h-[40px] !px-4 !py-1.5 !text-xs"
+            class="ow-btn-pill-outline !min-h-[42px] !px-5 !text-xs"
           >
             Lihat {storeBranches.length} Cabang
           </a>
@@ -135,14 +174,14 @@ const footerColumns: readonly FooterColumn[] = [
       </div>
     </div>
 
-    <div class="mt-7 flex flex-col items-center justify-between gap-2 border-t border-border-subtle pt-5 text-center text-[11px] text-secondary sm:flex-row sm:text-left md:mt-10 md:pt-6 md:text-[11.5px]">
-      <div class="hidden items-center gap-2 md:flex">
+    <div class="mt-12 flex items-center justify-between border-t border-border-subtle pt-6 text-xs text-secondary">
+      <div class="flex items-center gap-2">
         <svg width="20" height="11" viewBox="0 0 26 14" fill="none" aria-hidden="true" class="text-primary">
-          <rect x="1.5" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="2" />
-          <rect x="15" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="2" />
-          <path d="M11 6.2H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <rect x="1.5" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="1.9" />
+          <rect x="15" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="1.9" />
+          <path d="M11 6.2H15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
         </svg>
-        <span class="font-bold tracking-[0.1em] text-primary uppercase">{storeConfig.brandName}</span>
+        <span class="font-semibold tracking-[0.2em] text-primary uppercase">{storeConfig.brandName}</span>
       </div>
       <p>© {currentYear} {storeConfig.brandName}. Seluruh hak cipta dilindungi.</p>
     </div>

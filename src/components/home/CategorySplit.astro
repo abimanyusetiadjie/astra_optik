@@ -1,0 +1,126 @@
+---
+const shapeCards = [
+  { shape: 'kotak', title: 'Kotak', note: 'Tegas & terstruktur', href: '/kacamata?shape=kotak' },
+  { shape: 'bulat', title: 'Bundar', note: 'Klasik & lembut', href: '/kacamata?shape=bulat' },
+  { shape: 'aviator', title: 'Aviator', note: 'Ramping & ringan', href: '/kacamata?shape=aviator' },
+  { shape: 'sunglasses', title: 'Sunglasses', note: 'Polarized UV400', href: '/kacamata-hitam' },
+] as const;
+---
+
+<section aria-label="Kategori dan bentuk bingkai" class="w-full border-t border-border-subtle bg-pure">
+  <!-- Full-Bleed Architectural Dual Category Split (JINS x Warby Parker Editorial Tiles) -->
+  <div class="grid w-full grid-cols-1 md:grid-cols-2">
+    <a
+      href="/kacamata"
+      class="group relative block aspect-[4/3.1] overflow-hidden bg-surface sm:aspect-[16/10] md:aspect-[4/3]"
+    >
+      <img
+        src="/images/categories/cat-optical.webp"
+        alt="Koleksi kacamata optik harian Optik Astra"
+        width="1200"
+        height="900"
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover object-[50%_18%] transition-transform duration-700 group-hover:scale-[1.03]"
+      />
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 bg-gradient-to-t from-black/68 via-black/15 to-transparent"
+      />
+      <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white sm:p-9">
+        <div>
+          <p class="text-[10.5px] font-semibold tracking-[0.18em] text-white/80 uppercase">
+            MULAI RP250.000 · GRATIS CRMC
+          </p>
+          <h2 class="editorial-serif mt-1 text-[28px] !text-white sm:text-[36px]">
+            Kacamata Optik
+          </h2>
+        </div>
+        <span class="inline-flex min-h-[40px] shrink-0 items-center rounded-full border border-white/85 px-4 text-xs font-medium tracking-[0.04em] text-white transition-colors group-hover:bg-pure group-hover:text-primary">
+          Lihat →
+        </span>
+      </div>
+    </a>
+
+    <a
+      href="/kacamata-hitam"
+      class="group relative block aspect-[4/3.1] overflow-hidden border-t border-white/15 bg-surface sm:aspect-[16/10] md:aspect-[4/3] md:border-t-0 md:border-l"
+    >
+      <img
+        src="/images/frames/oakley-oo9102-holbrook-sun-matte-black-prizm-angle.webp"
+        alt="Koleksi sunglasses polarized UV400 Optik Astra"
+        width="900"
+        height="675"
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+      />
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 bg-gradient-to-t from-black/74 via-black/20 to-transparent"
+      />
+      <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white sm:p-9">
+        <div>
+          <p class="text-[10.5px] font-semibold tracking-[0.18em] text-white/85 uppercase">
+            UV 400 POLARIZED · OPSI MINUS
+          </p>
+          <h2 class="editorial-serif mt-1 text-[28px] !text-white sm:text-[36px]">
+            Sunglasses
+          </h2>
+        </div>
+        <span class="inline-flex min-h-[40px] shrink-0 items-center rounded-full border border-white/85 px-4 text-xs font-medium tracking-[0.04em] text-white transition-colors group-hover:bg-pure group-hover:text-primary">
+          Lihat →
+        </span>
+      </div>
+    </a>
+  </div>
+
+  <!-- Crisp Architectural 4-Column Shape Index (Zero Drop Shadows, Hairline Grid) -->
+  <div class="border-y border-border-subtle bg-pure">
+    <div class="mx-auto max-w-[1440px]">
+      <div class="grid grid-cols-2 divide-x divide-y divide-border-subtle md:grid-cols-4 md:divide-y-0">
+        {
+          shapeCards.map((card) => (
+            <a
+              href={card.href}
+              class="group flex flex-col items-center justify-center px-4 py-6 text-center transition-colors hover:bg-surface-alt sm:py-8"
+            >
+              <div class="text-primary transition-transform duration-300 group-hover:-translate-y-0.5">
+                {card.shape === 'kotak' && (
+                  <svg width="64" height="26" viewBox="0 0 68 28" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <rect x="8" y="4.5" width="21" height="19" rx="3.5" />
+                    <rect x="39" y="4.5" width="21" height="19" rx="3.5" />
+                    <path d="M29 11.5H39M4 10H8M60 10H64" stroke-linecap="round" />
+                  </svg>
+                )}
+                {card.shape === 'bulat' && (
+                  <svg width="64" height="26" viewBox="0 0 68 28" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <circle cx="19" cy="14" r="10" />
+                    <circle cx="49" cy="14" r="10" />
+                    <path d="M29 13H39M4 12.5H9M59 12.5H64" stroke-linecap="round" />
+                  </svg>
+                )}
+                {card.shape === 'aviator' && (
+                  <svg width="64" height="26" viewBox="0 0 68 28" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M8 7H29L27.2 19.5C26.2 22.8 22.4 24.5 18.2 24.5C13.2 24.5 9.2 21.2 8.4 17L8 7Z" />
+                    <path d="M39 7H60L59.6 17C58.8 21.2 54.8 24.5 49.8 24.5C45.6 24.5 41.8 22.8 40.8 19.5L39 7Z" />
+                    <path d="M28.5 7H39.5M29.5 11.5H38.5" stroke-linecap="round" />
+                  </svg>
+                )}
+                {card.shape === 'sunglasses' && (
+                  <svg width="64" height="26" viewBox="0 0 68 28" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <rect x="8" y="5" width="21" height="18" rx="4" fill="currentColor" fill-opacity="0.14" />
+                    <rect x="39" y="5" width="21" height="18" rx="4" fill="currentColor" fill-opacity="0.14" />
+                    <path d="M29 11.5H39M4 10H8M60 10H64" stroke-linecap="round" />
+                  </svg>
+                )}
+              </div>
+              <p class="mt-3 text-[13.5px] font-medium text-primary">{card.title}</p>
+              <p class="mt-0.5 text-[11px] text-secondary">{card.note}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -11,11 +11,11 @@ const { showDirectoryGrid = false } = Astro.props;
 <section
   id="shops"
   aria-labelledby="shops-heading"
-  class="relative scroll-mt-20 bg-canvas py-10 pb-14 md:py-14 md:pb-20"
+  class="relative w-full scroll-mt-20 bg-surface py-11 md:py-16"
 >
   <span id="lokasi" aria-hidden="true" class="absolute -top-20 left-0" />
 
-  <div data-reveal class="mx-auto max-w-[1380px] px-4 sm:px-6">
+  <div data-reveal class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
     <BranchLocator client:visible showDirectoryGrid={showDirectoryGrid} />
   </div>
 </section>

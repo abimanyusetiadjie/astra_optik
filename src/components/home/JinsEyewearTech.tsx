@@ -2,283 +2,322 @@ import { useState } from 'react';
 import { formatAddonRupiah } from '../../lib/format';
 import { upgradeLensPackages } from '../../data/lenses';
 
-interface LensVisualSpec {
+interface LensEngineeringSpec {
   id: string;
   shortLabel: string;
   headline: string;
   benefit: string;
-  rightLensTintClass: string;
-  rightBadge: string;
-  leftBadge: string;
-  thicknessNote: string;
+  indexLabel: string;
+  edgeProfileMm: number;
+  blueProtectionPct: number;
+  uvGlarePct: number;
+  idealNote: string;
 }
 
-const LENS_VISUALS: readonly LensVisualSpec[] = [
+const LENS_SPECS: readonly LensEngineeringSpec[] = [
   {
     id: 'crmc-standard',
-    shortLabel: 'CRMC · Rp0',
-    headline: 'Gratis Sepaket Frame, Bening & Anti-Pantul',
+    shortLabel: 'CRMC',
+    headline: 'Gratis Sepaket Frame, Jernih & Anti-Pantul',
     benefit:
-      'Sudah termasuk lapisan multi-coat anti-refleksi dan anti-gores dasar untuk pemakaian harian yang jernih tanpa biaya tambahan.',
-    rightLensTintClass: 'bg-sky-100/20',
-    leftBadge: 'Lensa Biasa (Silau)',
-    rightBadge: 'CRMC Anti-Pantul (Rp0)',
-    thicknessNote: 'Indeks 1.56 · Minus s/d -4.00',
+      'Lapisan multi-coat anti-refleksi, anti-gores harian, dan UV400 sudah termasuk Rp0 saat membeli bingkai baru.',
+    indexLabel: 'Indeks 1.56 Standar',
+    edgeProfileMm: 5.2,
+    blueProtectionPct: 25,
+    uvGlarePct: 45,
+    idealNote: 'Minus ringan hingga -4.00 D · Pemakaian harian',
   },
   {
     id: 'blueray',
     shortLabel: 'Blueray',
-    headline: 'Redam Sinar Biru Layar Laptop & HP',
+    headline: 'Filter Sinar Biru Layar Laptop & Smartphone',
     benefit:
-      'Menyaring paparan sinar biru gadget hingga 420nm agar mata tidak cepat lelah, kering, atau tegang saat bekerja di depan monitor.',
-    rightLensTintClass: 'bg-amber-200/28',
-    leftBadge: 'Tanpa Filter Layar',
-    rightBadge: 'Blueray UV420',
-    thicknessNote: 'Cocok kerja layar 6+ jam/hari',
+      'Menyaring spektrum cahaya biru 400–420nm agar mata tetap rileks dan tidak mudah perih saat bekerja lama di depan monitor.',
+    indexLabel: 'Indeks 1.56 Blue-Cut',
+    edgeProfileMm: 5.0,
+    blueProtectionPct: 92,
+    uvGlarePct: 55,
+    idealNote: 'Kerja layar 6+ jam/hari · Bening natural',
   },
   {
     id: 'bluechromic',
     shortLabel: 'Bluechromic',
-    headline: 'Bening di Ruangan, Otomatis Teduh di Luar',
+    headline: 'Bening di Ruangan, Otomatis Gelap di Terik Matahari',
     benefit:
-      '2-in-1 praktis: menyaring sinar biru layar saat indoor sekaligus otomatis berubah gelap meredam silau matahari di luar ruangan.',
-    rightLensTintClass: 'bg-neutral-900/58',
-    leftBadge: 'Silau Terik Matahari',
-    rightBadge: 'Bluechromic Auto-Tint',
-    thicknessNote: 'Aktif Indoor + Berkendara Outdoor',
+      'Satu kacamata untuk semua kondisi: menyaring sinar biru layar saat indoor sekaligus meredam silau UV saat berkendara siang hari.',
+    indexLabel: 'Indeks 1.56 Photochromic',
+    edgeProfileMm: 5.0,
+    blueProtectionPct: 94,
+    uvGlarePct: 95,
+    idealNote: 'Indoor + Outdoor aktif · Transisi cepat',
   },
   {
     id: 'high-index-167',
     shortLabel: 'Tipis 1.67',
     headline: '35% Lebih Tipis & Ringan untuk Minus Tinggi',
     benefit:
-      'Desain aspheric presisi mengurangi efek mata terlihat kecil dan memangkas ketebalan tepi lensa untuk minus -4.00 ke atas.',
-    rightLensTintClass: 'bg-teal-100/22',
-    leftBadge: 'Lensa Tebal 1.56',
-    rightBadge: 'Aspheric Tipis 1.67',
-    thicknessNote: 'Rekomendasi SPH -4.00 s/d -10.00',
+      'Material aspheric indeks tinggi memangkas ketebalan tepi lensa secara signifikan dan mengurangi distorsi agar mata tampak proporsional.',
+    indexLabel: 'Indeks 1.67 Aspheric',
+    edgeProfileMm: 3.3,
+    blueProtectionPct: 92,
+    uvGlarePct: 60,
+    idealNote: 'Rekomendasi SPH -4.00 s/d -10.00 D',
   },
 ];
+
+function TechnicalLensCrossSection({
+  edgeMm,
+  isDarkTint,
+}: {
+  edgeMm: number;
+  isDarkTint: boolean;
+}) {
+  const halfEdge = Math.round(edgeMm * 6.2);
+  const topY = 64 - halfEdge;
+  const botY = 64 + halfEdge;
+
+  return (
+    <svg
+      viewBox="0 0 320 128"
+      fill="none"
+      role="img"
+      aria-label={`Diagram penampang teknis lensa ketebalan tepi ${edgeMm} milimeter`}
+      className="h-28 w-full max-w-[300px]"
+    >
+      {/* Architectural Grid Lines */}
+      <line x1="20" y1="64" x2="300" y2="64" stroke="#D7D4CC" strokeDasharray="3 3" strokeWidth="1" />
+      <line x1="56" y1="16" x2="56" y2="112" stroke="#E2DFD7" strokeWidth="1" />
+      <line x1="264" y1="16" x2="264" y2="112" stroke="#E2DFD7" strokeWidth="1" />
+
+      {/* Frame Rim Cross-Section */}
+      <rect x="44" y="45" width="12" height="38" rx="2" fill="#D5D2CA" />
+      <rect x="264" y="45" width="12" height="38" rx="2" fill="#D5D2CA" />
+
+      {/* Precision Concave Lens Profile */}
+      <path
+        d={`M56 ${topY} Q160 55 264 ${topY} L264 ${botY} Q160 73 56 ${botY} Z`}
+        fill={isDarkTint ? '#111111' : '#111111'}
+        fillOpacity={isDarkTint ? '0.28' : '0.09'}
+        stroke="#111111"
+        strokeWidth="1.75"
+      />
+
+      {/* Millimeter Measurement Dimension Caliper */}
+      <line x1="290" y1={topY} x2="290" y2={botY} stroke="#111111" strokeWidth="1.2" />
+      <line x1="285" y1={topY} x2="295" y2={topY} stroke="#111111" strokeWidth="1.2" />
+      <line x1="285" y1={botY} x2="295" y2={botY} stroke="#111111" strokeWidth="1.2" />
+    </svg>
+  );
+}
 
 export default function JinsEyewearTech() {
   const [activeLensId, setActiveLensId] = useState<string>('crmc-standard');
 
-  const activeVisual = LENS_VISUALS.find((v) => v.id === activeLensId) ?? LENS_VISUALS[0];
+  const activeSpec = LENS_SPECS.find((s) => s.id === activeLensId) ?? LENS_SPECS[0];
   const activePkg =
-    upgradeLensPackages.find((pkg) => pkg.id === activeVisual.id) ?? upgradeLensPackages[0];
+    upgradeLensPackages.find((pkg) => pkg.id === activeSpec.id) ?? upgradeLensPackages[0];
 
   return (
-    <section
-      aria-label="Teknologi bingkai dan lensa optik"
-      className="bg-canvas py-10 md:py-16"
-    >
-      <div className="mx-auto max-w-[1380px] space-y-5 px-4 sm:px-6 md:space-y-7">
-        {/* BLOCK A: JINS-Inspired Frame Ergonomics & Material Precision (Warm Stone Canvas) */}
-        <div className="overflow-hidden rounded-[26px] border border-border-subtle bg-[#F6F5EF]">
-          <div className="grid grid-cols-1 items-center lg:grid-cols-12">
-            <div className="space-y-5 p-6 sm:p-9 lg:col-span-6 lg:p-12">
-              <div className="space-y-2">
-                <p className="eyebrow-label text-accent-warm">
-                  PRESISI MATERIAL &amp; PROPORSI FIT
+    <section aria-label="Craftsmanship material dan teknologi lensa" className="w-full">
+      {/* BAND A: Full-Bleed Tokyo Cream Craftsmanship Split (JINS Golden Ratio Restraint — Zero Outer Box) */}
+      <div className="w-full border-b border-border-subtle bg-surface-editorial">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center lg:grid-cols-12">
+          <div className="space-y-6 px-5 py-11 sm:px-8 sm:py-14 lg:col-span-6 lg:px-14 lg:py-16">
+            <div className="space-y-2.5">
+              <p className="eyebrow-label text-accent-warm">CRAFTSMANSHIP &amp; PROPORSI FIT</p>
+              <h2 className="editorial-serif text-[30px] text-primary sm:text-[38px] lg:text-[42px]">
+                Ringan di Hidung. <span className="italic">Seimbang Seharian.</span>
+              </h2>
+              <p className="max-w-md text-[13.5px] leading-relaxed text-secondary sm:text-[15px]">
+                Setiap bingkai dipilih berdasarkan distribusi bobot, fleksibilitas engsel, dan
+                ukuran milimeter yang proporsional dengan struktur wajah Asia.
+              </p>
+            </div>
+
+            {/* 3 Hairline-Divided Spec Metrics */}
+            <div className="grid grid-cols-3 divide-x divide-border-mid/70 border-y border-border-mid/70 py-4">
+              <div className="pr-3">
+                <p className="price-tabular text-[20px] font-medium text-primary sm:text-[24px]">
+                  12–15g
                 </p>
-                <h2 className="font-serif text-[26px] font-normal leading-[1.18] text-primary sm:text-[34px]">
-                  Ringan di Hidung. Seimbang untuk Pemakaian Seharian.
-                </h2>
-                <p className="text-[13.5px] leading-relaxed text-secondary sm:text-[15px]">
-                  Setiap bingkai dipilih berdasarkan keseimbangan bobot, fleksibilitas engsel, dan
-                  lebar lensa milimeter agar nyaman dipakai dari pagi hingga malam.
+                <p className="mt-0.5 text-[11px] leading-snug text-secondary">
+                  Titanium &amp; Ultem ringan
                 </p>
               </div>
-
-              {/* 3 Concrete Eyewear Spec Proofs */}
-              <div className="grid grid-cols-3 gap-2.5 border-y border-border-subtle/90 py-4 sm:gap-4">
-                <div>
-                  <p className="price-tabular text-[18px] font-bold text-primary sm:text-[22px]">
-                    12–15g
-                  </p>
-                  <p className="mt-0.5 text-[11px] leading-snug text-secondary">
-                    Seri Titanium &amp; Ultem ringan
-                  </p>
-                </div>
-                <div>
-                  <p className="price-tabular text-[18px] font-bold text-primary sm:text-[22px]">
-                    3 Fit
-                  </p>
-                  <p className="mt-0.5 text-[11px] leading-snug text-secondary">
-                    Narrow, Medium &amp; Wide
-                  </p>
-                </div>
-                <div>
-                  <p className="price-tabular text-[18px] font-bold text-primary sm:text-[22px]">
-                    100%
-                  </p>
-                  <p className="mt-0.5 text-[11px] leading-snug text-secondary">
-                    Original &amp; servis stel gratis
-                  </p>
-                </div>
+              <div className="px-3">
+                <p className="price-tabular text-[20px] font-medium text-primary sm:text-[24px]">
+                  3 Fit
+                </p>
+                <p className="mt-0.5 text-[11px] leading-snug text-secondary">
+                  Narrow, Medium, Wide
+                </p>
               </div>
-
-              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-                <a
-                  href="/kacamata?fit=lightweight"
-                  className="ow-btn-pill !min-h-[44px] !px-6 !text-xs"
-                >
-                  <span>Jelajahi Seri Ringan ≤15g ›</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => window.dispatchEvent(new CustomEvent('open-style-finder'))}
-                  className="ow-btn-pill-outline !min-h-[44px] cursor-pointer !px-5 !text-xs"
-                >
-                  <span>Quiz Bentuk Wajah (30 Detik)</span>
-                </button>
+              <div className="pl-3">
+                <p className="price-tabular text-[20px] font-medium text-primary sm:text-[24px]">
+                  Gratis
+                </p>
+                <p className="mt-0.5 text-[11px] leading-snug text-secondary">
+                  Stel &amp; cuci ultrasonik
+                </p>
               </div>
             </div>
 
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface lg:col-span-6 lg:aspect-auto lg:h-full lg:min-h-[410px]">
-              <img
-                src="/images/frames/moscot-lemtosh-optical-tortoise-front.webp"
-                alt="Detail craftsmanship material Italian Acetate dan engsel presisi"
-                width="900"
-                height="675"
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
+            <div className="flex flex-wrap items-center gap-5 pt-1 text-xs font-medium">
+              <a
+                href="/kacamata?fit=lightweight"
+                className="ow-btn-pill !min-h-[44px] !px-6 !text-xs"
+              >
+                Jelajahi Seri Ringan
+              </a>
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent('open-style-finder'))}
+                className="inline-flex min-h-[44px] cursor-pointer items-center text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+              >
+                Quiz Bentuk Wajah (30 Detik) →
+              </button>
             </div>
           </div>
+
+          <div className="aspect-[4/3] w-full overflow-hidden bg-surface lg:col-span-6 lg:aspect-auto lg:h-full lg:min-h-[460px]">
+            <img
+              src="/images/frames/moscot-lemtosh-optical-tortoise-front.webp"
+              alt="Detail presisi material Italian Acetate dan engsel kacamata"
+              width="900"
+              height="675"
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+          </div>
         </div>
+      </div>
 
-        {/* BLOCK B: Interactive JINS-Style Optical Lens Clarity & Transparent Pricing */}
-        <div className="overflow-hidden rounded-[26px] border border-border-subtle bg-pure p-5 sm:p-8 lg:p-11">
-          <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
-            {/* Left: Visual Split Optical Lens Circle Diagram (JINS Glare/Lens Proof Style) */}
-            <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#DCEAF4] via-[#EEF3F7] to-[#D6E4EE] p-6 sm:p-8">
-                {/* Pure Optical Split-Lens Circle (Zero Clipped Labels Inside Curve) */}
-                <div className="relative mx-auto flex h-[184px] w-[184px] items-center justify-center overflow-hidden rounded-full border-2 border-primary/25 shadow-[0_14px_34px_rgba(20,20,22,0.12)] sm:h-[212px] sm:w-[212px]">
-                  {/* Left half: Standard / Uncoated */}
-                  <div className="relative flex h-full w-1/2 items-center justify-center bg-gradient-to-b from-white/80 via-sky-200/45 to-slate-300/60">
-                    <span className="h-14 w-14 rounded-full bg-white/85 blur-md" aria-hidden="true" />
-                  </div>
+      {/* BAND B: Full-Bleed Architectural Optical Lens Engineering Matrix (No Clipart Circles!) */}
+      <div className="w-full border-b border-border-subtle bg-pure py-11 md:py-16">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+            <div className="space-y-1.5">
+              <p className="eyebrow-label">TEKNOLOGI LENSA · ESSILOR · HOYA · ZEISS</p>
+              <h2 className="editorial-serif text-[28px] text-primary sm:text-[36px]">
+                Lensa Transparan Sesuai Aktivitas.
+              </h2>
+            </div>
+            <a
+              href="/lensa-dan-layanan"
+              className="inline-flex min-h-[40px] items-center text-xs font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+            >
+              Simulasi &amp; Ganti Lensa Frame Lama →
+            </a>
+          </div>
 
-                  {/* Center Precision Divider */}
-                  <div className="h-full w-[1.5px] bg-primary/40" aria-hidden="true" />
-
-                  {/* Right half: Active Selected Lens Treatment */}
-                  <div
-                    className={`relative flex h-full w-1/2 items-center justify-center transition-colors duration-400 ${activeVisual.rightLensTintClass}`}
+          {/* 4-Col Architectural Hairline Tab Strip */}
+          <div
+            role="tablist"
+            aria-label="Pilih spesifikasi lensa optik"
+            className="mt-7 grid grid-cols-2 border-t border-l border-border-subtle sm:grid-cols-4"
+          >
+            {LENS_SPECS.map((item) => {
+              const isSelected = item.id === activeSpec.id;
+              const pkgMatch = upgradeLensPackages.find((p) => p.id === item.id);
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveLensId(item.id)}
+                  className={`flex min-h-[60px] cursor-pointer flex-col items-start justify-center border-r border-b border-border-subtle px-4 py-3 text-left transition-colors ${
+                    isSelected
+                      ? 'bg-primary text-white'
+                      : 'bg-pure text-primary hover:bg-surface-alt'
+                  }`}
+                >
+                  <span className="text-[13px] font-medium">{item.shortLabel}</span>
+                  <span
+                    className={`price-tabular mt-0.5 text-[11px] ${
+                      isSelected ? 'text-white/75' : 'text-secondary'
+                    }`}
                   >
-                    <span
-                      aria-hidden="true"
-                      className="h-10 w-10 rounded-full border border-primary/20 bg-pure/35"
+                    {pkgMatch && pkgMatch.addonPrice === 0
+                      ? 'Gratis Rp0'
+                      : pkgMatch
+                        ? formatAddonRupiah(pkgMatch.addonPrice)
+                        : ''}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Clean 2-Col Technical Blueprint & Specification Sheet */}
+          <div className="grid grid-cols-1 border-x border-b border-border-subtle bg-surface-alt lg:grid-cols-12">
+            {/* Left: Precision Lens Profile Blueprint SVG */}
+            <div className="flex flex-col items-center justify-center border-b border-border-subtle bg-surface px-6 py-8 lg:col-span-5 lg:border-r lg:border-b-0">
+              <TechnicalLensCrossSection
+                edgeMm={activeSpec.edgeProfileMm}
+                isDarkTint={activeSpec.id === 'bluechromic'}
+              />
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-secondary">
+                <span className="font-medium text-primary">{activeSpec.indexLabel}</span>
+                <span aria-hidden="true">·</span>
+                <span className="price-tabular">
+                  Profil Tepi ±{activeSpec.edgeProfileMm.toFixed(1)} mm (pada -5.00 D)
+                </span>
+              </div>
+            </div>
+
+            {/* Right: Crisp Specs & Performance Meters */}
+            <div className="flex flex-col justify-between space-y-6 bg-pure p-6 sm:p-8 lg:col-span-7 lg:p-10">
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-[18px] font-medium text-primary sm:text-[21px]">
+                    {activeSpec.headline}
+                  </h3>
+                  <span className="price-tabular text-sm font-semibold text-primary">
+                    {activePkg.addonPrice === 0
+                      ? 'Gratis (Rp0)'
+                      : formatAddonRupiah(activePkg.addonPrice)}
+                  </span>
+                </div>
+
+                <p className="text-[13.5px] leading-relaxed text-secondary">{activeSpec.benefit}</p>
+                <p className="price-tabular text-xs font-medium text-primary">
+                  {activeSpec.idealNote}
+                </p>
+              </div>
+
+              {/* Clean Minimal Optical Performance Bars */}
+              <div className="grid grid-cols-2 gap-5 border-t border-border-subtle pt-5">
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-[11.5px]">
+                    <span className="text-secondary">Filter Sinar Biru</span>
+                    <span className="price-tabular font-semibold text-primary">
+                      {activeSpec.blueProtectionPct}%
+                    </span>
+                  </div>
+                  <div className="h-[3px] w-full bg-border-subtle">
+                    <div
+                      style={{ width: `${activeSpec.blueProtectionPct}%` }}
+                      className="h-full bg-primary transition-all duration-400"
                     />
                   </div>
                 </div>
 
-                {/* Clean Unclipped Side-by-Side Comparison Legend Below Lens */}
-                <div className="mt-4 grid grid-cols-2 gap-2 text-center">
-                  <div className="rounded-xl bg-pure/80 px-2.5 py-2">
-                    <p className="text-[9.5px] font-semibold tracking-[0.08em] text-muted uppercase">
-                      Kiri
-                    </p>
-                    <p className="mt-0.5 text-[11px] font-semibold leading-snug text-secondary">
-                      {activeVisual.leftBadge}
-                    </p>
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-[11.5px]">
+                    <span className="text-secondary">Redam Silau Luar</span>
+                    <span className="price-tabular font-semibold text-primary">
+                      {activeSpec.uvGlarePct}%
+                    </span>
                   </div>
-                  <div className="rounded-xl bg-pure px-2.5 py-2 shadow-2xs">
-                    <p className="text-[9.5px] font-semibold tracking-[0.08em] text-primary uppercase">
-                      Kanan
-                    </p>
-                    <p className="mt-0.5 text-[11px] font-bold leading-snug text-primary">
-                      {activeVisual.rightBadge}
-                    </p>
+                  <div className="h-[3px] w-full bg-border-subtle">
+                    <div
+                      style={{ width: `${activeSpec.uvGlarePct}%` }}
+                      className="h-full bg-primary transition-all duration-400"
+                    />
                   </div>
                 </div>
-
-                <p className="price-tabular mt-3 text-center text-[11px] font-semibold text-primary">
-                  {activeVisual.thicknessNote}
-                </p>
-              </div>
-            </div>
-
-            {/* Right: Interactive 4-Lens Selector + Plain-Language Specs */}
-            <div className="space-y-5 lg:col-span-7">
-              <div className="space-y-1.5">
-                <p className="eyebrow-label">TEKNOLOGI LENSA OPTIK · ESSILOR · HOYA · ZEISS</p>
-                <h2 className="ow-section-title text-[22px] leading-snug sm:text-[30px]">
-                  {activeVisual.headline}
-                </h2>
-              </div>
-
-              {/* Clean 2x2 Mobile / 4-Col Desktop Lens Switcher */}
-              <div
-                role="tablist"
-                aria-label="Pilih teknologi lensa"
-                className="grid grid-cols-2 gap-2 sm:grid-cols-4"
-              >
-                {LENS_VISUALS.map((item) => {
-                  const isSelected = item.id === activeVisual.id;
-                  const pkgMatch = upgradeLensPackages.find((p) => p.id === item.id);
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isSelected}
-                      onClick={() => setActiveLensId(item.id)}
-                      className={`flex min-h-[54px] cursor-pointer flex-col items-start justify-center rounded-xl border px-3 py-2 text-left transition-all ${
-                        isSelected
-                          ? 'border-primary bg-primary text-white'
-                          : 'border-border-subtle bg-surface/60 text-primary hover:border-primary'
-                      }`}
-                    >
-                      <span className="text-[12px] font-semibold leading-tight">
-                        {item.shortLabel}
-                      </span>
-                      <span
-                        className={`price-tabular mt-0.5 text-[10.5px] ${
-                          isSelected ? 'text-white/80' : 'text-secondary'
-                        }`}
-                      >
-                        {pkgMatch && pkgMatch.addonPrice === 0
-                          ? 'Gratis Rp0'
-                          : pkgMatch
-                            ? formatAddonRupiah(pkgMatch.addonPrice)
-                            : ''}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="rounded-2xl bg-surface p-4 sm:p-5">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="text-sm font-semibold text-primary">{activePkg.name}</p>
-                  <span className="price-tabular text-sm font-bold text-primary">
-                    {activePkg.addonPrice === 0
-                      ? 'Termasuk Frame (Rp0)'
-                      : `Upgrade ${formatAddonRupiah(activePkg.addonPrice)}`}
-                  </span>
-                </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-secondary sm:text-[13.5px]">
-                  {activeVisual.benefit}
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-                <a
-                  href="/lensa-dan-layanan"
-                  className="ow-btn-pill !min-h-[44px] !px-6 !text-xs"
-                >
-                  <span>Simulasi Lensa &amp; Ganti Lensa Frame Lama ›</span>
-                </a>
-                <a
-                  href="/softlens"
-                  className="ow-btn-pill-outline !min-h-[44px] !px-5 !text-xs"
-                >
-                  <span>Softlens &amp; Cairan</span>
-                </a>
               </div>
             </div>
           </div>

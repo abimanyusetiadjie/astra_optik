@@ -282,7 +282,7 @@ export default function LensSimulator() {
             role="tab"
             aria-selected={activeTab === 'thickness'}
             onClick={() => setActiveTab('thickness')}
-            className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
+            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
               activeTab === 'thickness'
                 ? 'border-primary bg-primary text-white'
                 : 'border-border-subtle bg-pure text-primary hover:border-primary'
@@ -297,7 +297,7 @@ export default function LensSimulator() {
             role="tab"
             aria-selected={activeTab === 'coating'}
             onClick={() => setActiveTab('coating')}
-            className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
+            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
               activeTab === 'coating'
                 ? 'border-primary bg-primary text-white'
                 : 'border-border-subtle bg-pure text-primary hover:border-primary'
@@ -357,7 +357,7 @@ export default function LensSimulator() {
                     Lensa CRMC / Blueray Standar
                   </h4>
                 </div>
-                <span className="price-tabular bg-surface px-2.5 py-1 text-xs font-extrabold text-primary">
+                <span className="price-tabular shrink-0 whitespace-nowrap bg-surface px-2.5 py-1 text-xs font-semibold text-primary">
                   Tepi ±{stdEdgeMm.toFixed(1)} mm
                 </span>
               </div>
@@ -382,7 +382,7 @@ export default function LensSimulator() {
                     Lensa Tipis High-Index 1.67
                   </h4>
                 </div>
-                <span className="price-tabular bg-primary px-2.5 py-1 text-xs font-extrabold text-white">
+                <span className="price-tabular shrink-0 whitespace-nowrap bg-primary px-2.5 py-1 text-xs font-semibold text-white">
                   Tepi ±{hiEdgeMm.toFixed(1)} mm
                 </span>
               </div>
@@ -434,7 +434,7 @@ export default function LensSimulator() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setEnvironment(option.id)}
-                    className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-colors ${
+                    className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
                       isSelected
                         ? 'border-accent-primary bg-accent-primary text-white'
                         : 'border-border-subtle bg-pure text-primary hover:border-primary hover:bg-surface'
@@ -480,8 +480,8 @@ export default function LensSimulator() {
                           <div
                             className={`absolute inset-0 bg-gradient-to-br transition-opacity duration-700 ${lens.sheenClassByEnv[environment]}`}
                           />
-                          <div className="relative z-10 flex h-full items-end justify-center pb-2.5">
-                            <span className="rounded-full bg-pure/95 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.06em] text-primary uppercase">
+                          <div className="relative z-10 flex h-full items-center justify-center px-1">
+                            <span className="whitespace-nowrap rounded-full bg-pure/95 px-2.5 py-0.5 text-[9.5px] font-semibold tracking-[0.04em] text-primary uppercase">
                               {state.badge}
                             </span>
                           </div>

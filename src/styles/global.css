@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  /* Modern Fluid Eyewear System — Clean Studio White + Soft Rounded Surfaces */
+  /* Architectural Flagship Eyewear System — JINS x Warby Parker Warm Gallery Precision */
   --color-canvas: #FFFFFF;
-  --color-surface: #F5F5F7;
-  --color-surface-alt: #F8F8FA;
-  --color-surface-mid: #ECECEF;
-  --color-surface-cool: #F3F5F7;
-  --color-surface-editorial: #F6F7F9;
-  --color-slate-tint: #EAF0F0;
-  --color-slate-ink: #2E4B49;
+  --color-surface: #F5F4F0;
+  --color-surface-alt: #FAF9F6;
+  --color-surface-mid: #ECEAE3;
+  --color-surface-cool: #F3F4F2;
+  --color-surface-editorial: #F7F5EE;
+  --color-slate-tint: #EEF1EF;
+  --color-slate-ink: #1F3631;
   --color-pure: #FFFFFF;
-  --color-ink-dark: #111113;
-  --color-primary: #141416;
-  --color-secondary: #68686F;
-  --color-muted: #8E8E95;
-  --color-accent-primary: #111113;
-  --color-accent-hover: #2C2C30;
-  --color-accent-warm: #8B6B43;
-  --color-border-subtle: #EAEAEF;
-  --color-border-mid: #D4D4DC;
+  --color-ink-dark: #111111;
+  --color-primary: #111111;
+  --color-secondary: #5C5B57;
+  --color-muted: #84827C;
+  --color-accent-primary: #111111;
+  --color-accent-hover: #2A2927;
+  --color-accent-warm: #7D6240;
+  --color-border-subtle: #E6E4DE;
+  --color-border-mid: #CFCBC2;
   --color-whatsapp: #25D366;
   --color-whatsapp-hover: #1EBE57;
 
@@ -31,19 +31,19 @@
   color-scheme: light;
 
   --bg-canvas: #FFFFFF;
-  --bg-surface: #F5F5F7;
-  --bg-surface-alt: #F8F8FA;
-  --bg-surface-mid: #ECECEF;
+  --bg-surface: #F5F4F0;
+  --bg-surface-alt: #FAF9F6;
+  --bg-surface-mid: #ECEAE3;
   --bg-pure: #FFFFFF;
-  --bg-dark: #111113;
-  --text-primary: #141416;
-  --text-secondary: #68686F;
-  --text-muted: #8E8E95;
-  --accent-primary: #111113;
-  --accent-hover: #2C2C30;
-  --accent-warm: #8B6B43;
-  --border-subtle: #EAEAEF;
-  --border-mid: #D4D4DC;
+  --bg-dark: #111111;
+  --text-primary: #111111;
+  --text-secondary: #5C5B57;
+  --text-muted: #84827C;
+  --accent-primary: #111111;
+  --accent-hover: #2A2927;
+  --accent-warm: #7D6240;
+  --border-subtle: #E6E4DE;
+  --border-mid: #CFCBC2;
   --whatsapp-green: #25D366;
 
   --font-serif: "DM Serif Display", Georgia, serif;
@@ -89,11 +89,11 @@
   h3 {
     font-family: var(--font-sans);
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: 500;
   }
 
   ::selection {
-    background-color: rgba(17, 17, 19, 0.12);
+    background-color: rgba(17, 17, 17, 0.12);
     color: var(--text-primary);
   }
 
@@ -107,90 +107,102 @@
   }
 }
 
-/* Fluid Contemporary Section Heading */
-.ow-section-title {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  color: var(--text-primary);
+@layer components {
+  /* Signature Flagship Editorial Typography */
+  .editorial-serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+  }
+
+  .ow-section-title {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .eyebrow-label {
+    font-family: var(--font-sans);
+    font-size: 0.65625rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .price-tabular {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
 }
 
-.eyebrow-label {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.price-tabular {
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Tactile Modern Rounded Pill Buttons */
+/* Crisp Surgical Flagship Buttons */
 .ow-btn-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 46px;
+  gap: 0.45rem;
+  min-height: 44px;
   border-radius: 9999px;
-  border: 1px solid #111113;
-  background-color: #111113;
+  border: 1px solid #111111;
+  background-color: #111111;
   color: #FFFFFF;
-  padding: 0.7rem 1.75rem;
+  padding: 0.65rem 1.65rem;
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   transition:
-    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ow-btn-pill:hover {
-  background-color: #2C2C30;
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(17, 17, 19, 0.16);
+  background-color: #2A2927;
+}
+
+.ow-btn-pill:active {
+  transform: scale(0.985);
 }
 
 .ow-btn-pill-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 46px;
+  gap: 0.45rem;
+  min-height: 44px;
   border-radius: 9999px;
-  border: 1px solid #D4D4DC;
-  background-color: #FFFFFF;
-  color: #141416;
-  padding: 0.7rem 1.75rem;
+  border: 1px solid #111111;
+  background-color: transparent;
+  color: #111111;
+  padding: 0.65rem 1.65rem;
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   transition:
-    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ow-btn-pill-outline:hover {
-  border-color: #111113;
-  background-color: #F5F5F7;
-  transform: translateY(-1px);
+  background-color: #111111;
+  color: #FFFFFF;
+}
+
+.ow-btn-pill-outline:active {
+  transform: scale(0.985);
 }
 
 /* Smooth Scroll-Reveal Micro-Motion */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(14px);
   transition:
-    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
@@ -215,8 +227,8 @@
 input[type="range"].owndays-range {
   -webkit-appearance: none;
   appearance: none;
-  height: 5px;
-  background: #DFDFE6;
+  height: 4px;
+  background: #DAD8D1;
   border-radius: 9999px;
   outline: none;
 }
@@ -227,50 +239,25 @@ input[type="range"].owndays-range::-webkit-slider-thumb {
   width: 22px;
   height: 22px;
   border-radius: 9999px;
-  background: #111113;
-  border: 3px solid #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  background: #111111;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
   cursor: pointer;
   transition: transform 150ms ease;
 }
 
 input[type="range"].owndays-range::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
+  transform: scale(1.1);
 }
 
 input[type="range"].owndays-range::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 9999px;
-  background: #111113;
-  border: 3px solid #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  background: #111111;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
   cursor: pointer;
-}
-
-@keyframes waPulseHalo {
-  0% {
-    transform: scale(1);
-    opacity: 0.42;
-  }
-  70% {
-    transform: scale(1.26);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.26);
-    opacity: 0;
-  }
-}
-
-.wa-fab-pulse::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  background-color: #25D366;
-  animation: waPulseHalo 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -278,9 +265,5 @@ input[type="range"].owndays-range::-moz-range-thumb {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
-  }
-  .wa-fab-pulse::before {
-    animation: none !important;
-    display: none !important;
   }
 }

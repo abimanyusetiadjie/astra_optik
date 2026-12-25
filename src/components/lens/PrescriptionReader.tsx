@@ -10,6 +10,7 @@ type RxTermKey = 'od-os' | 'sph' | 'cyl' | 'axis' | 'add' | 'pd';
 interface RxTermInfo {
   key: RxTermKey;
   code: string;
+  shortPreview: string;
   title: string;
   sample: string;
   plainExplanation: string;
@@ -19,6 +20,7 @@ const RX_TERMS: readonly RxTermInfo[] = [
   {
     key: 'od-os',
     code: 'OD / OS',
+    shortPreview: 'Kanan · Kiri',
     title: 'Mata Kanan (OD / R) & Mata Kiri (OS / L)',
     sample: 'OD: Kanan · OS: Kiri',
     plainExplanation:
@@ -27,6 +29,7 @@ const RX_TERMS: readonly RxTermInfo[] = [
   {
     key: 'sph',
     code: 'SPH',
+    shortPreview: '-2.75 D',
     title: 'Spheris (Minus / Plus Utama)',
     sample: '-2.75 / +1.50',
     plainExplanation:
@@ -35,6 +38,7 @@ const RX_TERMS: readonly RxTermInfo[] = [
   {
     key: 'cyl',
     code: 'CYL',
+    shortPreview: '-0.75 D',
     title: 'Silinder (Astigmatisme)',
     sample: '-0.75',
     plainExplanation:
@@ -43,6 +47,7 @@ const RX_TERMS: readonly RxTermInfo[] = [
   {
     key: 'axis',
     code: 'AXIS',
+    shortPreview: '180°',
     title: 'Sudut Arah Silinder (0° – 180°)',
     sample: '180°',
     plainExplanation:
@@ -51,6 +56,7 @@ const RX_TERMS: readonly RxTermInfo[] = [
   {
     key: 'add',
     code: 'ADD',
+    shortPreview: '+1.50',
     title: 'Addition (Tambahan Baca Usia 40+)',
     sample: '+1.50',
     plainExplanation:
@@ -59,6 +65,7 @@ const RX_TERMS: readonly RxTermInfo[] = [
   {
     key: 'pd',
     code: 'PD',
+    shortPreview: '63 mm',
     title: 'Pupillary Distance (Jarak Pupil)',
     sample: '63 mm',
     plainExplanation:
@@ -154,7 +161,7 @@ export default function PrescriptionReader() {
                         isSelected ? 'text-white/80' : 'text-secondary'
                       }`}
                     >
-                      {term.sample.split(' ')[0]}
+                      {term.shortPreview}
                     </span>
                   </button>
                 );
@@ -212,33 +219,33 @@ export default function PrescriptionReader() {
               />
             </div>
 
-            <div className="space-y-2 text-xs">
-              <label className="flex min-h-[38px] cursor-pointer items-center gap-2.5 text-primary">
+            <div className="space-y-1 text-xs">
+              <label className="flex min-h-[44px] cursor-pointer items-center gap-3 text-primary">
                 <input
                   type="checkbox"
                   checked={hasCylinder}
                   onChange={(e) => setHasCylinder(e.target.checked)}
-                  className="h-4 w-4 accent-primary"
+                  className="h-5 w-5 shrink-0 accent-primary"
                 />
                 <span>Mata memiliki silinder (CYL / penglihatan berbayang)</span>
               </label>
 
-              <label className="flex min-h-[38px] cursor-pointer items-center gap-2.5 text-primary">
+              <label className="flex min-h-[44px] cursor-pointer items-center gap-3 text-primary">
                 <input
                   type="checkbox"
                   checked={hasAddReading}
                   onChange={(e) => setHasAddReading(e.target.checked)}
-                  className="h-4 w-4 accent-primary"
+                  className="h-5 w-5 shrink-0 accent-primary"
                 />
                 <span>Butuh fokus baca dekat / usia 40+ (ADD / Progresif)</span>
               </label>
 
-              <label className="flex min-h-[38px] cursor-pointer items-center gap-2.5 text-primary">
+              <label className="flex min-h-[44px] cursor-pointer items-center gap-3 text-primary">
                 <input
                   type="checkbox"
                   checked={frequentOutdoor}
                   onChange={(e) => setFrequentOutdoor(e.target.checked)}
-                  className="h-4 w-4 accent-primary"
+                  className="h-5 w-5 shrink-0 accent-primary"
                 />
                 <span>Sering berkendara atau beraktivitas di luar ruangan</span>
               </label>

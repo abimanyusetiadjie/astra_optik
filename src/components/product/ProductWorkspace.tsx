@@ -225,8 +225,8 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                   alt={activeGalleryItem.alt}
                   width="900"
                   height="675"
-                  loading="lazy"
-                  decoding="async"
+                  loading="eager"
+                  fetchPriority="high"
                   className={`h-full w-full object-cover ${
                     activeGalleryItem.isModelShot ? 'object-top' : 'object-center'
                   }`}
@@ -353,7 +353,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                   </span>
                 </div>
 
-                <h1 className="ow-section-title text-[26px] leading-[1.18] sm:text-[34px]">
+                <h1 className="editorial-serif text-[28px] leading-[1.12] sm:text-[38px]">
                   {frame.modelName}
                 </h1>
                 <p className="text-[14.5px] leading-relaxed text-secondary">
@@ -392,17 +392,12 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
               </div>
 
               {/* STEP 01: Pemilih Varian Warna */}
-              <div className="space-y-3.5">
+              <div className="space-y-3.5 border-t border-border-subtle pt-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="bg-primary px-2 py-0.5 text-[10px] font-bold tracking-[0.1em] text-white uppercase">
-                      STEP 01
-                    </span>
-                    <p className="text-sm font-bold text-primary">
-                      Pilih Warna:{' '}
-                      <span className="font-semibold text-secondary">{activeVariant.name}</span>
-                    </p>
-                  </div>
+                  <p className="text-sm font-medium text-primary">
+                    <span className="price-tabular mr-2 text-xs text-muted">01</span>
+                    Warna: <span className="font-semibold text-primary">{activeVariant.name}</span>
+                  </p>
 
                   <span
                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
@@ -462,13 +457,11 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
               </div>
 
               {/* STEP 02: Status Resep Opsional (Auto-Suggest Paket Lensa) */}
-              <div className="space-y-3">
-                <div className="flex items-center gap-2">
-                  <span className="bg-primary px-2 py-0.5 text-[10px] font-bold tracking-[0.1em] text-white uppercase">
-                    STEP 02
-                  </span>
-                  <p className="text-sm font-bold text-primary">Status Resep Mata Anda</p>
-                </div>
+              <div className="space-y-3 border-t border-border-subtle pt-5">
+                <p className="text-sm font-medium text-primary">
+                  <span className="price-tabular mr-2 text-xs text-muted">02</span>
+                  Status Resep Mata Anda
+                </p>
 
                 <div className="grid grid-cols-2 gap-2">
                   {RX_STATUS_OPTIONS.map((opt) => {
@@ -493,19 +486,15 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
               </div>
 
               {/* STEP 03: Live Lens Price Estimator */}
-              <div className="space-y-3.5">
+              <div className="space-y-3.5 border-t border-border-subtle pt-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <span className="bg-primary px-2 py-0.5 text-[10px] font-bold tracking-[0.1em] text-white uppercase">
-                        STEP 03
-                      </span>
-                      <h2 className="font-sans text-sm font-bold tracking-[0.04em] text-primary uppercase">
-                        Pilih Paket Lensa
-                      </h2>
-                    </div>
+                    <h2 className="font-sans text-sm font-medium text-primary">
+                      <span className="price-tabular mr-2 text-xs text-muted">03</span>
+                      Pilih Paket Lensa
+                    </h2>
                     <p className="text-xs text-secondary">
-                      Estimasi total otomatis diperbarui secara real-time sesuai lensa pilihan Anda.
+                      Estimasi total otomatis diperbarui sesuai lensa pilihan Anda.
                     </p>
                   </div>
 
@@ -734,7 +723,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
               {formatRupiah(estimatedTotal)}
             </p>
             <p className="truncate text-[11px] text-secondary">
-              {activeVariant.name} · {activeLens.name}
+              {activeVariant.name} · {activeLens.shortTag}
             </p>
           </div>
 

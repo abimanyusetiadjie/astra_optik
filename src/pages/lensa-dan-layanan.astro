@@ -91,107 +91,71 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
   ogImage="/images/hero/store-experience.webp"
   productSchema={faqSchema}
 >
-  <!-- 1. Header Panduan Lensa (#E3E3E3 Architectural Top Band) -->
-  <section class="border-b border-border-subtle bg-surface-mid pt-10 pb-14 md:pt-16 md:pb-20">
-    <div class="mx-auto max-w-[1152px] px-5 md:px-8">
-      <nav aria-label="Breadcrumb" class="text-xs text-secondary">
-        <ol class="flex flex-wrap items-center gap-2">
-          <li>
-            <a href="/" class="transition-colors hover:text-primary">Beranda</a>
-          </li>
-          <li aria-hidden="true" class="text-border-mid">/</li>
-          <li aria-current="page" class="font-medium text-primary">Panduan Lensa &amp; Layanan</li>
-        </ol>
-      </nav>
+  <!-- 1. Compact Architectural Header -->
+  <section class="border-b border-border-subtle bg-pure pt-6 pb-6 md:pt-12 md:pb-10">
+    <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+      <div class="max-w-3xl space-y-3">
+        <p class="eyebrow-label">PANDUAN LENSA · {storeConfig.brandName.toUpperCase()}</p>
 
-      <div class="mt-6 max-w-3xl space-y-5">
-        <p class="eyebrow-label">
-          PANDUAN LENSA · {storeConfig.cityArea}
-        </p>
-
-        <h1 class="ow-section-title text-[28px] leading-[1.2] sm:text-[38px] lg:text-[44px]">
-          Harga Lensa Jelas sejak Awal, Tanpa Istilah yang Membingungkan.
+        <h1 class="editorial-serif text-[28px] leading-[1.12] sm:text-[40px] lg:text-[46px]">
+          Harga Lensa Transparan, <span class="italic">Gratis CRMC Sepaket Frame.</span>
         </h1>
 
-        <p class="max-w-2xl text-[15px] leading-relaxed text-secondary sm:text-base">
-          Kami menjelaskan perbedaan tiap lapisan lensa secara lugas sesuai aktivitas harian Anda.
-          Seluruh lensa di {storeConfig.brandName} dijamin 100% asli dengan kartu garansi resmi
-          serta pemeriksaan mata gratis sebelum Anda memilih.
+        <p class="max-w-2xl text-[13.5px] leading-relaxed text-secondary sm:text-[15px]">
+          Seluruh lensa di {storeConfig.brandName} dijamin original dengan kartu garansi resmi
+          pabrikan serta pemeriksaan mata presisi gratis sebelum Anda memilih.
         </p>
 
-        <div class="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pt-2 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+        <div class="grid grid-cols-2 gap-2 pt-2 sm:flex sm:flex-wrap">
           <a
             href="#perbandingan-lensa"
-            class="inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
+            class="inline-flex min-h-[40px] items-center justify-center border border-border-subtle bg-pure px-3.5 text-xs font-medium text-primary transition-colors hover:border-primary"
           >
-            Perbandingan Paket Lensa
+            Paket Lensa
           </a>
           <a
             href="#simulasi-lensa"
-            class="inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
+            class="inline-flex min-h-[40px] items-center justify-center border border-border-subtle bg-pure px-3.5 text-xs font-medium text-primary transition-colors hover:border-primary"
           >
-            Simulasi Cahaya
-          </a>
-          <a
-            href="#ganti-lensa"
-            class="inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
-          >
-            Ganti Lensa Frame Lama
-          </a>
-          <a
-            href="#merek-lensa"
-            class="inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
-          >
-            Merek Lensa Resmi
+            Simulasi Lensa
           </a>
           <a
             href="#panduan-resep"
-            class="inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
+            class="inline-flex min-h-[40px] items-center justify-center border border-border-subtle bg-pure px-3.5 text-xs font-medium text-primary transition-colors hover:border-primary"
           >
             Cara Baca Resep
           </a>
           <a
-            href="#asuransi-reimburse"
-            class="inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
+            href="#ganti-lensa"
+            class="inline-flex min-h-[40px] items-center justify-center border border-border-subtle bg-pure px-3.5 text-xs font-medium text-primary transition-colors hover:border-primary"
           >
-            Asuransi &amp; Reimburse
-          </a>
-          <a
-            href="#faq"
-            class="inline-flex min-h-[40px] shrink-0 whitespace-nowrap items-center rounded-full border border-border-subtle bg-pure px-4 py-1.5 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
-          >
-            FAQ
+            Ganti Frame Lama
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. Perbandingan Lengkap Paket Lensa + Simulasi Lensa Interaktif -->
-  <section id="perbandingan-lensa" class="scroll-mt-20 bg-canvas py-16 md:py-24">
-    <div class="mx-auto max-w-7xl px-5 md:px-8">
-      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <div class="max-w-xl space-y-2">
-          <p class="eyebrow-label">LENS COMPARISON GUIDE</p>
-          <h2 class="ow-section-title text-2xl md:text-[30px]">
-            Perbandingan Lengkap {upgradeLensPackages.length} Lapisan &amp; Jenis Lensa
+  <!-- 2. Perbandingan Lengkap Paket Lensa (Swipeable Deck on Mobile to Slash Deep Scroll!) -->
+  <section id="perbandingan-lensa" class="scroll-mt-20 bg-pure py-10 md:py-16">
+    <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+      <div class="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+        <div class="max-w-xl space-y-1.5">
+          <p class="eyebrow-label">LENS COMPARISON GUIDE · GESER KARTU DI MOBILE</p>
+          <h2 class="editorial-serif text-[26px] md:text-[34px]">
+            Perbandingan {upgradeLensPackages.length} Paket Lensa
           </h2>
-          <p class="text-[15px] leading-relaxed text-secondary">
-            Harga di bawah berlaku baik untuk paket bersama frame baru maupun ganti lensa saja
-            memakai frame lama Anda.
-          </p>
         </div>
 
         <a
-          href="/#koleksi"
-          class="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 text-xs font-bold tracking-[0.08em] text-primary uppercase underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
+          href="/kacamata"
+          class="inline-flex min-h-[40px] shrink-0 items-center text-xs font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
         >
-          <span>Lihat Koleksi Frame</span>
-          <span aria-hidden="true">→</span>
+          Lihat Koleksi Frame →
         </a>
       </div>
 
-      <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div class="no-scrollbar -mx-5 mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 lg:mx-0 lg:mt-9 lg:grid lg:grid-cols-2 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0">
         {
           upgradeLensPackages.map((pkg) => {
             const isPopular = pkg.id === 'blueray';
@@ -199,8 +163,8 @@ const pageDescription = `Perbandingan harga paket lensa CRMC, Blueray, Bluechrom
             return (
               <article
                 class:list={[
-                  'flex flex-col justify-between rounded-3xl border bg-pure p-6 shadow-[0_4px_18px_rgba(0,0,0,0.03)] sm:p-8',
-                  isPopular ? 'border-primary ring-1 ring-primary' : 'border-border-subtle',
+                  'flex w-[86vw] max-w-[350px] shrink-0 snap-start flex-col justify-between border bg-pure p-5 sm:p-7 lg:w-auto lg:max-w-none',
+                  isPopular ? 'border-primary' : 'border-border-subtle',
                 ]}
               >
                 <div class="space-y-5">

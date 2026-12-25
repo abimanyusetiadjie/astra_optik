@@ -1,17 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
-import JinsTrendCarousel from '../components/home/JinsTrendCarousel';
 import EyewearShowcase from '../components/home/EyewearShowcase';
+import CategorySplit from '../components/home/CategorySplit.astro';
 import JinsEyewearTech from '../components/home/JinsEyewearTech';
-import StyleLookbook from '../components/home/StyleLookbook';
 import BrandStrip from '../components/home/BrandStrip.astro';
 import StoreLocation from '../components/home/StoreLocation.astro';
 import { sortedCuratedFrames } from '../data/frames';
 import { storeConfig } from '../data/store';
 
-const pageTitle = `${storeConfig.brandName} Poris Indah — Kacamata Mulai Rp250rb Gratis Lensa CRMC`;
-const pageDescription = `${storeConfig.tagline}. Koleksi ${sortedCuratedFrames.length} kacamata optik & sunglasses original mulai Rp250.000 sudah termasuk lensa standar CRMC Rp0 dan cek mata gratis di Poris Indah Blok A1, Pondok Petir Depok, dan PGC Cililitan.`;
+const pageTitle = `${storeConfig.brandName} — Kacamata Mulai Rp250rb Gratis Lensa CRMC`;
+const pageDescription = `${storeConfig.tagline}. Koleksi ${sortedCuratedFrames.length} kacamata optik & sunglasses original mulai Rp250.000 sudah termasuk lensa standar CRMC Rp0 dan cek mata gratis di 3 cabang Jabodetabek.`;
 ---
 
 <BaseLayout
@@ -19,22 +18,21 @@ const pageDescription = `${storeConfig.tagline}. Koleksi ${sortedCuratedFrames.l
   description={pageDescription}
   ogImage="/images/hero/hero-editorial.webp"
 >
-  <!-- 1. Warby Parker Split Clean x JINS Product-First Hero + 3-Pillar Trust Bar -->
+  <!-- 1. Full-Bleed Warby Parker Split Clean x JINS Editorial Hero + 3-Pillar Hairline Band -->
   <Hero />
 
-  <!-- 2. JINS "Pilihan Bulan Ini" Pure Studio Eyewear Carousel -->
-  <JinsTrendCarousel client:visible frames={sortedCuratedFrames} />
-
-  <!-- 3. Filterable Eyewear Catalog Grid + 2x2 Shape Finder (Zero Photo Badges) -->
+  <!-- 2. Unified Flagship Eyewear Gallery (Terlaris / Optik / Sunglasses / Ringan) -->
   <EyewearShowcase client:load frames={sortedCuratedFrames} />
 
-  <!-- 4. JINS Material Precision (12-15g) & Interactive Optical Lens Clarity Section -->
+  <!-- 3. Full-Bleed Editorial Category Split (Optik vs Sunglasses) + 4-Col Shape Index -->
+  <CategorySplit />
+
+  <!-- 4. Full-Bleed Tokyo Cream Craftsmanship + Technical Optical Lens Blueprint Matrix -->
   <JinsEyewearTech client:visible />
 
-  <!-- 5. Editorial Model Lookbook + Official Frame & Lens Partners -->
-  <StyleLookbook client:visible frames={sortedCuratedFrames} />
+  <!-- 5. Symmetrical 6-Partner Official Brand Strip -->
   <BrandStrip />
 
-  <!-- 6. Interactive 3-Branch Store Locator (Poris Indah, Pondok Petir, PGC Cililitan) -->
+  <!-- 6. Full-Bleed Interactive 3-Branch Store Locator -->
   <StoreLocation />
 </BaseLayout>

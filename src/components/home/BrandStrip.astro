@@ -2,51 +2,39 @@
 import { brandPartners } from '../../data/content';
 ---
 
-<section id="brands" aria-label="Merek frame dan lensa resmi" class="bg-canvas py-6 md:py-10">
-  <div data-reveal class="mx-auto max-w-[1380px] px-4 sm:px-6">
-    <div class="rounded-[26px] bg-surface px-5 py-7 sm:px-8 sm:py-9">
-      <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
-        <p class="eyebrow-label text-center sm:text-left">
-          MEREK FRAME &amp; LENSA RESMI BERGARANSI
-        </p>
-        <div class="flex items-center gap-3 text-xs font-medium">
-          <a href="/merek" class="text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary">
-            Semua Merek ›
-          </a>
-          <a href="/panduan" class="text-secondary hover:text-primary">
-            Panduan Optik ›
-          </a>
-        </div>
-      </div>
-
-      <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-5 sm:justify-between sm:gap-x-10">
-        {
-          brandPartners.map((partner) => (
-            <li class="flex items-center justify-center">
-              <img
-                src={partner.logoSvgPath}
-                alt={`Logo resmi ${partner.name}`}
-                width="124"
-                height="32"
-                loading="lazy"
-                decoding="async"
-                class="h-5 w-auto max-w-[105px] object-contain opacity-70 grayscale transition-opacity hover:opacity-100 sm:h-6"
-              />
-            </li>
-          ))
-        }
-        <li class="flex items-center justify-center">
-          <img
-            src="/images/brands/domas.svg"
-            alt="Logo resmi Domas"
-            width="124"
-            height="32"
-            loading="lazy"
-            decoding="async"
-            class="h-5 w-auto max-w-[105px] object-contain opacity-70 grayscale transition-opacity hover:opacity-100 sm:h-6"
-          />
-        </li>
-      </ul>
+<!-- Symmetrical 6-Partner Full-Bleed Architectural Strip (Zero Orphan Logo on Mobile or Desktop!) -->
+<section
+  id="brands"
+  aria-label="Merek frame dan lensa resmi"
+  class="w-full border-b border-border-subtle bg-pure py-9 md:py-12"
+>
+  <div data-reveal class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+    <div class="flex flex-col items-center justify-between gap-2 sm:flex-row">
+      <p class="eyebrow-label text-center sm:text-left">MEREK FRAME &amp; LENSA RESMI BERGARANSI</p>
+      <a
+        href="/merek"
+        class="inline-flex min-h-[36px] items-center text-xs font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
+      >
+        Lihat Direktori Merek →
+      </a>
     </div>
+
+    <ul class="mt-6 grid grid-cols-3 items-center gap-x-6 gap-y-6 md:grid-cols-6">
+      {
+        brandPartners.slice(0, 6).map((partner) => (
+          <li class="flex items-center justify-center">
+            <img
+              src={partner.logoSvgPath}
+              alt={`Logo resmi ${partner.name}`}
+              width="124"
+              height="32"
+              loading="lazy"
+              decoding="async"
+              class="h-5 w-auto max-w-[100px] object-contain opacity-65 grayscale transition-opacity hover:opacity-100 sm:h-6"
+            />
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
