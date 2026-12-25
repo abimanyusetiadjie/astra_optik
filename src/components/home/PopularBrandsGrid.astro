@@ -1,8 +1,6 @@
 ---
-import { storeConfig } from '../../data/store';
-
 interface BrandTile {
-  prefix?: string;
+  category: string;
   title: string;
   href: string;
   image: string;
@@ -11,52 +9,57 @@ interface BrandTile {
 
 const brandTiles: readonly BrandTile[] = [
   {
-    prefix: storeConfig.brandName.toUpperCase(),
-    title: 'ESSENTIAL',
+    category: 'SERI HARIAN · MULAI 250RB',
+    title: 'Astra Essential',
     href: '/kacamata?price=under-500',
     image: '/images/categories/cat-optical.webp',
     alt: 'Koleksi frame esensial harian mulai Rp250.000',
   },
   {
-    prefix: storeConfig.brandName.toUpperCase(),
-    title: 'AIR',
+    category: 'ULTRA-RINGAN ≤ 15G',
+    title: 'Astra Air',
     href: '/kacamata?fit=lightweight',
     image: '/images/frames/new-balance-nb09284-ultralight-matte-charcoal-angle.webp',
     alt: 'Koleksi frame ultra-ringan di bawah 15 gram',
   },
   {
-    prefix: storeConfig.brandName.toUpperCase(),
-    title: 'SUN',
+    category: 'POLARIZED UV400',
+    title: 'Astra Sun',
     href: '/kacamata-hitam',
     image: '/images/categories/cat-sunglasses.webp',
     alt: 'Koleksi kacamata hitam polarized UV400',
   },
   {
-    title: 'RAY-BAN',
+    category: 'BROWLINE & KLASIK',
+    title: 'Ray-Ban',
     href: '/kacamata?brand=Ray-Ban',
     image: '/images/frames/rayban-rx5154-clubmaster-black-gold-detail.webp',
     alt: 'Koleksi kacamata resmi Ray-Ban',
   },
   {
-    title: 'MOSCOT',
+    category: 'ITALIAN ACETATE',
+    title: 'Moscot',
     href: '/kacamata?brand=Moscot',
     image: '/images/frames/moscot-lemtosh-optical-tortoise-detail.webp',
     alt: 'Koleksi kacamata klasik Moscot',
   },
   {
-    title: 'OAKLEY',
+    category: 'AKTIF & OUTDOOR',
+    title: 'Oakley',
     href: '/kacamata?brand=Oakley',
     image: '/images/frames/oakley-oo9102-holbrook-sun-matte-black-prizm-angle.webp',
     alt: 'Koleksi sunglasses aktif Oakley',
   },
   {
-    title: 'BOSS',
+    category: 'BETA-TITANIUM',
+    title: 'Boss',
     href: '/kacamata?brand=Boss',
     image: '/images/frames/boss-1458-titanium-champagne-gold-detail.webp',
     alt: 'Koleksi frame titanium Boss',
   },
   {
-    title: 'LEVI’S',
+    category: 'KASUAL HARIAN',
+    title: 'Levi’s',
     href: '/kacamata?brand=Levi%27s',
     image: '/images/frames/levis-lv5016-heritage-round-antique-bronze-detail.webp',
     alt: 'Koleksi frame kasual Levi’s',
@@ -64,19 +67,22 @@ const brandTiles: readonly BrandTile[] = [
 ];
 ---
 
-<!-- Brand Populer: Exact 4x2 Desktop / 2x4 Mobile 1:1 Photo Tile Grid -->
+<!-- Merek & Seri Pilihan: Clean Bottom-Left Editorial Framing (Distinct from Centered Divider Clone) -->
 <section
   id="brands"
   aria-labelledby="popular-brands-heading"
   class="w-full bg-pure py-12 md:py-16"
 >
-  <div class="mx-auto max-w-[1040px] px-4 md:px-6">
-    <h2
-      id="popular-brands-heading"
-      class="ow-section-title text-center text-[24px] md:text-[32px]"
-    >
-      Brand populer
-    </h2>
+  <div class="mx-auto max-w-[1060px] px-4 md:px-6">
+    <div class="text-center">
+      <p class="spec-index">04 / MEREK &amp; SERI RESMI</p>
+      <h2
+        id="popular-brands-heading"
+        class="ow-section-title mt-2 text-[24px] md:text-[32px]"
+      >
+        Merek Pilihan di Gerai
+      </h2>
+    </div>
 
     <div class="mt-8 grid grid-cols-2 gap-3 md:mt-10 md:grid-cols-4 md:gap-4">
       {
@@ -88,28 +94,23 @@ const brandTiles: readonly BrandTile[] = [
             <img
               src={tile.image}
               alt={tile.alt}
-              width="250"
-              height="250"
+              width="260"
+              height="260"
               loading="lazy"
               decoding="async"
               class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <div
               aria-hidden="true"
-              class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"
+              class="absolute inset-0 bg-gradient-to-t from-black/78 via-black/15 to-transparent"
             />
-            <div class="absolute inset-x-3 bottom-3.5 flex items-center justify-center gap-2 text-center text-white">
-              {tile.prefix && (
-                <>
-                  <span class="text-[9px] font-bold tracking-[0.14em] text-white/90 uppercase">
-                    {tile.prefix}
-                  </span>
-                  <span aria-hidden="true" class="h-3.5 w-px bg-white/75" />
-                </>
-              )}
-              <span class="text-[14px] font-bold tracking-[0.16em] uppercase sm:text-[16px]">
+            <div class="absolute inset-x-3.5 bottom-3.5 text-left text-white">
+              <p class="text-[9.5px] font-semibold tracking-[0.14em] text-white/75 uppercase">
+                {tile.category}
+              </p>
+              <p class="mt-0.5 text-[15px] font-semibold tracking-[0.01em] sm:text-[17px]">
                 {tile.title}
-              </span>
+              </p>
             </div>
           </a>
         ))
@@ -118,7 +119,7 @@ const brandTiles: readonly BrandTile[] = [
 
     <div class="mt-9 flex justify-center md:mt-11">
       <a href="/merek" class="ow-btn-rect">
-        VIEW MORE
+        Lihat Direktori Merek →
       </a>
     </div>
   </div>

@@ -14,40 +14,46 @@ const whatsappConsultUrl = buildGeneralConsultUrl();
 
 const desktopNavLinks = [
   { id: 'kacamata', label: 'Kacamata', href: '/kacamata', hasMenu: true },
-  { id: 'sunglasses', label: 'Kacamata hitam', href: '/kacamata-hitam', hasMenu: false },
-  { id: 'lensa', label: 'Lensa', href: '/lensa-dan-layanan', hasMenu: true },
+  { id: 'sunglasses', label: 'Sunglasses', href: '/kacamata-hitam', hasMenu: false },
+  { id: 'lensa', label: 'Paket Lensa', href: '/lensa-dan-layanan', hasMenu: true },
   { id: 'layanan', label: 'Layanan', href: '/softlens', hasMenu: true },
-  { id: 'toko', label: 'Pencarian toko', href: '/lokasi', hasMenu: true },
+  { id: 'toko', label: 'Lokasi Cabang', href: '/lokasi', hasMenu: true },
 ] as const;
 
 const mobileBrandCards = [
   {
-    title: 'ASTRA | ESSENTIAL',
+    title: 'Astra Essential',
+    subtitle: 'Mulai Rp250rb',
     href: '/kacamata?price=under-500',
     image: '/images/frames/moscot-lemtosh-optical-tortoise-front.webp',
   },
   {
-    title: 'ASTRA | AIR RINGAN',
+    title: 'Seri Ringan ≤ 15g',
+    subtitle: 'Ultem & Titanium',
     href: '/kacamata?fit=lightweight',
     image: '/images/frames/new-balance-nb09284-ultralight-matte-charcoal-front.webp',
   },
   {
-    title: 'RAY-BAN',
+    title: 'Ray-Ban',
+    subtitle: 'Browline & Klasik',
     href: '/kacamata?brand=Ray-Ban',
     image: '/images/frames/rayban-rx5154-clubmaster-black-gold-front.webp',
   },
   {
-    title: 'MOSCOT',
+    title: 'Moscot',
+    subtitle: 'Italian Acetate',
     href: '/kacamata?brand=Moscot',
     image: '/images/frames/moscot-lemtosh-optical-black-front.webp',
   },
   {
-    title: 'BOSS TITANIUM',
+    title: 'Boss Titanium',
+    subtitle: 'Ramping & Kokoh',
     href: '/kacamata?brand=Boss',
     image: '/images/frames/boss-1458-titanium-champagne-gold-front.webp',
   },
   {
-    title: 'SUNGLASSES',
+    title: 'Sunglasses UV400',
+    subtitle: 'Polarized',
     href: '/kacamata-hitam',
     image: '/images/frames/oakley-oo9102-holbrook-sun-matte-black-prizm-front.webp',
   },
@@ -63,22 +69,34 @@ function isActive(prefix: string): boolean {
 <header
   id="site-navbar"
   data-scrolled="false"
-  class="sticky top-0 z-50 w-full border-b border-border-subtle bg-pure pt-[env(safe-area-inset-top)] transition-shadow duration-200 data-[scrolled=true]:shadow-[0_2px_12px_rgba(0,0,0,0.06)]"
+  class="sticky top-0 z-50 w-full border-b border-border-subtle bg-pure pt-[env(safe-area-inset-top)] transition-shadow duration-200 data-[scrolled=true]:shadow-[0_2px_12px_rgba(20,20,19,0.06)]"
 >
-  <div class="mx-auto flex h-[66px] max-w-[1440px] items-center justify-between px-4 md:h-[75px] md:px-8 lg:px-10">
-    <!-- Left: Bold Monochrome Wide-Tracked Wordmark (Left-aligned on BOTH Mobile & Desktop) -->
+  <div class="mx-auto flex h-[66px] max-w-[1440px] items-center justify-between px-4 md:h-[74px] md:px-8 lg:px-10">
+    <!-- Left: Bespoke Twin-Lens Monogram + Wordmark -->
     <a
       href="/"
-      class="inline-flex min-h-[44px] shrink-0 items-center text-primary transition-opacity hover:opacity-75"
+      class="inline-flex min-h-[44px] shrink-0 items-center gap-2 text-primary transition-opacity hover:opacity-75"
       aria-label={`${storeConfig.brandName} — Beranda`}
     >
-      <span class="whitespace-nowrap font-sans text-[17px] font-extrabold tracking-[0.18em] text-primary uppercase md:text-[21px] md:tracking-[0.22em]">
+      <svg
+        width="24"
+        height="13"
+        viewBox="0 0 28 15"
+        fill="none"
+        aria-hidden="true"
+        class="shrink-0 text-accent-primary"
+      >
+        <rect x="1.5" y="2.2" width="10" height="10" rx="5" stroke="currentColor" stroke-width="2" />
+        <rect x="16.5" y="2.2" width="10" height="10" rx="5" stroke="currentColor" stroke-width="2" />
+        <path d="M11.5 6.8H16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <span class="whitespace-nowrap font-sans text-[15.5px] font-bold tracking-[0.16em] text-primary uppercase md:text-[18px] md:tracking-[0.2em]">
         {storeConfig.brandName}
       </span>
     </a>
 
-    <!-- Desktop Center: 5 Core Categories -->
-    <nav aria-label="Navigasi utama" class="hidden h-full md:flex md:items-center md:gap-7 lg:gap-9">
+    <!-- Desktop Center: 5 Core Categories with Deep Forest Active Underline -->
+    <nav aria-label="Navigasi utama" class="hidden h-full md:flex md:items-center md:gap-7 lg:gap-8">
       {
         desktopNavLinks.map((item) =>
           item.hasMenu ? (
@@ -89,9 +107,9 @@ function isActive(prefix: string): boolean {
                 aria-expanded="false"
                 aria-controls={`mega-menu-${item.id}`}
                 class:list={[
-                  'inline-flex h-full items-center border-b-2 text-[13.5px] font-bold tracking-[0.01em] transition-colors hover:text-secondary',
+                  'inline-flex h-full items-center border-b-2 text-[13.5px] font-semibold tracking-[0.01em] transition-colors hover:text-accent-primary',
                   isActive(item.href) || (item.id === 'kacamata' && isActive('/koleksi'))
-                    ? 'border-primary text-primary'
+                    ? 'border-accent-primary text-accent-primary'
                     : 'border-transparent text-primary',
                 ]}
               >
@@ -102,9 +120,9 @@ function isActive(prefix: string): boolean {
             <a
               href={item.href}
               class:list={[
-                'inline-flex h-full items-center border-b-2 text-[13.5px] font-bold tracking-[0.01em] transition-colors hover:text-secondary',
+                'inline-flex h-full items-center border-b-2 text-[13.5px] font-semibold tracking-[0.01em] transition-colors hover:text-accent-primary',
                 isActive(item.href)
-                  ? 'border-primary text-primary'
+                  ? 'border-accent-primary text-accent-primary'
                   : 'border-transparent text-primary',
               ]}
             >
@@ -115,12 +133,12 @@ function isActive(prefix: string): boolean {
       }
     </nav>
 
-    <!-- Desktop Right: Signature Rounded Outline CTA (180x43px) + Clean Utility Icons -->
-    <div class="hidden shrink-0 items-center gap-4 md:flex">
+    <!-- Desktop Right: Signature Deep Forest Booking Button + Utility Icons -->
+    <div class="hidden shrink-0 items-center gap-3.5 md:flex">
       <button
         type="button"
         data-open-booking
-        class="inline-flex h-[43px] min-w-[168px] cursor-pointer items-center justify-center rounded-[6px] border border-border-mid bg-pure px-5 text-[13px] font-bold text-ink-dark transition-colors hover:border-primary hover:bg-primary hover:text-white"
+        class="inline-flex h-[42px] cursor-pointer items-center justify-center rounded-[3px] bg-accent-primary px-5 text-[12.5px] font-semibold tracking-[0.02em] text-white transition-colors hover:bg-accent-hover"
       >
         Booking Cek Mata
       </button>
@@ -128,9 +146,9 @@ function isActive(prefix: string): boolean {
       <a
         href="/lokasi"
         aria-label={`Lokasi ${storeBranches.length} Cabang ${storeConfig.brandName}`}
-        class="inline-flex h-10 w-10 items-center justify-center text-primary transition-opacity hover:opacity-65"
+        class="inline-flex h-10 w-10 items-center justify-center text-primary transition-colors hover:text-accent-primary"
       >
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
           <circle cx="12" cy="10" r="3" />
         </svg>
@@ -140,40 +158,29 @@ function isActive(prefix: string): boolean {
         type="button"
         data-open-tryon
         aria-label="Buka Daftar Coba Frame"
-        class="relative inline-flex h-10 w-10 cursor-pointer items-center justify-center text-primary transition-opacity hover:opacity-65"
+        class="relative inline-flex h-10 w-10 cursor-pointer items-center justify-center text-primary transition-colors hover:text-accent-primary"
       >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
         </svg>
         <span
           data-tryon-count-badge
-          class="price-tabular absolute top-0.5 right-0 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-ink-dark px-1 text-[10px] font-bold text-white"
+          class="price-tabular absolute top-0.5 right-0 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent-primary px-1 text-[10px] font-bold text-white"
         >
           0
         </span>
       </button>
     </div>
 
-    <!-- Mobile Right: Clean Utility Icons + 3-Line Thin Hamburger (No Sub-Bar Underneath!) -->
+    <!-- Mobile Right: Clean Utility Icons + 2-Line Asymmetric Architectural Hamburger -->
     <div class="flex shrink-0 items-center gap-0.5 md:hidden">
-      <a
-        href="/lokasi"
-        aria-label="Lokasi Cabang"
-        class="inline-flex h-11 w-10 items-center justify-center text-primary transition-opacity active:opacity-50"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-          <circle cx="12" cy="10" r="3" />
-        </svg>
-      </a>
-
       <button
         type="button"
         data-open-booking
         aria-label="Booking Cek Mata Gratis"
         class="inline-flex h-11 w-10 cursor-pointer items-center justify-center text-primary transition-opacity active:opacity-50"
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="4" width="18" height="18" rx="2" />
           <line x1="16" y1="2" x2="16" y2="6" />
           <line x1="8" y1="2" x2="8" y2="6" />
@@ -187,12 +194,12 @@ function isActive(prefix: string): boolean {
         aria-label="Daftar Coba Frame"
         class="relative inline-flex h-11 w-10 cursor-pointer items-center justify-center text-primary transition-opacity active:opacity-50"
       >
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
         </svg>
         <span
           data-tryon-count-badge
-          class="price-tabular absolute top-1.5 right-0.5 inline-flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-ink-dark px-1 text-[10px] font-bold text-white"
+          class="price-tabular absolute top-1.5 right-0.5 inline-flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-accent-primary px-1 text-[10px] font-bold text-white"
         >
           0
         </span>
@@ -206,13 +213,12 @@ function isActive(prefix: string): boolean {
         aria-controls="mobile-nav-drawer"
         class="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-primary transition-opacity active:opacity-50"
       >
-        <!-- Exact 3-line thin hamburger morphing to thin X -->
-        <svg data-menu-icon-open width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
+        <svg data-menu-icon-open width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <line x1="3.5" y1="7" x2="20.5" y2="7" />
+          <line x1="3.5" y1="12" x2="20.5" y2="12" />
+          <line x1="8.5" y1="17" x2="20.5" y2="17" />
         </svg>
-        <svg data-menu-icon-close width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" aria-hidden="true" class="hidden">
+        <svg data-menu-icon-close width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" class="hidden">
           <line x1="5" y1="5" x2="19" y2="19" />
           <line x1="19" y1="5" x2="5" y2="19" />
         </svg>
@@ -225,30 +231,30 @@ function isActive(prefix: string): boolean {
     id="mega-menu-kacamata"
     data-mega-panel="kacamata"
     hidden
-    class="absolute inset-x-0 top-full z-50 border-b border-border-subtle bg-pure shadow-[0_16px_40px_rgba(0,0,0,0.08)]"
+    class="absolute inset-x-0 top-full z-50 border-b border-border-subtle bg-pure shadow-[0_16px_40px_rgba(20,20,19,0.08)]"
   >
     <div class="mx-auto grid max-w-[1200px] grid-cols-12 gap-8 px-8 py-8">
       <div class="col-span-3 space-y-2 border-r border-border-subtle pr-6">
-        <p class="text-xs font-bold text-primary">Mencari Kacamata</p>
-        <ul class="space-y-2 pt-1 text-[13px] text-secondary">
-          <li><a href="/kacamata" data-mega-close class="font-semibold text-primary hover:underline">Daftar semua produk</a></li>
-          <li><a href="/kacamata?shape=kotak" data-mega-close class="hover:text-primary">Kotak &amp; Browline</a></li>
-          <li><a href="/kacamata?shape=bulat" data-mega-close class="hover:text-primary">Bundar &amp; Boston</a></li>
-          <li><a href="/kacamata?shape=aviator" data-mega-close class="hover:text-primary">Aviator &amp; Titanium</a></li>
-          <li><a href="/kacamata?fit=lightweight" data-mega-close class="hover:text-primary">Seri Ringan ≤ 15g</a></li>
-          <li><a href="/merek" data-mega-close class="hover:text-primary">Mencari Merek Resmi</a></li>
+        <p class="spec-index">Kategori Frame</p>
+        <ul class="space-y-2 pt-1.5 text-[13px] text-secondary">
+          <li><a href="/kacamata" data-mega-close class="font-semibold text-primary hover:text-accent-primary">Semua Kacamata Optik</a></li>
+          <li><a href="/kacamata?shape=kotak" data-mega-close class="hover:text-accent-primary">Kotak &amp; Browline</a></li>
+          <li><a href="/kacamata?shape=bulat" data-mega-close class="hover:text-accent-primary">Bundar &amp; Boston</a></li>
+          <li><a href="/kacamata?shape=aviator" data-mega-close class="hover:text-accent-primary">Aviator &amp; Titanium</a></li>
+          <li><a href="/kacamata?fit=lightweight" data-mega-close class="hover:text-accent-primary">Seri Ringan ≤ 15g</a></li>
+          <li><a href="/merek" data-mega-close class="hover:text-accent-primary">Direktori Merek Resmi</a></li>
         </ul>
       </div>
 
       <div class="col-span-6 border-r border-border-subtle pr-6">
-        <p class="text-xs font-bold text-primary">Pilihan Populer</p>
+        <p class="spec-index">Pilihan Terpopuler</p>
         <div class="mt-3 grid grid-cols-2 gap-3">
           {
             featuredOptical.map((frame) => (
               <a
                 href={`/koleksi/${frame.slug}`}
                 data-mega-close
-                class="group flex items-center gap-3 border border-border-subtle bg-surface p-2.5 transition-colors hover:border-primary"
+                class="group flex items-center gap-3 border border-border-subtle bg-surface p-2.5 transition-colors hover:border-accent-primary"
               >
                 <div class="h-14 w-20 shrink-0 overflow-hidden bg-pure p-1">
                   <img
@@ -264,6 +270,7 @@ function isActive(prefix: string): boolean {
                 <div class="min-w-0">
                   <p class="truncate text-xs font-bold text-primary">{frame.brand}</p>
                   <p class="truncate text-[11px] text-secondary">{frame.modelName}</p>
+                  <p class="price-tabular mt-0.5 text-[10.5px] text-muted">{frame.dimensions.weightGrams}g</p>
                 </div>
               </a>
             ))
@@ -273,43 +280,44 @@ function isActive(prefix: string): boolean {
 
       <div class="col-span-3 flex flex-col justify-between bg-surface p-5">
         <div>
-          <p class="text-xs font-bold text-primary">Gratis Lensa Standar CRMC</p>
+          <p class="spec-index">Transparan</p>
+          <p class="mt-1.5 text-sm font-semibold text-primary">Gratis Lensa Standar CRMC</p>
           <p class="mt-2 text-xs leading-relaxed text-secondary">
-            Setiap pembelian frame mulai Rp250.000 sudah termasuk lensa CRMC Rp 0 dan pemeriksaan mata gratis.
+            Frame mulai Rp250.000 sudah termasuk lensa CRMC Rp 0 dan pemeriksaan mata gratis.
           </p>
         </div>
         <button
           type="button"
           data-open-style-finder
           data-mega-close
-          class="mt-4 w-full cursor-pointer border border-border-mid bg-pure px-4 py-2.5 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
+          class="mt-4 w-full cursor-pointer rounded-[2px] border border-primary bg-pure px-4 py-2.5 text-xs font-semibold text-primary transition-colors hover:border-accent-primary hover:bg-accent-primary hover:text-white"
         >
-          Quiz Bentuk Wajah
+          Quiz Bentuk Wajah →
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Desktop Mega Menu 2: Lensa -->
+  <!-- Desktop Mega Menu 2: Paket Lensa -->
   <div
     id="mega-menu-lensa"
     data-mega-panel="lensa"
     hidden
-    class="absolute inset-x-0 top-full z-50 border-b border-border-subtle bg-pure shadow-[0_16px_40px_rgba(0,0,0,0.08)]"
+    class="absolute inset-x-0 top-full z-50 border-b border-border-subtle bg-pure shadow-[0_16px_40px_rgba(20,20,19,0.08)]"
   >
     <div class="mx-auto grid max-w-[1200px] grid-cols-12 gap-8 px-8 py-8">
       <div class="col-span-8 border-r border-border-subtle pr-8">
-        <p class="text-xs font-bold text-primary">Daftar Paket Lensa (CRMC Standar Rp 0)</p>
+        <p class="spec-index">Pilihan Paket Lensa</p>
         <div class="mt-3 grid grid-cols-2 gap-3">
           {
             upgradeLensPackages.slice(0, 4).map((pkg) => (
               <a
                 href="/lensa-dan-layanan#perbandingan-lensa"
                 data-mega-close
-                class="flex items-center justify-between gap-3 border border-border-subtle px-4 py-3 transition-colors hover:border-primary"
+                class="flex items-center justify-between gap-3 border border-border-subtle px-4 py-3 transition-colors hover:border-accent-primary"
               >
                 <span class="truncate text-xs font-semibold text-primary">{pkg.name.replace('Upgrade ', '')}</span>
-                <span class="price-tabular shrink-0 text-xs font-bold text-ow-red">
+                <span class="price-tabular shrink-0 text-xs font-bold text-accent-primary">
                   {pkg.addonPrice === 0 ? 'Rp 0' : formatAddonRupiah(pkg.addonPrice)}
                 </span>
               </a>
@@ -318,11 +326,11 @@ function isActive(prefix: string): boolean {
         </div>
       </div>
       <div class="col-span-4 space-y-2.5 text-[13px] text-secondary">
-        <p class="text-xs font-bold text-primary">Panduan &amp; Simulasi</p>
-        <a href="/lensa-dan-layanan#simulasi-lensa" data-mega-close class="block hover:text-primary">Simulasi Ketipisan &amp; Lapisan Lensa</a>
-        <a href="/lensa-dan-layanan#ganti-lensa" data-mega-close class="block hover:text-primary">Layanan Penggantian Lensa Frame Lama</a>
-        <a href="/lensa-dan-layanan#panduan-resep" data-mega-close class="block hover:text-primary">Cara Membaca Resep Mata</a>
-        <a href="/lensa-dan-layanan#faq-lensa" data-mega-close class="block hover:text-primary">FAQ Seputar Lensa</a>
+        <p class="spec-index">Alat Bantu &amp; Layanan</p>
+        <a href="/lensa-dan-layanan#simulasi-lensa" data-mega-close class="block pt-1 hover:text-accent-primary">Simulasi Ketipisan &amp; Lapisan Lensa</a>
+        <a href="/lensa-dan-layanan#ganti-lensa" data-mega-close class="block hover:text-accent-primary">Ganti Lensa Frame Lama</a>
+        <a href="/lensa-dan-layanan#panduan-resep" data-mega-close class="block hover:text-accent-primary">Cara Membaca Resep Mata</a>
+        <a href="/lensa-dan-layanan#faq-lensa" data-mega-close class="block hover:text-accent-primary">Tanya Jawab Seputar Lensa</a>
       </div>
     </div>
   </div>
@@ -332,24 +340,25 @@ function isActive(prefix: string): boolean {
     id="mega-menu-layanan"
     data-mega-panel="layanan"
     hidden
-    class="absolute inset-x-0 top-full z-50 border-b border-border-subtle bg-pure shadow-[0_16px_40px_rgba(0,0,0,0.08)]"
+    class="absolute inset-x-0 top-full z-50 border-b border-border-subtle bg-pure shadow-[0_16px_40px_rgba(20,20,19,0.08)]"
   >
     <div class="mx-auto grid max-w-[1200px] grid-cols-12 gap-8 px-8 py-8">
       <div class="col-span-4 space-y-2 border-r border-border-subtle pr-6 text-[13px] text-secondary">
-        <p class="text-xs font-bold text-primary">Layanan Gerai</p>
-        <a href="/softlens" data-mega-close class="block hover:text-primary">Softlens &amp; Cairan</a>
-        <a href="/lensa-dan-layanan#ganti-lensa" data-mega-close class="block hover:text-primary">Ganti Lensa Frame Lama</a>
-        <a href="/lensa-dan-layanan#asuransi-reimburse" data-mega-close class="block hover:text-primary">Reimburse Asuransi &amp; Kantor</a>
-        <a href="/panduan" data-mega-close class="block hover:text-primary">Panduan &amp; Artikel Optik</a>
+        <p class="spec-index">Layanan Gerai</p>
+        <a href="/softlens" data-mega-close class="block pt-1 hover:text-accent-primary">Softlens &amp; Cairan</a>
+        <a href="/lensa-dan-layanan#ganti-lensa" data-mega-close class="block hover:text-accent-primary">Ganti Lensa Frame Lama</a>
+        <a href="/lensa-dan-layanan#asuransi-reimburse" data-mega-close class="block hover:text-accent-primary">Reimburse Asuransi &amp; Kantor</a>
+        <a href="/panduan" data-mega-close class="block hover:text-accent-primary">Panduan &amp; Artikel Optik</a>
       </div>
       <div class="col-span-4 space-y-2 border-r border-border-subtle pr-6 text-[13px] text-secondary">
-        <p class="text-xs font-bold text-primary">Tentang {storeConfig.brandName}</p>
-        <a href="/tentang-kami" data-mega-close class="block hover:text-primary">Profil &amp; Standar Pemeriksaan</a>
-        <a href="/merek" data-mega-close class="block hover:text-primary">Direktori Merek Resmi</a>
-        <a href="/lensa-dan-layanan#faq-lensa" data-mega-close class="block hover:text-primary">Garansi Adaptasi 14 Hari</a>
+        <p class="spec-index">Tentang {storeConfig.brandName}</p>
+        <a href="/tentang-kami" data-mega-close class="block pt-1 hover:text-accent-primary">Profil &amp; Standar Pemeriksaan</a>
+        <a href="/merek" data-mega-close class="block hover:text-accent-primary">Direktori Merek Resmi</a>
+        <a href="/lensa-dan-layanan#faq-lensa" data-mega-close class="block hover:text-accent-primary">Garansi Adaptasi 14 Hari</a>
       </div>
       <div class="col-span-4 bg-surface p-5">
-        <p class="text-xs font-bold text-primary">Cek Mata &amp; Servis Gratis</p>
+        <p class="spec-index">Purna Jual</p>
+        <p class="mt-1.5 text-sm font-semibold text-primary">Cek Mata &amp; Servis Gratis</p>
         <p class="mt-2 text-xs leading-relaxed text-secondary">
           Pemeriksaan refraksi, cuci ultrasonik, penggantian nosepad, dan stel gagang gratis di seluruh cabang.
         </p>
@@ -357,7 +366,7 @@ function isActive(prefix: string): boolean {
           type="button"
           data-open-booking
           data-mega-close
-          class="mt-4 w-full cursor-pointer border border-border-mid bg-pure px-4 py-2.5 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
+          class="mt-4 w-full cursor-pointer rounded-[2px] bg-accent-primary px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
         >
           Booking Cek Mata Gratis
         </button>
@@ -365,20 +374,20 @@ function isActive(prefix: string): boolean {
     </div>
   </div>
 
-  <!-- Desktop Mega Menu 4: Pencarian Toko -->
+  <!-- Desktop Mega Menu 4: Lokasi Cabang -->
   <div
     id="mega-menu-toko"
     data-mega-panel="toko"
     hidden
-    class="absolute inset-x-0 top-full z-50 border-b border-border-subtle bg-pure shadow-[0_16px_40px_rgba(0,0,0,0.08)]"
+    class="absolute inset-x-0 top-full z-50 border-b border-border-subtle bg-pure shadow-[0_16px_40px_rgba(20,20,19,0.08)]"
   >
     <div class="mx-auto max-w-[1200px] px-8 py-8">
       <div class="flex items-center justify-between border-b border-border-subtle pb-4">
-        <p class="text-xs font-bold text-primary">
-          Jaringan {storeBranches.length} Cabang {storeConfig.brandName}
+        <p class="spec-index">
+          {storeBranches.length} Gerai {storeConfig.brandName} Jabodetabek
         </p>
-        <a href="/lokasi" data-mega-close class="text-xs font-semibold text-ow-blue hover:underline">
-          Lihat laman daftar toko &gt;
+        <a href="/lokasi" data-mega-close class="text-xs font-semibold text-accent-primary hover:underline">
+          Lihat peta &amp; rute lengkap →
         </a>
       </div>
       <div class="mt-5 grid grid-cols-3 gap-5">
@@ -387,9 +396,9 @@ function isActive(prefix: string): boolean {
             <a
               href={`/lokasi?cabang=${branch.id}`}
               data-mega-close
-              class="border border-border-subtle bg-surface p-4 transition-colors hover:border-primary hover:bg-pure"
+              class="border border-border-subtle bg-surface p-4 transition-colors hover:border-accent-primary hover:bg-pure"
             >
-              <p class="text-[11px] font-semibold text-secondary">{branch.cityArea}</p>
+              <p class="text-[11px] font-semibold text-accent-warm uppercase tracking-[0.1em]">{branch.cityArea}</p>
               <p class="mt-1 text-sm font-bold text-primary">{branch.shortLabel}</p>
               <p class="mt-1 line-clamp-2 text-xs text-secondary">{branch.address}</p>
               <p class="price-tabular mt-2.5 text-xs font-semibold text-primary">
@@ -403,7 +412,7 @@ function isActive(prefix: string): boolean {
   </div>
 </header>
 
-<!-- Exact Right-Aligned 2-Level Slide-Over Mobile Drawer (Below 66px Header + Left Dimmed Strip) -->
+<!-- Bespoke Right-Aligned 2-Level Slide-Over Mobile Drawer (Clean Indonesian Hierarchy) -->
 <div
   id="mobile-nav-drawer"
   role="dialog"
@@ -412,28 +421,30 @@ function isActive(prefix: string): boolean {
   hidden
   class="fixed inset-x-0 top-[calc(66px+env(safe-area-inset-top))] bottom-0 z-[60] hidden md:hidden"
 >
-  <!-- Left ~12% Dimmed Backdrop (Tap to Close) -->
+  <!-- Left Dimmed Strip (Tap to Close) -->
   <div
     data-mobile-backdrop
     class="h-full flex-1 bg-black/45"
     aria-hidden="true"
   ></div>
 
-  <!-- Right-Aligned Pure White Panel (~88%, max 336px) -->
-  <div class="relative h-full w-[88%] max-w-[336px] overflow-hidden bg-pure shadow-[-8px_0_28px_rgba(0,0,0,0.16)]">
+  <!-- Right-Aligned Panel (~88%, max 336px) -->
+  <div class="relative h-full w-[88%] max-w-[336px] overflow-hidden bg-pure shadow-[-8px_0_28px_rgba(20,20,19,0.16)]">
     <!-- LEVEL 1 PANEL -->
     <div
       data-drawer-panel="root"
       class="flex h-full flex-col overflow-y-auto overscroll-contain px-6 pt-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))]"
     >
-      <nav aria-label="Menu utama mobile" class="space-y-1">
+      <p class="spec-index mb-2">Navigasi</p>
+
+      <nav aria-label="Menu utama mobile" class="space-y-0.5">
         <button
           type="button"
           data-drawer-open="kacamata"
-          class="flex min-h-[48px] w-full cursor-pointer items-center justify-between text-left text-[15px] font-bold text-primary"
+          class="flex min-h-[48px] w-full cursor-pointer items-center justify-between text-left text-[15px] font-semibold text-primary"
         >
-          <span>Kacamata</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <span>Kacamata Optik</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-muted">
             <polyline points="9 18 15 12 9 6" />
           </svg>
         </button>
@@ -441,10 +452,10 @@ function isActive(prefix: string): boolean {
         <a
           href="/kacamata-hitam"
           data-mobile-nav-link
-          class="flex min-h-[48px] w-full items-center justify-between text-[15px] font-bold text-primary"
+          class="flex min-h-[48px] w-full items-center justify-between text-[15px] font-semibold text-primary"
         >
-          <span>Kacamata hitam</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <span>Sunglasses Polarized</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-muted">
             <polyline points="9 18 15 12 9 6" />
           </svg>
         </a>
@@ -452,10 +463,10 @@ function isActive(prefix: string): boolean {
         <button
           type="button"
           data-drawer-open="lensa"
-          class="flex min-h-[48px] w-full cursor-pointer items-center justify-between text-left text-[15px] font-bold text-primary"
+          class="flex min-h-[48px] w-full cursor-pointer items-center justify-between text-left text-[15px] font-semibold text-primary"
         >
-          <span>Lensa</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <span>Paket Lensa</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-muted">
             <polyline points="9 18 15 12 9 6" />
           </svg>
         </button>
@@ -463,47 +474,54 @@ function isActive(prefix: string): boolean {
         <a
           href="/kacamata"
           data-mobile-nav-link
-          class="flex min-h-[46px] w-full items-center text-[15px] font-bold text-primary"
+          class="flex min-h-[46px] w-full items-center text-[15px] font-semibold text-primary"
         >
-          Daftar semua produk
+          Semua Koleksi Frame
         </a>
 
         <button
           type="button"
           data-drawer-open="layanan"
-          class="flex min-h-[48px] w-full cursor-pointer items-center justify-between text-left text-[15px] font-bold text-primary"
+          class="flex min-h-[48px] w-full cursor-pointer items-center justify-between text-left text-[15px] font-semibold text-primary"
         >
-          <span>Layanan</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <span>Layanan &amp; Softlens</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-muted">
             <polyline points="9 18 15 12 9 6" />
           </svg>
         </button>
       </nav>
 
-      <!-- Divider + Mencari Toko (Pin Icon) -->
+      <!-- Divider + Lokasi Cabang -->
       <div class="my-4 border-t border-border-subtle pt-4">
         <a
           href="/lokasi"
           data-mobile-nav-link
-          class="flex min-h-[46px] items-center gap-3 text-[15px] font-bold text-primary"
+          class="flex min-h-[48px] items-start gap-3 py-1 text-primary"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="mt-0.5 shrink-0 text-accent-primary">
             <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
             <circle cx="12" cy="10" r="3" />
           </svg>
-          <span>Mencari Toko ({storeBranches.length})</span>
+          <div>
+            <span class="block text-[14.5px] font-semibold leading-tight text-primary">
+              Lokasi {storeBranches.length} Cabang
+            </span>
+            <span class="mt-0.5 block text-[11.5px] text-secondary">
+              {storeBranches.map((b) => b.shortLabel).join(' · ')}
+            </span>
+          </div>
         </a>
       </div>
 
-      <!-- Divider + Info & Support -->
-      <div class="border-t border-border-subtle pt-4 space-y-1">
+      <!-- Divider + Info & Booking -->
+      <div class="space-y-0.5 border-t border-border-subtle pt-4">
         <button
           type="button"
           data-drawer-open="tentang"
-          class="flex min-h-[46px] w-full cursor-pointer items-center justify-between text-left text-[14.5px] font-bold text-primary"
+          class="flex min-h-[44px] w-full cursor-pointer items-center justify-between text-left text-[14px] font-medium text-primary"
         >
           <span>Tentang {storeConfig.brandName}</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-muted">
             <polyline points="9 18 15 12 9 6" />
           </svg>
         </button>
@@ -511,62 +529,45 @@ function isActive(prefix: string): boolean {
         <a
           href="/lensa-dan-layanan#faq-lensa"
           data-mobile-nav-link
-          class="flex min-h-[44px] items-center text-[14.5px] font-bold text-primary"
+          class="flex min-h-[44px] items-center text-[14px] font-medium text-primary"
         >
-          FAQ
+          Tanya Jawab (FAQ)
         </a>
 
         <button
           type="button"
           data-open-booking
-          class="flex min-h-[44px] w-full cursor-pointer items-center text-left text-[14.5px] font-bold text-primary"
+          class="mt-2 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-[3px] bg-accent-primary px-4 text-[13px] font-semibold text-white transition-colors hover:bg-accent-hover"
         >
-          Booking Cek Mata
+          Booking Cek Mata Gratis
         </button>
       </div>
 
-      <!-- Divider + Contact Us Phone Block -->
-      <div class="mt-4 border-t border-border-subtle pt-5">
-        <p class="text-[12px] font-bold text-primary">Hubungi Kami</p>
+      <!-- Divider + Contact Block -->
+      <div class="mt-5 border-t border-border-subtle pt-4">
+        <p class="spec-index">Hubungi Gerai</p>
         <a
           href={`tel:${storeConfig.displayPhone.replace(/[^0-9+]/g, '')}`}
-          class="price-tabular mt-1 inline-flex min-h-[40px] items-center text-[22px] font-bold tracking-tight text-primary"
+          class="price-tabular mt-1 inline-flex min-h-[38px] items-center text-[20px] font-bold tracking-tight text-primary"
         >
           {storeConfig.displayPhone}
         </a>
+        <p class="text-[11.5px] text-secondary">
+          {storeConfig.openingHours[0]?.days} · {storeConfig.openingHours[0]?.hours}
+        </p>
         <a
           href={whatsappConsultUrl}
           target="_blank"
           rel="noopener noreferrer"
           data-mobile-nav-link
-          class="mt-1 block text-xs font-semibold text-ow-blue underline underline-offset-4"
+          class="mt-2 inline-block text-xs font-semibold text-accent-primary underline underline-offset-4"
         >
           Chat WhatsApp Optometris →
         </a>
       </div>
-
-      <!-- Divider + Indonesia Region Indicator -->
-      <div class="mt-5 border-t border-border-subtle pt-4">
-        <a
-          href="/lokasi"
-          data-mobile-nav-link
-          class="flex min-h-[44px] items-center justify-between text-[14px] font-medium text-primary"
-        >
-          <span class="inline-flex items-center gap-2.5">
-            <span aria-hidden="true" class="inline-flex h-4 w-6 flex-col overflow-hidden border border-border-subtle">
-              <span class="h-1/2 w-full bg-[#CE1126]"></span>
-              <span class="h-1/2 w-full bg-pure"></span>
-            </span>
-            <span>Indonesia · Jabodetabek</span>
-          </span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6" />
-          </svg>
-        </a>
-      </div>
     </div>
 
-    <!-- LEVEL 2 SUB-PANEL: Kacamata (With 2-Col Visual Brand Thumbnails Matching Live Reference) -->
+    <!-- LEVEL 2 SUB-PANEL: Kacamata -->
     <div
       data-drawer-panel="kacamata"
       hidden
@@ -575,38 +576,34 @@ function isActive(prefix: string): boolean {
       <button
         type="button"
         data-drawer-back
-        class="mb-4 flex min-h-[46px] w-full cursor-pointer items-center gap-3 border-b border-border-subtle pb-3 text-left text-[16px] font-bold text-primary"
+        class="mb-4 flex min-h-[46px] w-full cursor-pointer items-center gap-2.5 border-b border-border-subtle pb-3 text-left text-[15px] font-bold text-primary"
       >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="15 18 9 12 15 6" />
         </svg>
-        <span>Kacamata</span>
+        <span>Kacamata Optik</span>
       </button>
 
-      <div class="space-y-1">
-        <a href="/kacamata" data-mobile-nav-link class="flex min-h-[44px] items-center text-[14px] font-bold text-primary">
-          SEMUA KACAMATA
+      <div class="space-y-0.5">
+        <a href="/kacamata" data-mobile-nav-link class="flex min-h-[42px] items-center text-[13.5px] font-semibold text-primary">
+          Semua Kacamata Optik
         </a>
-        <a href="/kacamata?shape=kotak" data-mobile-nav-link class="flex min-h-[44px] items-center text-[14px] font-bold text-primary">
-          KOTAK &amp; BROWLINE
+        <a href="/kacamata?shape=kotak" data-mobile-nav-link class="flex min-h-[42px] items-center text-[13.5px] text-secondary">
+          Kotak &amp; Browline
         </a>
-        <a href="/kacamata?shape=bulat" data-mobile-nav-link class="flex min-h-[44px] items-center text-[14px] font-bold text-primary">
-          BUNDAR &amp; BOSTON
+        <a href="/kacamata?shape=bulat" data-mobile-nav-link class="flex min-h-[42px] items-center text-[13.5px] text-secondary">
+          Bundar &amp; Boston
         </a>
-        <a href="/kacamata?fit=lightweight" data-mobile-nav-link class="flex min-h-[44px] items-center text-[14px] font-bold text-primary">
-          ULTRA-RINGAN ≤ 15G
+        <a href="/kacamata?fit=lightweight" data-mobile-nav-link class="flex min-h-[42px] items-center text-[13.5px] text-secondary">
+          Seri Ultra-Ringan ≤ 15g
         </a>
       </div>
 
-      <p class="mt-5 mb-3 text-[13px] font-bold text-primary">Mencari Merek</p>
+      <p class="spec-index mt-5 mb-3">Pilihan Merek &amp; Seri</p>
       <div class="grid grid-cols-2 gap-3">
         {
           mobileBrandCards.map((card) => (
-            <a
-              href={card.href}
-              data-mobile-nav-link
-              class="block"
-            >
+            <a href={card.href} data-mobile-nav-link class="block">
               <div class="aspect-square overflow-hidden bg-surface p-2">
                 <img
                   src={card.image}
@@ -618,7 +615,8 @@ function isActive(prefix: string): boolean {
                   class="h-full w-full object-contain"
                 />
               </div>
-              <p class="mt-1.5 text-[12px] font-bold leading-snug text-primary">{card.title}</p>
+              <p class="mt-1.5 text-[12px] font-semibold leading-snug text-primary">{card.title}</p>
+              <p class="text-[10.5px] text-muted">{card.subtitle}</p>
             </a>
           ))
         }
@@ -627,9 +625,9 @@ function isActive(prefix: string): boolean {
       <a
         href="/merek"
         data-mobile-nav-link
-        class="mt-5 inline-flex min-h-[44px] items-center text-xs font-bold text-ow-blue underline underline-offset-4"
+        class="mt-5 inline-flex min-h-[44px] items-center text-xs font-semibold text-accent-primary underline underline-offset-4"
       >
-        Lihat semua merek resmi →
+        Lihat direktori merek resmi →
       </a>
     </div>
 
@@ -642,29 +640,29 @@ function isActive(prefix: string): boolean {
       <button
         type="button"
         data-drawer-back
-        class="mb-4 flex min-h-[46px] w-full cursor-pointer items-center gap-3 border-b border-border-subtle pb-3 text-left text-[16px] font-bold text-primary"
+        class="mb-4 flex min-h-[46px] w-full cursor-pointer items-center gap-2.5 border-b border-border-subtle pb-3 text-left text-[15px] font-bold text-primary"
       >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="15 18 9 12 15 6" />
         </svg>
-        <span>Lensa</span>
+        <span>Paket Lensa</span>
       </button>
 
       <div class="space-y-1">
-        <a href="/lensa-dan-layanan" data-mobile-nav-link class="flex min-h-[46px] items-center justify-between text-[14.5px] font-bold text-primary">
+        <a href="/lensa-dan-layanan" data-mobile-nav-link class="flex min-h-[46px] items-center justify-between text-[14px] font-semibold text-primary">
           <span>Lensa Standar CRMC</span>
-          <span class="price-tabular text-xs font-bold text-ow-red">Rp 0</span>
+          <span class="price-tabular text-xs font-bold text-accent-primary">Rp 0</span>
         </a>
-        <a href="/lensa-dan-layanan#perbandingan-lensa" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-semibold text-primary">
+        <a href="/lensa-dan-layanan#perbandingan-lensa" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14px] text-secondary">
           Blueray, Bluechromic &amp; 1.67
         </a>
-        <a href="/lensa-dan-layanan#simulasi-lensa" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-semibold text-primary">
+        <a href="/lensa-dan-layanan#simulasi-lensa" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14px] text-secondary">
           Simulasi Ketipisan Minus
         </a>
-        <a href="/lensa-dan-layanan#ganti-lensa" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-semibold text-primary">
+        <a href="/lensa-dan-layanan#ganti-lensa" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14px] text-secondary">
           Ganti Lensa Frame Lama
         </a>
-        <a href="/lensa-dan-layanan#panduan-resep" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-semibold text-primary">
+        <a href="/lensa-dan-layanan#panduan-resep" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14px] text-secondary">
           Cara Baca Resep Mata
         </a>
       </div>
@@ -679,35 +677,35 @@ function isActive(prefix: string): boolean {
       <button
         type="button"
         data-drawer-back
-        class="mb-4 flex min-h-[46px] w-full cursor-pointer items-center gap-3 border-b border-border-subtle pb-3 text-left text-[16px] font-bold text-primary"
+        class="mb-4 flex min-h-[46px] w-full cursor-pointer items-center gap-2.5 border-b border-border-subtle pb-3 text-left text-[15px] font-bold text-primary"
       >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="15 18 9 12 15 6" />
         </svg>
-        <span>Layanan</span>
+        <span>Layanan &amp; Softlens</span>
       </button>
 
       <div class="space-y-1">
-        <a href="/softlens" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-bold text-primary">
+        <a href="/softlens" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14px] font-semibold text-primary">
           Softlens &amp; Cairan
         </a>
-        <a href="/lensa-dan-layanan#ganti-lensa" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-semibold text-primary">
-          Layanan Penggantian Lensa
+        <a href="/lensa-dan-layanan#ganti-lensa" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14px] text-secondary">
+          Ganti Lensa Frame Lama
         </a>
-        <a href="/lensa-dan-layanan#asuransi-reimburse" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-semibold text-primary">
+        <a href="/lensa-dan-layanan#asuransi-reimburse" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14px] text-secondary">
           Reimburse Asuransi &amp; Kantor
         </a>
         <button
           type="button"
           data-open-style-finder
-          class="flex min-h-[46px] w-full cursor-pointer items-center text-left text-[14.5px] font-semibold text-primary"
+          class="flex min-h-[46px] w-full cursor-pointer items-center text-left text-[14px] text-secondary"
         >
           Quiz Bentuk Wajah
         </button>
         <button
           type="button"
           data-open-booking
-          class="flex min-h-[46px] w-full cursor-pointer items-center text-left text-[14.5px] font-bold text-ow-blue"
+          class="flex min-h-[46px] w-full cursor-pointer items-center text-left text-[14px] font-semibold text-accent-primary"
         >
           Booking Cek Mata Gratis →
         </button>
@@ -723,25 +721,25 @@ function isActive(prefix: string): boolean {
       <button
         type="button"
         data-drawer-back
-        class="mb-4 flex min-h-[46px] w-full cursor-pointer items-center gap-3 border-b border-border-subtle pb-3 text-left text-[16px] font-bold text-primary"
+        class="mb-4 flex min-h-[46px] w-full cursor-pointer items-center gap-2.5 border-b border-border-subtle pb-3 text-left text-[15px] font-bold text-primary"
       >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="15 18 9 12 15 6" />
         </svg>
         <span>Tentang {storeConfig.brandName}</span>
       </button>
 
       <div class="space-y-1">
-        <a href="/tentang-kami" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-bold text-primary">
+        <a href="/tentang-kami" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14px] font-semibold text-primary">
           Profil &amp; Standar Layanan
         </a>
-        <a href="/merek" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-semibold text-primary">
+        <a href="/merek" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14px] text-secondary">
           Direktori Merek Resmi
         </a>
-        <a href="/panduan" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-semibold text-primary">
-          Panduan &amp; Informasi Optik
+        <a href="/panduan" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14px] text-secondary">
+          Panduan &amp; Artikel Optik
         </a>
-        <a href="/lokasi" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-semibold text-primary">
+        <a href="/lokasi" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14px] text-secondary">
           Daftar {storeBranches.length} Lokasi Cabang
         </a>
       </div>

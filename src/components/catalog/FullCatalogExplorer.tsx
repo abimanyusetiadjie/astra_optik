@@ -159,14 +159,14 @@ export default function FullCatalogExplorer({
       {/* Top Bar: Item Count (Exact "11 buah" Reference) + Desktop Filter/Sort Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
         <div className="flex items-center gap-3">
-          <p className="price-tabular text-[15px] font-medium text-primary">
-            {filtered.length} buah
+          <p className="price-tabular text-[14.5px] font-semibold text-primary">
+            Menampilkan {filtered.length} model
           </p>
           {activeFilterCount > 0 && (
             <button
               type="button"
               onClick={resetAll}
-              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 text-xs font-semibold text-ow-blue hover:underline"
+              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 text-xs font-semibold text-accent-primary hover:underline"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Reset ({activeFilterCount})</span>
@@ -186,10 +186,10 @@ export default function FullCatalogExplorer({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setShapeFilter(opt.key)}
-                    className={`min-h-[38px] cursor-pointer border px-3.5 text-xs font-semibold transition-colors ${
+                    className={`min-h-[38px] cursor-pointer rounded-[2px] border px-3.5 text-xs font-semibold transition-colors ${
                       active
-                        ? 'border-primary bg-primary text-white'
-                        : 'border-border-subtle bg-pure text-secondary hover:border-primary hover:text-primary'
+                        ? 'border-accent-primary bg-accent-primary text-white'
+                        : 'border-border-subtle bg-pure text-secondary hover:border-accent-primary hover:text-primary'
                     }`}
                   >
                     {opt.label}
@@ -203,10 +203,10 @@ export default function FullCatalogExplorer({
             type="button"
             onClick={() => setDesktopFiltersOpen((prev) => !prev)}
             aria-expanded={desktopFiltersOpen}
-            className={`inline-flex h-[38px] cursor-pointer items-center gap-1.5 rounded-[6px] border px-4 text-xs font-bold transition-colors ${
+            className={`inline-flex h-[38px] cursor-pointer items-center gap-1.5 rounded-[3px] border px-4 text-xs font-bold transition-colors ${
               desktopFiltersOpen || activeFilterCount > 0
-                ? 'border-ink-dark bg-ink-dark text-white'
-                : 'border-border-mid bg-pure text-primary hover:border-primary'
+                ? 'border-accent-primary bg-accent-primary text-white'
+                : 'border-border-mid bg-pure text-primary hover:border-accent-primary'
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
@@ -357,10 +357,10 @@ export default function FullCatalogExplorer({
                         : `Simpan ${frame.brand} ${frame.modelName} ke daftar coba`
                     }
                     onClick={() => toggleTryOnSlug(frame.slug)}
-                    className={`absolute right-3.5 bottom-3.5 inline-flex h-[48px] w-[48px] cursor-pointer flex-col items-center justify-center rounded-full border bg-pure shadow-[0_2px_10px_rgba(0,0,0,0.08)] transition-colors ${
+                    className={`absolute right-3.5 bottom-3.5 inline-flex h-[46px] w-[46px] cursor-pointer flex-col items-center justify-center rounded-full border bg-pure shadow-[0_2px_10px_rgba(20,20,19,0.08)] transition-colors ${
                       isSaved
-                        ? 'border-primary text-ow-red'
-                        : 'border-border-subtle text-primary hover:border-primary'
+                        ? 'border-accent-primary text-accent-primary'
+                        : 'border-border-subtle text-primary hover:border-accent-primary'
                     }`}
                   >
                     <Heart
@@ -405,17 +405,22 @@ export default function FullCatalogExplorer({
 
                 {/* Brand -> Model / Size -> Price */}
                 <a href={`/koleksi/${frame.slug}`} className="mt-3 block space-y-1">
-                  <p className="text-[15.5px] font-bold text-primary group-hover:underline underline-offset-4">
-                    {frame.brand}
-                  </p>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <p className="text-[15px] font-bold text-primary group-hover:text-accent-primary">
+                      {frame.brand}
+                    </p>
+                    <span className="price-tabular text-[11px] font-medium text-muted">
+                      {frame.dimensions.weightGrams}g · Size {FIT_SHORT[frame.fit]}
+                    </span>
+                  </div>
                   <p className="text-[12.5px] text-secondary">
-                    {frame.modelName} · {activeVariant?.name} / Size: {FIT_SHORT[frame.fit]}
+                    {frame.modelName} · {activeVariant?.name}
                   </p>
-                  <p className="price-tabular pt-0.5 text-[15px] font-semibold text-primary">
+                  <p className="price-tabular pt-0.5 text-[15px] font-bold text-primary">
                     {formatRupiah(frame.basePrice)}
                   </p>
-                  <p className="text-[11px] text-secondary">
-                    Sudah termasuk lensa standar CRMC Rp 0
+                  <p className="text-[11px] font-medium text-accent-primary">
+                    Termasuk lensa standar CRMC Rp 0
                   </p>
                 </a>
               </article>
@@ -430,16 +435,16 @@ export default function FullCatalogExplorer({
           <button
             type="button"
             onClick={() => setMobileSheet('sort')}
-            className="inline-flex h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-[8px] border border-border-mid bg-pure px-4 text-[13px] font-bold text-primary"
+            className="inline-flex h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-[4px] border border-border-mid bg-pure px-4 text-[13px] font-semibold text-primary"
           >
             <ArrowUpDown className="h-4 w-4" aria-hidden="true" />
-            <span>Atur urutan</span>
+            <span>Urutkan</span>
           </button>
 
           <button
             type="button"
             onClick={() => setMobileSheet('filter')}
-            className="inline-flex h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-[8px] border border-ink-dark bg-ink-dark px-4 text-[13px] font-bold text-white"
+            className="inline-flex h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-[4px] border border-accent-primary bg-accent-primary px-4 text-[13px] font-semibold text-white"
           >
             <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
             <span>Filter{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
@@ -611,9 +616,9 @@ export default function FullCatalogExplorer({
                 <button
                   type="button"
                   onClick={() => setMobileSheet('none')}
-                  className="h-[46px] flex-[2] cursor-pointer rounded-[6px] bg-ink-dark text-xs font-bold text-white"
+                  className="h-[46px] flex-[2] cursor-pointer rounded-[4px] bg-accent-primary text-xs font-bold text-white"
                 >
-                  Tampilkan ({filtered.length} buah)
+                  Tampilkan ({filtered.length} model)
                 </button>
               </div>
             )}

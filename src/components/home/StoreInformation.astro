@@ -3,28 +3,35 @@ import { opticalGuideArticles } from '../../data/guides';
 
 const latestGuides = opticalGuideArticles.slice(0, 3);
 
-function formatOwDate(iso: string): string {
-  return iso.replace(/-/g, '.');
+const MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+function formatShortIdDate(iso: string): string {
+  const parts = iso.split('-');
+  if (parts.length !== 3) return iso;
+  const monthIdx = Number(parts[1]) - 1;
+  return `${Number(parts[2])} ${MONTHS_ID[monthIdx] ?? parts[1]} ${parts[0]}`;
 }
 ---
 
-<!-- Information Section: Left Heading + Link-Blue CTA | Right 3-Col Article Cards -->
+<!-- Panduan & Edukasi Optik -->
 <section
   id="information"
   aria-labelledby="information-heading"
-  class="w-full bg-pure py-12 md:py-16"
+  class="w-full border-t border-border-subtle bg-pure py-14 md:py-18"
 >
-  <div class="mx-auto grid max-w-[1040px] grid-cols-1 gap-8 px-4 md:grid-cols-12 md:gap-8 md:px-6">
-    <div class="flex items-baseline justify-between md:col-span-3 md:block">
-      <h2 id="information-heading" class="ow-section-title text-[24px] md:text-[28px]">
-        Information
-      </h2>
+  <div class="mx-auto grid max-w-[1060px] grid-cols-1 gap-8 px-4 md:grid-cols-12 md:gap-8 md:px-6">
+    <div class="flex items-end justify-between md:col-span-3 md:flex-col md:items-start md:justify-start">
+      <div>
+        <p class="spec-index">05 / EDUKASI OPTIK</p>
+        <h2 id="information-heading" class="ow-section-title mt-2 text-[24px] md:text-[28px]">
+          Panduan &amp; Tips
+        </h2>
+      </div>
       <a
         href="/panduan"
-        class="inline-flex min-h-[40px] items-center gap-1 text-[13px] font-medium text-ow-blue hover:underline md:mt-4"
+        class="inline-flex min-h-[40px] items-center gap-1 text-[13px] font-semibold text-accent-primary hover:underline md:mt-4"
       >
-        <span>Daftar informasi</span>
-        <span aria-hidden="true">&gt;</span>
+        <span>Semua panduan →</span>
       </a>
     </div>
 
@@ -44,9 +51,9 @@ function formatOwDate(iso: string): string {
               />
             </div>
             <p class="price-tabular mt-3 text-[11px] text-muted">
-              {formatOwDate(article.publishedDate)} <span aria-hidden="true" class="mx-1">|</span> {article.category}
+              {formatShortIdDate(article.publishedDate)} <span aria-hidden="true" class="mx-1">·</span> {article.category}
             </p>
-            <h3 class="mt-1.5 line-clamp-2 text-[13.5px] font-medium leading-snug text-primary group-hover:underline underline-offset-4">
+            <h3 class="mt-1.5 line-clamp-2 text-[13.5px] font-semibold leading-snug text-primary group-hover:text-accent-primary">
               {article.title}
             </h3>
           </a>
