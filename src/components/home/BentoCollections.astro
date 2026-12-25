@@ -31,25 +31,22 @@ const rightTiles = [
 ] as const;
 ---
 
-<!-- Layanan & Koleksi Khusus (Asymmetric 1 + 2x2 Bento Grid) -->
+<!-- Berita Terbaru: Exact 1 Large Square + 2x2 Grid Asymmetric Bento Layout -->
 <section
   id="pickup"
   aria-labelledby="bento-heading"
   class="w-full bg-pure py-14 md:py-20"
 >
-  <div class="mx-auto max-w-[1060px] px-4 md:px-6">
-    <div class="text-center">
-      <p class="spec-index">07 / LAYANAN UNGGULAN</p>
-      <h2
-        id="bento-heading"
-        class="ow-section-title mt-2 text-[24px] md:text-[32px]"
-      >
-        Layanan &amp; Koleksi Khusus
-      </h2>
-    </div>
+  <div class="mx-auto max-w-[1040px] px-4 md:px-6">
+    <h2
+      id="bento-heading"
+      class="ow-section-title text-center text-[24px] md:text-[32px]"
+    >
+      Berita Terbaru
+    </h2>
 
     <div class="mt-8 grid grid-cols-1 gap-3 md:mt-10 md:grid-cols-2">
-      <!-- Left: 1 Large 1:1 Hero Tile -->
+      <!-- Left: 1 Large 1:1 Hero Bento Tile -->
       <a
         href="/lensa-dan-layanan#ganti-lensa"
         class="group relative aspect-square overflow-hidden bg-surface"
@@ -65,13 +62,13 @@ const rightTiles = [
         />
         <div
           aria-hidden="true"
-          class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+          class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
         />
         <div class="absolute inset-x-6 bottom-6 text-white">
-          <p class="text-[10.5px] font-bold tracking-[0.18em] text-white/80 uppercase">
+          <p class="text-[11px] font-bold tracking-[0.2em] text-white/85 uppercase">
             GANTI LENSA FRAME LAMA
           </p>
-          <p class="mt-1.5 text-[22px] font-semibold leading-tight sm:text-[26px]">
+          <p class="mt-1.5 text-[22px] font-bold leading-tight sm:text-[26px]">
             Pakai Lagi Frame Kesayangan Anda
           </p>
           <p class="mt-1.5 text-[12.5px] text-white/90">
@@ -99,13 +96,13 @@ const rightTiles = [
               />
               <div
                 aria-hidden="true"
-                class="absolute inset-0 bg-gradient-to-t from-black/78 via-black/15 to-transparent"
+                class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"
               />
-              <div class="absolute inset-x-3.5 bottom-3.5 text-left text-white">
-                <p class="text-[9.5px] font-bold tracking-[0.16em] text-white/75 uppercase">
+              <div class="absolute inset-x-3 bottom-3.5 text-center text-white">
+                <p class="text-[9.5px] font-bold tracking-[0.18em] text-white/85 uppercase">
                   {tile.eyebrow}
                 </p>
-                <p class="mt-0.5 text-[13.5px] font-semibold leading-snug sm:text-[15px]">
+                <p class="mt-0.5 text-[13px] font-bold leading-snug sm:text-[15px]">
                   {tile.title}
                 </p>
               </div>
@@ -117,7 +114,7 @@ const rightTiles = [
 
     <div class="mt-9 flex justify-center md:mt-11">
       <a href="/lensa-dan-layanan" class="ow-btn-rect">
-        Lihat Semua Layanan →
+        VIEW MORE
       </a>
     </div>
   </div>

@@ -7,171 +7,203 @@ const generalWaUrl = buildGeneralConsultUrl();
 ---
 
 <footer class="text-primary">
-  <!-- MOBILE FOOTER (Warm Mineral Accordion + Direct Contact) -->
+  <!-- MOBILE FOOTER (Exact Stacked Accordion + Centered Phone + Rounded FAQ Pill + White Bottom Legal Bar) -->
   <div class="md:hidden">
     <div class="border-t border-border-subtle bg-surface-alt">
       <a
         href="/lokasi"
-        class="flex min-h-[54px] items-center justify-between border-b border-border-subtle px-5 text-[14px] font-semibold text-primary"
+        class="flex min-h-[56px] items-center border-b border-border-subtle px-5 text-[14.5px] font-bold text-primary"
       >
-        <span>Lokasi {storeBranches.length} Cabang</span>
-        <span class="text-xs font-normal text-secondary">Poris · Depok · PGC</span>
+        Mencari Toko ({storeBranches.length} Cabang)
       </a>
 
       <details class="group border-b border-border-subtle">
-        <summary class="flex min-h-[54px] cursor-pointer list-none items-center justify-between px-5 text-[14px] font-semibold text-primary [&::-webkit-details-marker]:hidden">
+        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between px-5 text-[14.5px] font-bold text-primary [&::-webkit-details-marker]:hidden">
           <span>Tentang {storeConfig.brandName}</span>
           <svg
-            width="16"
-            height="16"
+            width="18"
+            height="18"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.6"
+            stroke-width="1.4"
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
-            class="text-muted transition-transform duration-200 group-open:rotate-180"
+            class="transition-transform duration-200 group-open:rotate-180"
           >
-            <polyline points="6 9 12 15 18 9" />
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <polyline points="19 12 12 19 5 12" />
           </svg>
         </summary>
         <ul class="space-y-1 bg-pure px-5 py-3 text-[13.5px] text-secondary">
           <li><a href="/tentang-kami" class="flex min-h-[40px] items-center">Profil &amp; Standar Layanan</a></li>
           <li><a href="/merek" class="flex min-h-[40px] items-center">Direktori Merek Resmi</a></li>
-          <li><a href="/lensa-dan-layanan" class="flex min-h-[40px] items-center">Paket Lensa &amp; Harga</a></li>
+          <li><a href="/lensa-dan-layanan" class="flex min-h-[40px] items-center">Layanan {storeConfig.brandName}</a></li>
           <li><a href="/panduan" class="flex min-h-[40px] items-center">Panduan &amp; Artikel</a></li>
         </ul>
       </details>
 
       <details class="group border-b border-border-subtle">
-        <summary class="flex min-h-[54px] cursor-pointer list-none items-center justify-between px-5 text-[14px] font-semibold text-primary [&::-webkit-details-marker]:hidden">
-          <span>Layanan &amp; Bantuan</span>
+        <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between px-5 text-[14.5px] font-bold text-primary [&::-webkit-details-marker]:hidden">
+          <span>Dukungan</span>
           <svg
-            width="16"
-            height="16"
+            width="18"
+            height="18"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.6"
+            stroke-width="1.4"
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
-            class="text-muted transition-transform duration-200 group-open:rotate-180"
+            class="transition-transform duration-200 group-open:rotate-180"
           >
-            <polyline points="6 9 12 15 18 9" />
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <polyline points="19 12 12 19 5 12" />
           </svg>
         </summary>
         <ul class="space-y-1 bg-pure px-5 py-3 text-[13.5px] text-secondary">
-          <li><a href="/lensa-dan-layanan#ganti-lensa" class="flex min-h-[40px] items-center">Ganti Lensa Frame Lama</a></li>
+          <li><a href="/lensa-dan-layanan#ganti-lensa" class="flex min-h-[40px] items-center">Layanan Penggantian Lensa</a></li>
           <li><a href="/lensa-dan-layanan#asuransi-reimburse" class="flex min-h-[40px] items-center">Reimburse Asuransi &amp; Kantor</a></li>
           <li><a href="/lensa-dan-layanan#panduan-resep" class="flex min-h-[40px] items-center">Cara Baca Resep Mata</a></li>
           <li><a href="/softlens" class="flex min-h-[40px] items-center">Softlens &amp; Cairan</a></li>
         </ul>
       </details>
 
+      <a
+        href="/kacamata"
+        class="flex min-h-[56px] items-center border-b border-border-subtle px-5 text-[14.5px] font-bold text-primary"
+      >
+        Daftar Semua Kacamata
+      </a>
+
       <button
         type="button"
         data-open-booking
-        class="flex min-h-[54px] w-full cursor-pointer items-center justify-between border-b border-border-subtle px-5 text-left text-[14px] font-semibold text-accent-primary"
+        class="flex min-h-[56px] w-full cursor-pointer items-center border-b border-border-subtle px-5 text-left text-[14.5px] font-bold text-primary"
       >
-        <span>Booking Cek Mata Gratis</span>
-        <span aria-hidden="true">→</span>
+        Booking Cek Mata Gratis
       </button>
 
-      <!-- Centered Contact + FAQ -->
+      <!-- Centered Contact + Rounded FAQ Button -->
       <div class="px-5 py-8 text-center">
-        <p class="spec-index">Hubungi Gerai</p>
+        <p class="text-[13px] font-bold text-primary">Hubungi kami</p>
         <a
           href={`tel:${storeConfig.displayPhone.replace(/[^0-9+]/g, '')}`}
-          class="price-tabular mt-1 inline-flex min-h-[44px] items-center text-[22px] font-bold tracking-tight text-primary"
+          class="price-tabular mt-1 inline-flex min-h-[44px] items-center text-[24px] font-extrabold tracking-tight text-primary"
         >
           {storeConfig.displayPhone}
         </a>
-        <p class="text-[11.5px] text-secondary">
-          {storeConfig.openingHours[0]?.days} · {storeConfig.openingHours[0]?.hours}
-        </p>
 
-        <div class="mt-4 flex items-center justify-center gap-2.5">
+        <div class="mt-3">
           <a
             href="/lensa-dan-layanan#faq-lensa"
-            class="inline-flex h-[42px] min-w-[116px] items-center justify-center rounded-[3px] border border-border-mid bg-pure px-4 text-[12.5px] font-semibold text-primary"
+            class="inline-flex h-[46px] w-[224px] items-center justify-center rounded-[8px] border border-border-mid bg-transparent text-[13px] font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
           >
-            Tanya Jawab
+            FAQ
           </a>
+        </div>
+
+        <div class="mt-6 flex items-center justify-center gap-6 text-primary">
           <a
             href={generalWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex h-[42px] min-w-[136px] items-center justify-center rounded-[3px] bg-accent-primary px-4 text-[12.5px] font-semibold text-white"
+            aria-label={`WhatsApp ${storeConfig.brandName}`}
+            class="inline-flex h-10 w-10 items-center justify-center transition-opacity hover:opacity-65"
           >
-            Chat WhatsApp
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+          </a>
+          <a
+            href={storeConfig.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Google Maps ${storeConfig.brandName}`}
+            class="inline-flex h-10 w-10 items-center justify-center transition-opacity hover:opacity-65"
+          >
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
           </a>
         </div>
       </div>
     </div>
 
-    <!-- Bottom White Legal Bar (Clears Floating WA & TOP Buttons) -->
+    <!-- Bottom White Legal Bar (Extra Bottom Space Clears Floating WA & TOP Icons) -->
     <div class="bg-pure px-5 pt-6 pb-[calc(5.25rem+env(safe-area-inset-bottom))] text-center text-[11px] text-muted">
-      <p>© {currentYear} {storeConfig.brandName}. Seluruh hak cipta dilindungi.</p>
-      <p class="mt-1.5 text-secondary">
-        {storeBranches.map((b) => b.shortLabel).join(' · ')}
-      </p>
-      <div class="mt-3 flex items-center justify-center gap-3 text-[11px] text-muted">
+      <p>COPYRIGHT (C) {currentYear} {storeConfig.brandName.toUpperCase()}.</p>
+      <p>ALL RIGHTS RESERVED.</p>
+
+      <div class="mt-4 inline-flex items-center gap-2 text-xs text-secondary">
+        <span aria-hidden="true" class="inline-flex h-3.5 w-5 flex-col overflow-hidden border border-border-subtle">
+          <span class="h-1/2 w-full bg-[#CE1126]"></span>
+          <span class="h-1/2 w-full bg-pure"></span>
+        </span>
+        <span>Indonesia</span>
+      </div>
+
+      <p class="mt-2 font-semibold text-secondary">Jabodetabek ({storeBranches.length} Cabang)</p>
+
+      <div class="mt-4 flex items-center justify-center gap-3 text-[11px] text-muted">
         <a href="/lensa-dan-layanan" class="hover:text-primary">Layanan &amp; Garansi</a>
         <span aria-hidden="true">|</span>
-        <a href="/lokasi" class="hover:text-primary">Lokasi Cabang</a>
+        <a href="/lokasi" class="hover:text-primary">LOKASI CABANG</a>
       </div>
     </div>
   </div>
 
-  <!-- DESKTOP FOOTER (Warm Mineral 5-Column Layout) -->
+  <!-- DESKTOP FOOTER (Exact 5-Column #F4F4F4 Layout Matching Live Reference) -->
   <div class="hidden border-t border-border-subtle bg-surface-alt md:block">
-    <div class="mx-auto max-w-[1180px] px-8 pt-14 pb-20">
+    <div class="mx-auto max-w-[1200px] px-8 pt-14 pb-20">
       <div class="grid grid-cols-12 gap-8">
         <!-- Col 1 -->
         <div class="col-span-2">
-          <p class="text-[13px] font-bold text-primary">Koleksi</p>
-          <ul class="mt-4 space-y-2.5 text-[12.5px] text-secondary">
-            <li><a href="/kacamata" class="transition-colors hover:text-accent-primary">Kacamata Optik</a></li>
-            <li><a href="/kacamata-hitam" class="transition-colors hover:text-accent-primary">Sunglasses</a></li>
-            <li><a href="/lensa-dan-layanan" class="transition-colors hover:text-accent-primary">Paket Lensa</a></li>
-            <li><a href="/softlens" class="transition-colors hover:text-accent-primary">Softlens</a></li>
-            <li><a href="/merek" class="transition-colors hover:text-accent-primary">Merek Resmi</a></li>
+          <p class="text-[13px] font-bold text-primary">Mencari produk</p>
+          <ul class="mt-4 space-y-2.5 text-[12px] text-muted">
+            <li><a href="/kacamata" class="transition-colors hover:text-primary">Kacamata</a></li>
+            <li><a href="/kacamata-hitam" class="transition-colors hover:text-primary">Kacamata hitam</a></li>
+            <li><a href="/lensa-dan-layanan" class="transition-colors hover:text-primary">Lensa</a></li>
+            <li><a href="/softlens" class="transition-colors hover:text-primary">Softlens</a></li>
+            <li><a href="/merek" class="transition-colors hover:text-primary">Merek Resmi</a></li>
           </ul>
         </div>
 
         <!-- Col 2 -->
         <div class="col-span-3">
-          <p class="text-[13px] font-bold text-primary">Layanan &amp; Garansi</p>
-          <ul class="mt-4 space-y-2.5 text-[12.5px] text-secondary">
-            <li><a href="/lensa-dan-layanan#faq-lensa" class="transition-colors hover:text-accent-primary">Garansi Adaptasi 14 Hari</a></li>
-            <li><a href="/lensa-dan-layanan#ganti-lensa" class="transition-colors hover:text-accent-primary">Ganti Lensa Frame Lama</a></li>
-            <li><a href="/lensa-dan-layanan#asuransi-reimburse" class="transition-colors hover:text-accent-primary">Reimburse Asuransi &amp; Kantor</a></li>
+          <p class="text-[13px] font-bold text-primary">Tentang pembelian</p>
+          <ul class="mt-4 space-y-2.5 text-[12px] text-muted">
+            <li><a href="/lensa-dan-layanan#faq-lensa" class="transition-colors hover:text-primary">Garansi adaptasi 14 hari</a></li>
+            <li><a href="/lensa-dan-layanan#ganti-lensa" class="transition-colors hover:text-primary">Layanan Penggantian Lensa</a></li>
+            <li><a href="/lensa-dan-layanan#asuransi-reimburse" class="transition-colors hover:text-primary">Reimburse Asuransi &amp; Kantor</a></li>
           </ul>
         </div>
 
         <!-- Col 3 -->
         <div class="col-span-2">
-          <p class="text-[13px] font-bold text-primary">{storeConfig.brandName}</p>
-          <ul class="mt-4 space-y-2.5 text-[12.5px] text-secondary">
-            <li><a href="/lokasi" class="transition-colors hover:text-accent-primary">Lokasi {storeBranches.length} Cabang</a></li>
-            <li><a href="/tentang-kami" class="transition-colors hover:text-accent-primary">Tentang Kami</a></li>
-            <li><a href="/panduan" class="transition-colors hover:text-accent-primary">Panduan Optik</a></li>
+          <p class="text-[13px] font-bold text-primary">Tentang {storeConfig.brandName}</p>
+          <ul class="mt-4 space-y-2.5 text-[12px] text-muted">
+            <li><a href="/lokasi" class="transition-colors hover:text-primary">Mencari Toko</a></li>
+            <li><a href="/lensa-dan-layanan" class="transition-colors hover:text-primary">Layanan {storeConfig.brandName}</a></li>
+            <li><a href="/tentang-kami" class="transition-colors hover:text-primary">Informasi gerai</a></li>
           </ul>
         </div>
 
         <!-- Col 4 -->
         <div class="col-span-2">
-          <p class="text-[13px] font-bold text-primary">Bantuan</p>
-          <ul class="mt-4 space-y-2.5 text-[12.5px] text-secondary">
-            <li><a href="/lensa-dan-layanan#faq-lensa" class="transition-colors hover:text-accent-primary">Tanya Jawab (FAQ)</a></li>
-            <li><a href="/lensa-dan-layanan#panduan-resep" class="transition-colors hover:text-accent-primary">Cara Baca Resep Mata</a></li>
-            <li>
+          <p class="text-[13px] font-bold text-primary">Dukungan</p>
+          <ul class="mt-4 space-y-2.5 text-[12px] text-muted">
+            <li><a href="/lensa-dan-layanan#faq-lensa" class="transition-colors hover:text-primary">FAQ</a></li>
+            <li><a href="/lensa-dan-layanan#panduan-resep" class="transition-colors hover:text-primary">Cara Baca Resep Mata</a></li>
+            <li><a href="/panduan" class="transition-colors hover:text-primary">Panduan Optik</a></li>
+            <li class="pt-2">
               <button
                 type="button"
                 data-open-booking
-                class="cursor-pointer text-left font-medium text-accent-primary hover:underline"
+                class="cursor-pointer text-left transition-colors hover:text-primary"
               >
                 Booking Cek Mata Gratis
               </button>
@@ -181,49 +213,70 @@ const generalWaUrl = buildGeneralConsultUrl();
 
         <!-- Col 5 -->
         <div class="col-span-3 text-left lg:text-right">
-          <p class="spec-index">Hubungi Gerai</p>
+          <p class="text-[13px] font-bold text-primary">Hubungi kami</p>
           <a
             href={`tel:${storeConfig.displayPhone.replace(/[^0-9+]/g, '')}`}
-            class="price-tabular mt-1.5 inline-block text-[22px] font-bold tracking-tight text-primary transition-colors hover:text-accent-primary"
+            class="price-tabular mt-2 inline-block text-[22px] font-extrabold tracking-tight text-primary transition-opacity hover:opacity-70"
           >
             {storeConfig.displayPhone}
           </a>
           <p class="mt-1 text-[11.5px] text-secondary">
             {storeConfig.openingHours[0]?.days} · {storeConfig.openingHours[0]?.hours}
           </p>
-          <p class="mt-1 text-[11.5px] text-muted">
+          <p class="mt-1 text-[11px] text-muted">
             {storeBranches.map((b) => b.shortLabel).join(' · ')}
           </p>
         </div>
       </div>
 
-      <!-- Bottom Row -->
-      <div class="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-border-subtle pt-7 text-[11.5px] text-muted">
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <span class="font-semibold text-primary">{storeConfig.brandName}</span>
-          <span>© {currentYear}. Seluruh hak cipta dilindungi.</span>
-          <a href="/lensa-dan-layanan" class="hover:text-primary">Layanan &amp; Garansi</a>
-          <a href="/lokasi" class="hover:text-primary">Lokasi Cabang</a>
+      <!-- Bottom Row: Icons + Copyright + Region Flag -->
+      <div class="mt-12 flex flex-wrap items-end justify-between gap-6 border-t border-border-subtle pt-7">
+        <div class="space-y-3">
+          <div class="flex items-center gap-4 text-primary">
+            <a
+              href={generalWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Chat WhatsApp ${storeConfig.brandName}`}
+              class="inline-flex h-8 w-8 items-center justify-center transition-opacity hover:opacity-65"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+            </a>
+            <a
+              href={storeConfig.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Peta Google Maps ${storeConfig.brandName}`}
+              class="inline-flex h-8 w-8 items-center justify-center transition-opacity hover:opacity-65"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </a>
+          </div>
+
+          <p class="text-[11px] text-muted">
+            COPYRIGHT (C) {currentYear} {storeConfig.brandName.toUpperCase()}. ALL RIGHTS RESERVED.
+          </p>
+
+          <div class="flex items-center gap-3 text-[11px] text-muted">
+            <a href="/lensa-dan-layanan" class="hover:text-primary">Layanan &amp; Garansi</a>
+            <span aria-hidden="true">|</span>
+            <a href="/lokasi" class="hover:text-primary">LOKASI CABANG</a>
+          </div>
         </div>
 
-        <div class="flex items-center gap-4">
-          <a
-            href={generalWaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-semibold text-accent-primary hover:underline"
-          >
-            WhatsApp Optometris
-          </a>
-          <span aria-hidden="true" class="text-border-mid">·</span>
-          <a
-            href={storeConfig.googleMapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hover:text-primary"
-          >
-            Google Maps
-          </a>
+        <div class="flex items-center gap-3 text-xs text-secondary">
+          <span aria-hidden="true" class="inline-flex h-3.5 w-5 flex-col overflow-hidden border border-border-subtle">
+            <span class="h-1/2 w-full bg-[#CE1126]"></span>
+            <span class="h-1/2 w-full bg-pure"></span>
+          </span>
+          <span>Indonesia</span>
+          <span aria-hidden="true" class="text-border-mid">|</span>
+          <span>{storeBranches.length} Cabang Jabodetabek</span>
         </div>
       </div>
     </div>

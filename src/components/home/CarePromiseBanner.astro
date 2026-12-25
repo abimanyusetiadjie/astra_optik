@@ -2,54 +2,48 @@
 import { storeBranches, storeConfig } from '../../data/store';
 ---
 
-<!-- Full-Bleed Deep Optical Forest Care Banner -->
+<!-- Full-Bleed Care Banner (Exact Reference CSR Editorial Section) -->
 <section
   id="care-promise"
   aria-labelledby="care-heading"
-  class="relative w-full overflow-hidden bg-[#142a24]"
+  class="relative w-full overflow-hidden bg-[#1e2620]"
 >
   <img
     src="/images/hero/store-experience.webp"
     alt={`Layanan pemeriksaan mata dan perawatan kacamata ${storeConfig.brandName}`}
     width="1440"
-    height="440"
+    height="460"
     loading="lazy"
     decoding="async"
-    class="absolute inset-0 h-full w-full object-cover object-center opacity-40"
+    class="absolute inset-0 h-full w-full object-cover object-center opacity-55"
   />
   <div
     aria-hidden="true"
-    class="absolute inset-0 bg-gradient-to-r from-[#142a24]/92 via-[#142a24]/82 to-[#142a24]/70"
+    class="absolute inset-0 bg-gradient-to-r from-[#17211a]/65 via-[#17211a]/70 to-[#111813]/85"
   />
 
-  <div class="relative z-10 mx-auto flex min-h-[320px] max-w-[1060px] items-center justify-between px-5 py-14 md:min-h-[390px] md:px-6">
-    <div class="max-w-xl text-left text-white">
-      <p class="text-[11px] font-bold tracking-[0.2em] text-white/75 uppercase">
-        GARANSI &amp; PERAWATAN {storeConfig.brandName.toUpperCase()}
+  <div class="relative z-10 mx-auto flex min-h-[340px] max-w-[1040px] items-center justify-end px-5 py-14 md:min-h-[430px] md:px-6">
+    <div class="max-w-lg text-left text-white md:text-right">
+      <p class="text-[28px] font-bold tracking-[0.14em] text-white uppercase sm:text-[36px]">
+        ASTRA CARE
       </p>
-      <h2 id="care-heading" class="mt-2.5 text-[24px] font-semibold leading-snug text-white sm:text-[32px]">
-        Periksa Mata Gratis &amp; Servis Seumur Hidup.
+      <h2 id="care-heading" class="mt-2 text-[19px] font-light text-white sm:text-[24px]">
+        Berbagi penglihatan jernih setiap hari.
       </h2>
-      <p class="mt-3 text-[13.5px] leading-relaxed text-white/85">
-        Kunjungi salah satu dari {storeBranches.length} gerai kami kapan saja untuk pemeriksaan
-        refraksi teliti, garansi adaptasi resep 14 hari, serta cuci ultrasonik dan stel gagang
-        tanpa biaya.
+      <p class="mt-3 text-[13px] leading-relaxed text-white/90">
+        Setiap kunjungan di {storeBranches.length} cabang {storeConfig.brandName} berhak mendapatkan
+        cek mata gratis tanpa syarat pembelian, garansi adaptasi 14 hari, serta cuci ultrasonik &amp;
+        stel gagang gratis seumur hidup.
       </p>
 
-      <div class="mt-6 flex flex-wrap items-center gap-3">
+      <div class="mt-6 flex md:justify-end">
         <button
           type="button"
           data-open-booking
-          class="inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-[2px] bg-pure px-6 text-[13px] font-semibold text-primary transition-colors hover:bg-surface-mid"
+          class="inline-flex min-h-[48px] w-full max-w-[260px] cursor-pointer items-center justify-center border border-white/85 bg-transparent px-6 text-[13px] font-bold text-white transition-colors hover:bg-pure hover:text-primary"
         >
           Booking Cek Mata Gratis
         </button>
-        <a
-          href="/lokasi"
-          class="inline-flex min-h-[46px] items-center justify-center rounded-[2px] border border-white/70 px-6 text-[13px] font-semibold text-white transition-colors hover:border-pure hover:bg-pure hover:text-primary"
-        >
-          Lihat {storeBranches.length} Cabang →
-        </a>
       </div>
     </div>
   </div>

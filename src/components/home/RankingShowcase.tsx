@@ -6,32 +6,55 @@ interface RankingShowcaseProps {
   frames: FrameProduct[];
 }
 
-type PrimaryTab = 'popular' | 'new' | 'optometrist';
+type PrimaryTab = 'ranking' | 'new' | 'staff';
 type SubFilter = 'all' | 'optical' | 'sunglasses';
 
 const PRIMARY_TABS: readonly { id: PrimaryTab; label: string }[] = [
-  { id: 'popular', label: 'Paling Diminati' },
-  { id: 'new', label: 'Harga Terjangkau' },
-  { id: 'optometrist', label: 'Pilihan Ringan' },
+  { id: 'ranking', label: 'Peringkat kacamata mingguan' },
+  { id: 'new', label: 'Produk baru' },
+  { id: 'staff', label: 'Rekomendasi staf' },
 ];
 
 const SUB_FILTERS: readonly { id: SubFilter; label: string }[] = [
-  { id: 'all', label: 'Semua' },
-  { id: 'optical', label: 'Optik' },
-  { id: 'sunglasses', label: 'Sunglasses' },
+  { id: 'all', label: 'ALL' },
+  { id: 'optical', label: 'OPTIK' },
+  { id: 'sunglasses', label: 'SUNGLASSES' },
 ];
 
-function shortMaterialLabel(material: string): string {
-  const lower = material.toLowerCase();
-  if (lower.includes('titanium')) return 'Beta-Titanium';
-  if (lower.includes('ultem') || lower.includes('tr90')) return 'Ultem Ringan';
-  if (lower.includes('metal') && lower.includes('acetate')) return 'Acetate & Metal';
-  if (lower.includes('acetate')) return 'Acetate';
-  return 'Metal';
+function CrownBadge({ rank }: { rank: number }) {
+  const color =
+    rank === 1 ? '#D6B84B' : rank === 2 ? '#A6B1B9' : rank === 3 ? '#B48853' : '#999999';
+  return (
+    <span
+      className="inline-flex h-8 w-9 items-center justify-center"
+      aria-label={`Peringkat ${rank}`}
+    >
+      <svg width="34" height="24" viewBox="0 0 36 26" fill="none" aria-hidden="true">
+        <path
+          d="M4 21L2 7L11 13L18 3L25 13L34 7L32 21H4Z"
+          fill={color}
+        />
+        <circle cx="2" cy="6" r="1.8" fill={color} />
+        <circle cx="18" cy="2.2" r="2" fill={color} />
+        <circle cx="34" cy="6" r="1.8" fill={color} />
+        <text
+          x="18"
+          y="18.2"
+          textAnchor="middle"
+          fill="#FFFFFF"
+          fontSize="10"
+          fontWeight="700"
+          fontFamily="Lato, sans-serif"
+        >
+          {rank}
+        </text>
+      </svg>
+    </span>
+  );
 }
 
 export default function RankingShowcase({ frames }: RankingShowcaseProps) {
-  const [activeTab, setActiveTab] = useState<PrimaryTab>('popular');
+  const [activeTab, setActiveTab] = useState<PrimaryTab>('ranking');
   const [subFilter, setSubFilter] = useState<SubFilter>('all');
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -43,7 +66,7 @@ export default function RankingShowcase({ frames }: RankingShowcaseProps) {
       pool = pool.filter((f) => f.shape === 'sunglasses');
     }
 
-    if (activeTab === 'popular') {
+    if (activeTab === 'ranking') {
       pool.sort((a, b) => a.featuredOrder - b.featuredOrder);
     } else if (activeTab === 'new') {
       pool.sort((a, b) => a.basePrice - b.basePrice);
@@ -63,15 +86,11 @@ export default function RankingShowcase({ frames }: RankingShowcaseProps) {
   return (
     <section
       id="ranking"
-      aria-label="Koleksi kacamata pilihan"
+      aria-label="Peringkat kacamata populer"
       className="w-full bg-pure py-12 md:py-16"
     >
-      <div className="mx-auto max-w-[1060px] px-4 md:px-6">
-        <div className="mb-4 text-center">
-          <p className="spec-index">01 / KOLEKSI TERKURASI</p>
-        </div>
-
-        {/* 3 Full-Width Underline Tabs (Deep Forest Active Indicator) */}
+      <div className="mx-auto max-w-[1040px] px-4 md:px-6">
+        {/* 3 Full-Width Underline Tabs (Exact Live Reference) */}
         <div
           role="tablist"
           aria-label="Kategori pilihan produk"
@@ -89,9 +108,9 @@ export default function RankingShowcase({ frames }: RankingShowcaseProps) {
                   setActiveTab(tab.id);
                   if (trackRef.current) trackRef.current.scrollLeft = 0;
                 }}
-                className={`-mb-px flex min-h-[48px] cursor-pointer items-center justify-center border-b-2 px-1.5 py-2.5 text-center text-[12.5px] leading-snug transition-colors sm:text-[14px] md:text-[15px] ${
+                className={`-mb-px flex min-h-[52px] cursor-pointer items-center justify-center border-b-2 px-1.5 py-2.5 text-center text-[12px] leading-snug transition-colors sm:text-[14px] md:text-[15px] ${
                   active
-                    ? 'border-accent-primary font-semibold text-primary'
+                    ? 'border-primary font-semibold text-primary'
                     : 'border-transparent font-normal text-muted hover:text-primary'
                 }`}
               >
@@ -101,7 +120,7 @@ export default function RankingShowcase({ frames }: RankingShowcaseProps) {
           })}
         </div>
 
-        {/* Centered Sub-Filter Row */}
+        {/* Centered Sub-Filter Row: ALL (Light Grey Box + Link-Blue Text) | OPTIK | SUNGLASSES */}
         <div className="mt-5 flex items-center justify-center gap-2 sm:mt-6 sm:gap-3">
           {SUB_FILTERS.map((filter) => {
             const active = filter.id === subFilter;
@@ -114,9 +133,9 @@ export default function RankingShowcase({ frames }: RankingShowcaseProps) {
                   setSubFilter(filter.id);
                   if (trackRef.current) trackRef.current.scrollLeft = 0;
                 }}
-                className={`min-h-[34px] cursor-pointer rounded-[2px] px-4 text-[12px] font-semibold transition-colors ${
+                className={`min-h-[34px] min-w-[68px] cursor-pointer px-4 text-[12px] font-medium tracking-[0.04em] transition-colors ${
                   active
-                    ? 'bg-slate-tint text-accent-primary'
+                    ? 'bg-surface-alt text-ow-blue'
                     : 'bg-transparent text-secondary hover:text-primary'
                 }`}
               >
@@ -126,15 +145,15 @@ export default function RankingShowcase({ frames }: RankingShowcaseProps) {
           })}
         </div>
 
-        {/* Horizontal Product Slider (2-Col Mobile / Exact 3-Col Desktop — Bespoke Optical Index Labels) */}
+        {/* Horizontal Product Slider (2-Col Mobile / 3-Col Desktop + Right/Left Thin Arrows) */}
         <div className="relative mt-6 md:mt-8">
           <button
             type="button"
             onClick={() => scrollTrack(-1)}
             aria-label="Geser produk ke kiri"
-            className="absolute top-[42%] -left-2 z-10 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center text-muted transition-colors hover:text-accent-primary md:inline-flex"
+            className="absolute top-[40%] -left-2 z-10 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center text-muted transition-colors hover:text-primary md:inline-flex"
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="19" y1="12" x2="5" y2="12" />
               <polyline points="11 18 5 12 11 6" />
             </svg>
@@ -147,25 +166,25 @@ export default function RankingShowcase({ frames }: RankingShowcaseProps) {
             >
               {items.map((frame, index) => {
                 const primaryVariant = frame.variants[0];
-                const rankLabel = `NO. 0${index + 1}`;
                 return (
                   <a
                     key={frame.id}
                     href={`/koleksi/${frame.slug}`}
-                    className="group flex w-[47%] shrink-0 snap-start flex-col text-left sm:w-[44%] md:w-[calc((100%-48px)/3)]"
+                    className="group flex w-[47%] shrink-0 snap-start flex-col items-center text-center sm:w-[44%] md:w-[calc((100%-48px)/3)]"
                   >
-                    {/* Bespoke Optical Specification Index Header (Zero Cartoon Crowns) */}
-                    <div className="flex items-center justify-between border-b border-border-subtle pb-1.5">
-                      <span className="price-tabular text-[10.5px] font-bold tracking-[0.14em] text-accent-warm">
-                        {index < 3 ? rankLabel : `0${index + 1}`}
-                      </span>
-                      <span className="price-tabular text-[10.5px] text-muted">
-                        {frame.dimensions.weightGrams}g
-                      </span>
+                    {/* Top-Left Crown Badge Area */}
+                    <div className="flex h-8 w-full items-center justify-start">
+                      {activeTab === 'ranking' && index < 3 ? (
+                        <CrownBadge rank={index + 1} />
+                      ) : (
+                        <span className="text-[11px] font-medium text-muted">
+                          {activeTab === 'staff' ? `${frame.dimensions.weightGrams}g` : ''}
+                        </span>
+                      )}
                     </div>
 
-                    {/* Clean Mineral-Tinted Studio Image Frame */}
-                    <div className="mt-2.5 flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-surface p-3">
+                    {/* Clean White Product Image */}
+                    <div className="mt-1 flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-pure px-2 py-2">
                       <img
                         src={primaryVariant?.frontImage ?? ''}
                         alt={`${frame.brand} ${frame.modelName}`}
@@ -177,21 +196,16 @@ export default function RankingShowcase({ frames }: RankingShowcaseProps) {
                       />
                     </div>
 
-                    {/* Crisp Left-Aligned Optical Metadata */}
-                    <div className="mt-3 space-y-0.5">
-                      <p className="text-[11px] font-semibold tracking-[0.08em] text-accent-primary uppercase">
-                        {frame.brand}
-                      </p>
-                      <p className="line-clamp-1 text-[13.5px] font-semibold text-primary group-hover:underline underline-offset-4 md:text-[14px]">
-                        {frame.modelName}
-                      </p>
-                      <p className="text-[11px] text-muted">
-                        {shortMaterialLabel(frame.material)} · Gratis CRMC
-                      </p>
-                      <p className="price-tabular pt-1 text-[13.5px] font-bold text-primary">
-                        {formatRupiah(frame.basePrice)}
-                      </p>
-                    </div>
+                    {/* Centered Metadata: Model Code -> Brand -> Price */}
+                    <p className="mt-3 line-clamp-1 text-[11px] text-muted">
+                      {frame.modelName}
+                    </p>
+                    <p className="mt-0.5 text-[13px] font-medium tracking-[0.03em] text-primary uppercase md:text-[14px]">
+                      {frame.brand}
+                    </p>
+                    <p className="price-tabular mt-1 text-[12px] text-secondary">
+                      {formatRupiah(frame.basePrice)}
+                    </p>
                   </a>
                 );
               })}
@@ -202,18 +216,19 @@ export default function RankingShowcase({ frames }: RankingShowcaseProps) {
             type="button"
             onClick={() => scrollTrack(1)}
             aria-label="Geser produk ke kanan"
-            className="absolute top-[42%] right-0 z-10 inline-flex h-10 w-8 -translate-y-1/2 cursor-pointer items-center justify-center text-muted transition-colors hover:text-accent-primary md:-right-2 md:w-10"
+            className="absolute top-[40%] right-0 z-10 inline-flex h-10 w-8 -translate-y-1/2 cursor-pointer items-center justify-center text-muted transition-colors hover:text-primary md:-right-2 md:w-10"
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="13 6 19 12 13 18" />
             </svg>
           </button>
         </div>
 
+        {/* Centered Sharp 0px Outline Button (Exact 298x50px Reference) */}
         <div className="mt-9 flex justify-center md:mt-11">
           <a href="/kacamata" className="ow-btn-rect">
-            Lihat Semua Koleksi →
+            Baca lebih lanjut
           </a>
         </div>
       </div>

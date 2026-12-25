@@ -2,61 +2,52 @@
 import { storeConfig } from '../../data/store';
 ---
 
-<!-- Warm Mineral Surface (#ECEAE4) Services Highlight with Deep Optical Forest Focal Pricing -->
+<!-- Full-Bleed #E3E3E3 Services Highlight Banner (Exact Desktop 2-Col & Mobile Clean Stack) -->
 <section
   id="services"
   aria-labelledby="services-heading"
-  class="w-full border-y border-border-subtle bg-surface-mid py-14 md:py-18"
+  class="w-full bg-surface-mid py-12 md:py-16"
 >
-  <div class="mx-auto grid max-w-[1060px] grid-cols-1 items-center gap-8 px-5 md:grid-cols-12 md:gap-10 md:px-6">
-    <!-- Left Column: Grounded Optical Value Spec -->
-    <div class="order-2 space-y-5 md:order-1 md:col-span-6">
-      <div class="space-y-2">
-        <p class="spec-index">02 / STANDAR LENSA &amp; PEMERIKSAAN</p>
-        <h2 id="services-heading" class="ow-section-title text-[26px] md:text-[34px]">
-          Layanan {storeConfig.brandName}
-        </h2>
-      </div>
+  <div class="mx-auto grid max-w-[1040px] grid-cols-1 items-center gap-8 px-5 md:grid-cols-12 md:gap-10 md:px-6">
+    <!-- Left Column: Crisp Copy + Rp. 0 + Sharp Outline CTA -->
+    <div class="order-2 space-y-4 md:order-1 md:col-span-5">
+      <h2 id="services-heading" class="ow-section-title text-[26px] md:text-[32px]">
+        Layanan {storeConfig.brandName}
+      </h2>
 
-      <div class="flex items-center gap-4 border-y border-border-mid/45 py-4">
-        <span class="price-tabular shrink-0 whitespace-nowrap text-[36px] font-bold leading-none text-accent-primary md:text-[44px]">
-          Rp 0
-        </span>
-        <p class="text-[13px] leading-snug text-primary">
-          <strong class="font-semibold">Lensa standar CRMC anti-pantul</strong> sudah termasuk
-          pada setiap pembelian frame tanpa biaya tersembunyi.
+      <div class="space-y-1.5 text-[13px] leading-relaxed text-primary">
+        <p>
+          Lensa standar CRMC anti-pantul, <strong class="font-bold">tanpa biaya tambahan alias</strong>
+        </p>
+        <p class="price-tabular flex items-baseline gap-1 pt-0.5 text-primary">
+          <span class="text-[14px] font-normal">Rp.</span>
+          <span class="text-[36px] font-light leading-none md:text-[42px]">0</span>
         </p>
       </div>
 
-      <ul class="space-y-2 text-[13px] text-secondary">
-        <li class="flex items-start gap-2.5">
-          <span aria-hidden="true" class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-accent-primary"></span>
-          <span>Pemeriksaan mata refraksi objektif &amp; subjektif gratis tanpa wajib beli.</span>
-        </li>
-        <li class="flex items-start gap-2.5">
-          <span aria-hidden="true" class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-accent-primary"></span>
-          <span>Garansi adaptasi resep 14 hari + cuci ultrasonik &amp; stel gagang seumur hidup.</span>
-        </li>
-      </ul>
+      <p class="text-[13px] text-primary">
+        Pemeriksaan mata gratis &amp; garansi adaptasi{' '}
+        <span class="price-tabular text-[26px] font-light leading-none">14</span> hari
+      </p>
 
-      <div class="pt-1">
+      <div class="pt-3">
         <a href="/lensa-dan-layanan" class="ow-btn-rect">
-          Detail Paket Lensa →
+          Klik di sini untuk detail layanan
         </a>
       </div>
     </div>
 
-    <!-- Right Column: Clean Studio Eyewear Photograph -->
-    <div class="order-1 md:order-2 md:col-span-6">
-      <div class="overflow-hidden border border-border-subtle bg-pure p-3">
+    <!-- Right Column: Large Clean Studio Eyewear Visual -->
+    <div class="order-1 md:order-2 md:col-span-7">
+      <div class="mx-auto max-w-[540px] overflow-hidden">
         <img
           src="/images/frames/moscot-lemtosh-optical-tortoise-front.webp"
           alt={`Layanan lensa standar CRMC gratis ${storeConfig.brandName}`}
           width="600"
-          height="380"
+          height="360"
           loading="lazy"
           decoding="async"
-          class="aspect-[16/10] w-full bg-surface object-cover"
+          class="mx-auto aspect-[16/10] w-full bg-surface object-cover shadow-[0_6px_24px_rgba(0,0,0,0.06)]"
         />
       </div>
     </div>

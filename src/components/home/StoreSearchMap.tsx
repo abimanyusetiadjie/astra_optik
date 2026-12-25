@@ -1,46 +1,6 @@
 import { useState } from 'react';
 import { storeBranches, storeConfig } from '../../data/store';
 
-interface MapPinCoord {
-  id: string;
-  x: number;
-  y: number;
-  labelX: number;
-  labelY: number;
-  anchor: 'start' | 'middle' | 'end';
-  zone: string;
-}
-
-const BRANCH_COORDS: readonly MapPinCoord[] = [
-  {
-    id: 'poris-indah',
-    x: 140,
-    y: 138,
-    labelX: 140,
-    labelY: 112,
-    anchor: 'middle',
-    zone: 'Tangerang Barat',
-  },
-  {
-    id: 'pondok-petir',
-    x: 245,
-    y: 256,
-    labelX: 245,
-    labelY: 294,
-    anchor: 'middle',
-    zone: 'Depok Selatan',
-  },
-  {
-    id: 'pgc-cililitan',
-    x: 378,
-    y: 162,
-    labelX: 378,
-    labelY: 136,
-    anchor: 'middle',
-    zone: 'Jakarta Timur',
-  },
-];
-
 export default function StoreSearchMap() {
   const [selectedId, setSelectedId] = useState<string>(storeBranches[0]?.id ?? 'poris-indah');
   const activeBranch = storeBranches.find((b) => b.id === selectedId) ?? storeBranches[0];
@@ -49,134 +9,87 @@ export default function StoreSearchMap() {
     <section
       id="shops"
       aria-labelledby="store-search-heading"
-      className="w-full border-y border-border-subtle bg-surface py-14 md:py-20"
+      className="relative w-full overflow-hidden border-y border-border-subtle bg-surface py-12 md:py-20"
     >
-      <div className="mx-auto grid max-w-[1080px] grid-cols-1 items-center gap-8 px-4 md:grid-cols-12 md:px-6">
-        {/* Left: Bespoke Interactive Jabodetabek 3-Branch Architectural Corridor Diagram */}
+      {/* Background Minimalist Vector Map Canvas (Indonesia Highlighted in #BF0000) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden items-center justify-start opacity-90 md:flex"
+      >
+        <svg
+          viewBox="0 0 960 520"
+          fill="none"
+          className="h-full w-[72%] max-w-[920px] object-contain"
+        >
+          {/* Subtle Archipelago / Regional Silhouette Backdrop */}
+          <path
+            d="M70 110 L170 80 L250 100 L310 155 L290 230 L210 245 L120 215 L60 170 Z"
+            fill="#E5E5E5"
+          />
+          <path
+            d="M320 95 L480 75 L590 120 L570 215 L455 240 L340 210 Z"
+            fill="#E5E5E5"
+          />
+          <path
+            d="M540 330 L670 325 L715 385 L680 450 L565 440 L520 390 Z"
+            fill="#E5E5E5"
+          />
+          {/* Indonesia Highlighted Islands (#BF0000 Reference Accent) */}
+          <path
+            d="M272 252 L320 296 L334 316 L316 320 L262 270 Z"
+            fill="#BF0000"
+          />
+          <path
+            d="M342 325 L432 336 L445 347 L356 341 Z"
+            fill="#BF0000"
+          />
+          <path
+            d="M412 276 L466 266 L488 294 L468 320 L418 314 Z"
+            fill="#BF0000"
+          />
+          <path
+            d="M500 282 L528 286 L532 318 L508 322 L512 300 Z"
+            fill="#BF0000"
+          />
+          <path
+            d="M565 304 L650 318 L665 344 L592 336 Z"
+            fill="#BF0000"
+          />
+          <circle cx="366" cy="332" r="5" fill="#000000" stroke="#FFFFFF" strokeWidth="2" />
+        </svg>
+      </div>
+
+      <div className="relative z-10 mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-6 px-4 md:grid-cols-12 md:px-6">
+        {/* Left Floating Dark #333333 Country & Store Count Badge */}
         <div className="md:col-span-6">
-          <div className="border border-border-subtle bg-pure p-5 sm:p-6">
-            <div className="flex items-center justify-between border-b border-border-subtle pb-3">
-              <div>
-                <p className="spec-index">PETA JARINGAN GERAI</p>
-                <p className="mt-0.5 text-[13px] font-semibold text-primary">
-                  Jabodetabek · {storeBranches.length} Cabang Aktif
-                </p>
-              </div>
-              <span className="price-tabular bg-slate-tint px-2.5 py-1 text-[11px] font-bold text-accent-primary">
-                10.00 – 21.00
-              </span>
+          <div className="inline-flex items-center gap-3.5 bg-ink-dark px-5 py-4 text-white shadow-md">
+            <span
+              aria-hidden="true"
+              className="inline-flex h-7 w-10 shrink-0 flex-col overflow-hidden border border-white/25"
+            >
+              <span className="h-1/2 w-full bg-[#CE1126]" />
+              <span className="h-1/2 w-full bg-pure" />
+            </span>
+            <div>
+              <p className="text-[12px] font-medium text-white/90">Indonesia</p>
+              <p className="price-tabular text-[15px] font-bold text-white">
+                {storeBranches.length} Toko Jabodetabek
+              </p>
             </div>
-
-            <div className="mt-4 overflow-hidden bg-surface">
-              <svg
-                viewBox="0 0 500 330"
-                role="img"
-                aria-label="Peta interaktif 3 cabang Optik Astra di Poris Indah Tangerang, Pondok Petir Depok, dan PGC Cililitan Jakarta Timur"
-                className="h-auto w-full"
-              >
-                {/* Clean Architectural Coordinate Grid */}
-                <g stroke="#E4E2DC" strokeWidth="1">
-                  <line x1="0" y1="80" x2="500" y2="80" />
-                  <line x1="0" y1="165" x2="500" y2="165" />
-                  <line x1="0" y1="250" x2="500" y2="250" />
-                  <line x1="125" y1="0" x2="125" y2="330" />
-                  <line x1="250" y1="0" x2="250" y2="330" />
-                  <line x1="375" y1="0" x2="375" y2="330" />
-                </g>
-
-                {/* Subtle Jabodetabek Ring & Transit Corridors */}
-                <path
-                  d="M40 120 Q160 95 270 122 T465 148"
-                  fill="none"
-                  stroke="#D3D0C8"
-                  strokeWidth="2"
-                  strokeDasharray="4 4"
-                />
-                <path
-                  d="M140 138 L245 256 L378 162 Z"
-                  fill="#1B3B33"
-                  fillOpacity="0.06"
-                  stroke="#1B3B33"
-                  strokeOpacity="0.35"
-                  strokeWidth="1.5"
-                />
-
-                {/* Compass / Region Micro-Labels */}
-                <text x="18" y="28" fill="#87857E" fontSize="10" fontWeight="600" letterSpacing="1.4">
-                  TANGERANG — JAKARTA — DEPOK
-                </text>
-
-                {/* Interactive Branch Pins */}
-                {BRANCH_COORDS.map((pin) => {
-                  const branch = storeBranches.find((b) => b.id === pin.id);
-                  if (!branch) return null;
-                  const isSelected = branch.id === activeBranch?.id;
-                  return (
-                    <g
-                      key={pin.id}
-                      onClick={() => setSelectedId(branch.id)}
-                      className="cursor-pointer"
-                    >
-                      {isSelected && (
-                        <circle
-                          cx={pin.x}
-                          cy={pin.y}
-                          r="20"
-                          fill="#1B3B33"
-                          fillOpacity="0.14"
-                        />
-                      )}
-                      <circle
-                        cx={pin.x}
-                        cy={pin.y}
-                        r={isSelected ? '9' : '6.5'}
-                        fill={isSelected ? '#1B3B33' : '#FFFFFF'}
-                        stroke="#1B3B33"
-                        strokeWidth="2.5"
-                      />
-                      <text
-                        x={pin.labelX}
-                        y={pin.labelY}
-                        textAnchor={pin.anchor}
-                        fill={isSelected ? '#1B3B33' : '#5A5955'}
-                        fontSize={isSelected ? '13' : '11.5'}
-                        fontWeight={isSelected ? '700' : '600'}
-                      >
-                        {branch.shortLabel}
-                      </text>
-                      <text
-                        x={pin.labelX}
-                        y={pin.labelY + 14}
-                        textAnchor={pin.anchor}
-                        fill="#87857E"
-                        fontSize="10"
-                      >
-                        {branch.cityArea}
-                      </text>
-                    </g>
-                  );
-                })}
-              </svg>
-            </div>
-
-            <p className="mt-3 text-[11.5px] text-muted">
-              Ketuk salah satu titik cabang di peta untuk melihat alamat dan rute langsung.
-            </p>
           </div>
         </div>
 
-        {/* Right: Elevated White Branch Finder Card */}
-        <div className="border border-border-subtle bg-pure p-6 shadow-[0_10px_32px_rgba(20,20,19,0.05)] md:col-span-6 md:p-9">
-          <p className="spec-index">06 / LOKASI GERAI</p>
-          <h2 id="store-search-heading" className="ow-section-title mt-2 text-[24px] md:text-[30px]">
-            Kunjungi Gerai Terdekat
+        {/* Right Elevated White Floating Store Finder Card */}
+        <div className="bg-pure p-6 shadow-[0_10px_36px_rgba(0,0,0,0.08)] md:col-span-6 md:p-10">
+          <h2 id="store-search-heading" className="ow-section-title text-[24px] md:text-[30px]">
+            Pencarian toko
           </h2>
-          <p className="mt-2.5 text-[13px] leading-relaxed text-secondary">
-            Periksa mata gratis, coba frame langsung, dan nikmati servis cuci ultrasonik seumur
-            hidup di {storeBranches.length} cabang {storeConfig.brandName}.
+          <p className="mt-3 text-[13px] leading-relaxed text-secondary">
+            {storeConfig.brandName} melayani pemeriksaan mata gratis, pembuatan kacamata, dan servis
+            seumur hidup di {storeBranches.length} gerai strategis area Tangerang, Depok, dan Jakarta Timur.
           </p>
 
-          {/* Branch Switcher */}
+          {/* Interactive Branch Selector + Dark #333333 Action Row */}
           <div className="mt-5">
             <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Pilih cabang gerai">
               {storeBranches.map((branch) => {
@@ -188,10 +101,10 @@ export default function StoreSearchMap() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSelectedId(branch.id)}
-                    className={`min-h-[38px] cursor-pointer rounded-[2px] border px-3.5 text-[12px] font-semibold transition-colors ${
+                    className={`min-h-[38px] cursor-pointer border px-3 text-[12px] font-semibold transition-colors ${
                       active
-                        ? 'border-accent-primary bg-accent-primary text-white'
-                        : 'border-border-subtle bg-pure text-secondary hover:border-accent-primary hover:text-primary'
+                        ? 'border-ink-dark bg-ink-dark text-white'
+                        : 'border-border-subtle bg-pure text-secondary hover:border-primary hover:text-primary'
                     }`}
                   >
                     {branch.shortLabel}
@@ -201,15 +114,15 @@ export default function StoreSearchMap() {
             </div>
 
             {activeBranch && (
-              <div className="mt-3.5 flex flex-col gap-3 border border-border-subtle bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-3 flex flex-col gap-3 border border-border-subtle bg-surface p-3.5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
-                  <p className="text-[13.5px] font-bold text-primary">
-                    {activeBranch.shortLabel} · {activeBranch.cityArea}
+                  <p className="text-[13px] font-bold text-primary">
+                    {activeBranch.shortLabel} ({activeBranch.cityArea})
                   </p>
-                  <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-secondary">
+                  <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-relaxed text-secondary">
                     {activeBranch.address}
                   </p>
-                  <p className="price-tabular mt-1.5 text-[11.5px] font-semibold text-accent-primary">
+                  <p className="price-tabular mt-1 text-[11px] font-semibold text-primary">
                     {activeBranch.hoursLabel}
                     {activeBranch.displayPhone ? ` · ${activeBranch.displayPhone}` : ''}
                   </p>
@@ -217,17 +130,20 @@ export default function StoreSearchMap() {
 
                 <a
                   href={`/lokasi?cabang=${activeBranch.id}`}
-                  className="inline-flex h-[42px] shrink-0 items-center justify-center rounded-[2px] bg-accent-primary px-5 text-[12px] font-semibold text-white transition-colors hover:bg-accent-hover"
+                  className="inline-flex h-[42px] shrink-0 items-center justify-center bg-ink-dark px-5 text-[12px] font-bold text-white transition-colors hover:bg-primary"
                 >
-                  Lihat Rute
+                  Pencarian
                 </a>
               </div>
             )}
           </div>
 
           <div className="mt-5">
-            <a href="/lokasi" className="ow-btn-rect !max-w-none">
-              Lihat Semua {storeBranches.length} Lokasi Cabang →
+            <a
+              href="/lokasi"
+              className="ow-btn-rect !max-w-none"
+            >
+              Klik di sini untuk laman daftar toko
             </a>
           </div>
         </div>
