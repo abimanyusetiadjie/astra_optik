@@ -1,398 +1,623 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ChevronDown, RotateCcw, SlidersHorizontal } from 'lucide-react';
+import { ArrowUpDown, Heart, RotateCcw, SlidersHorizontal, X } from 'lucide-react';
 import { formatRupiah } from '../../lib/format';
+import { getTryOnSlugs, toggleTryOnSlug } from '../../lib/tryOnStore';
 import type { FrameFit, FrameProduct, FrameShape } from '../../types/optical';
 
 interface FullCatalogExplorerProps {
   frames: FrameProduct[];
-  initialShape?: 'all' | FrameShape;
+  initialShape?: FrameShape | 'all';
   hideShapeFilter?: boolean;
 }
 
-type PriceRangeFilter = 'all' | 'under-800' | '800-1800' | 'above-1800';
+type PriceFilter = 'all' | 'under-500' | '500-1200' | 'above-1200';
 type FitFilter = 'all' | FrameFit | 'lightweight';
 type SortKey = 'featured' | 'price-asc' | 'price-desc' | 'lightest';
 
-const SHAPE_PILLS: readonly { id: 'all' | FrameShape; label: string }[] = [
-  { id: 'all', label: 'Semua' },
-  { id: 'kotak', label: 'Kotak' },
-  { id: 'bulat', label: 'Bundar' },
-  { id: 'aviator', label: 'Aviator' },
-  { id: 'sunglasses', label: 'Sunglasses' },
+const SHAPE_OPTIONS: readonly { key: FrameShape | 'all'; label: string }[] = [
+  { key: 'all', label: 'Semua' },
+  { key: 'kotak', label: 'Kotak' },
+  { key: 'bulat', label: 'Bundar' },
+  { key: 'aviator', label: 'Aviator' },
+  { key: 'sunglasses', label: 'Sunglasses' },
 ];
 
-const PRICE_PILLS: readonly { id: PriceRangeFilter; label: string }[] = [
-  { id: 'all', label: 'Semua Harga' },
-  { id: 'under-800', label: '< Rp800rb' },
-  { id: '800-1800', label: 'Rp800rb – Rp1,8jt' },
-  { id: 'above-1800', label: '> Rp1,8jt' },
+const PRICE_OPTIONS: readonly { key: PriceFilter; label: string }[] = [
+  { key: 'all', label: 'Semua Harga' },
+  { key: 'under-500', label: '≤ Rp500rb' },
+  { key: '500-1200', label: 'Rp500rb – 1,2jt' },
+  { key: 'above-1200', label: '> Rp1,2jt' },
 ];
 
-const FIT_PILLS: readonly { id: FitFilter; label: string }[] = [
-  { id: 'all', label: 'Semua Ukuran' },
-  { id: 'narrow', label: 'Narrow' },
-  { id: 'medium', label: 'Medium' },
-  { id: 'wide', label: 'Wide' },
-  { id: 'lightweight', label: 'Ringan ≤15g' },
+const FIT_OPTIONS: readonly { key: FitFilter; label: string }[] = [
+  { key: 'all', label: 'Semua Ukuran' },
+  { key: 'narrow', label: 'Sempit (S)' },
+  { key: 'medium', label: 'Sedang (M)' },
+  { key: 'wide', label: 'Lebar (L)' },
+  { key: 'lightweight', label: 'Ringan ≤ 15g' },
 ];
+
+const SORT_OPTIONS: readonly { key: SortKey; label: string }[] = [
+  { key: 'featured', label: 'Paling Populer' },
+  { key: 'price-asc', label: 'Harga Terendah' },
+  { key: 'price-desc', label: 'Harga Tertinggi' },
+  { key: 'lightest', label: 'Paling Ringan' },
+];
+
+const FIT_SHORT: Record<FrameFit, string> = {
+  narrow: 'S',
+  medium: 'M',
+  wide: 'L',
+};
 
 export default function FullCatalogExplorer({
   frames,
   initialShape = 'all',
   hideShapeFilter = false,
 }: FullCatalogExplorerProps) {
-  const [shapeFilter, setShapeFilter] = useState<'all' | FrameShape>(initialShape);
-  const [priceFilter, setPriceFilter] = useState<PriceRangeFilter>('all');
+  const [shapeFilter, setShapeFilter] = useState<FrameShape | 'all'>(initialShape);
+  const [priceFilter, setPriceFilter] = useState<PriceFilter>('all');
   const [fitFilter, setFitFilter] = useState<FitFilter>('all');
   const [brandFilter, setBrandFilter] = useState<string>('all');
   const [sortBy, setSortBy] = useState<SortKey>('featured');
-  const [showFilters, setShowFilters] = useState(false);
+  const [desktopFiltersOpen, setDesktopFiltersOpen] = useState(false);
+  const [mobileSheet, setMobileSheet] = useState<'none' | 'sort' | 'filter'>('none');
+  const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
+  const [tryOnSlugs, setTryOnSlugs] = useState<string[]>([]);
 
-  const [selectedVariantByFrame, setSelectedVariantByFrame] = useState<Record<string, string>>(
-    () => {
-      const init: Record<string, string> = {};
-      for (const frame of frames) {
-        const first = frame.variants.find((v) => v.inStock) ?? frame.variants[0];
-        if (first) init[frame.id] = first.id;
-      }
-      return init;
-    }
-  );
+  const brands = useMemo(() => {
+    return Array.from(new Set(frames.map((f) => f.brand))).sort((a, b) => a.localeCompare(b));
+  }, [frames]);
+
+  useEffect(() => {
+    setTryOnSlugs(getTryOnSlugs());
+    const syncTryOn = (e: Event) => {
+      const detail = (e as CustomEvent<{ slugs?: string[] }>).detail;
+      setTryOnSlugs(Array.isArray(detail?.slugs) ? detail.slugs : getTryOnSlugs());
+    };
+    window.addEventListener('try-on-list-changed', syncTryOn);
+    return () => window.removeEventListener('try-on-list-changed', syncTryOn);
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const qBrand = params.get('brand');
     const qShape = params.get('shape');
+    const qPrice = params.get('price');
     const qFit = params.get('fit');
-    if (qBrand) setBrandFilter(qBrand);
-    if (
-      !hideShapeFilter &&
-      (qShape === 'bulat' || qShape === 'kotak' || qShape === 'aviator' || qShape === 'sunglasses')
-    ) {
-      setShapeFilter(qShape);
+    if (qBrand && brands.includes(qBrand)) setBrandFilter(qBrand);
+    if (qShape && ['kotak', 'bulat', 'aviator', 'sunglasses'].includes(qShape)) {
+      setShapeFilter(qShape as FrameShape);
     }
-    if (qFit === 'narrow' || qFit === 'medium' || qFit === 'wide' || qFit === 'lightweight') {
-      setFitFilter(qFit);
+    if (qPrice && ['under-500', '500-1200', 'above-1200'].includes(qPrice)) {
+      setPriceFilter(qPrice as PriceFilter);
     }
-  }, [hideShapeFilter]);
+    if (qFit && ['narrow', 'medium', 'wide', 'lightweight'].includes(qFit)) {
+      setFitFilter(qFit as FitFilter);
+    }
+  }, [brands]);
 
-  const availableBrands = useMemo(() => {
-    return Array.from(new Set(frames.map((f) => f.brand))).sort();
-  }, [frames]);
+  useEffect(() => {
+    if (mobileSheet === 'none') return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileSheet('none');
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [mobileSheet]);
 
   const filtered = useMemo(() => {
-    const list = frames.filter((frame) => {
+    let list = frames.filter((frame) => {
       if (shapeFilter !== 'all' && frame.shape !== shapeFilter) return false;
-      if (priceFilter === 'under-800' && frame.basePrice >= 800000) return false;
-      if (priceFilter === '800-1800' && (frame.basePrice < 800000 || frame.basePrice > 1800000)) {
+      if (brandFilter !== 'all' && frame.brand !== brandFilter) return false;
+      if (priceFilter === 'under-500' && frame.basePrice > 500000) return false;
+      if (priceFilter === '500-1200' && (frame.basePrice <= 500000 || frame.basePrice > 1200000)) {
         return false;
       }
-      if (priceFilter === 'above-1800' && frame.basePrice <= 1800000) return false;
+      if (priceFilter === 'above-1200' && frame.basePrice <= 1200000) return false;
       if (fitFilter === 'lightweight' && frame.dimensions.weightGrams > 15) return false;
-      if (fitFilter !== 'all' && fitFilter !== 'lightweight' && frame.fit !== fitFilter) {
-        return false;
-      }
-      if (brandFilter !== 'all' && frame.brand.toLowerCase() !== brandFilter.toLowerCase()) {
+      if (
+        fitFilter !== 'all' &&
+        fitFilter !== 'lightweight' &&
+        frame.fit !== fitFilter
+      ) {
         return false;
       }
       return true;
     });
 
-    if (sortBy === 'price-asc') return [...list].sort((a, b) => a.basePrice - b.basePrice);
-    if (sortBy === 'price-desc') return [...list].sort((a, b) => b.basePrice - a.basePrice);
-    if (sortBy === 'lightest') {
-      return [...list].sort((a, b) => a.dimensions.weightGrams - b.dimensions.weightGrams);
-    }
+    list = [...list].sort((a, b) => {
+      if (sortBy === 'price-asc') return a.basePrice - b.basePrice;
+      if (sortBy === 'price-desc') return b.basePrice - a.basePrice;
+      if (sortBy === 'lightest') return a.dimensions.weightGrams - b.dimensions.weightGrams;
+      return a.featuredOrder - b.featuredOrder;
+    });
     return list;
-  }, [frames, shapeFilter, priceFilter, fitFilter, brandFilter, sortBy]);
+  }, [frames, shapeFilter, brandFilter, priceFilter, fitFilter, sortBy]);
 
-  const activeSecondaryCount =
+  const activeFilterCount =
+    (shapeFilter !== initialShape ? 1 : 0) +
     (priceFilter !== 'all' ? 1 : 0) +
     (fitFilter !== 'all' ? 1 : 0) +
     (brandFilter !== 'all' ? 1 : 0);
 
-  const hasFilters = shapeFilter !== initialShape || activeSecondaryCount > 0;
-
-  const visibleShapes = SHAPE_PILLS.filter(
-    (p) => p.id === 'all' || frames.some((f) => f.shape === p.id)
-  );
+  const resetAll = () => {
+    setShapeFilter(initialShape);
+    setPriceFilter('all');
+    setFitFilter('all');
+    setBrandFilter('all');
+    setSortBy('featured');
+  };
 
   return (
-    <div className="space-y-5">
-      {/* Ultra-Compact Single-Strip Shape Tabs + Inline Filter/Sort Bar (Row 1 Visible Above Fold on Mobile!) */}
-      <div className="space-y-3">
-        {!hideShapeFilter && (
-          <div
-            role="tablist"
-            aria-label="Saring bentuk bingkai"
-            className="grid border-b border-border-subtle"
-            style={{ gridTemplateColumns: `repeat(${visibleShapes.length}, minmax(0, 1fr))` }}
-          >
-            {visibleShapes.map((pill) => {
-              const active = shapeFilter === pill.id;
-              return (
-                <button
-                  key={pill.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setShapeFilter(pill.id)}
-                  className={`min-h-[44px] cursor-pointer px-1 py-2 text-[12.5px] transition-colors sm:text-[13px] ${
-                    active
-                      ? 'border-b-2 border-primary font-semibold text-primary'
-                      : 'border-b-2 border-transparent font-normal text-muted hover:text-primary'
-                  }`}
-                >
-                  {pill.label}
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        {/* Slim Single-Row Utility Bar: Filter Toggle + Result Count + Anti-Zoom Sort Select */}
-        <div className="flex items-center justify-between gap-2.5 border-b border-border-subtle pb-3">
-          <div className="flex items-center gap-2.5">
+    <div className="space-y-6 pb-20 md:pb-4">
+      {/* Top Bar: Item Count (Exact "11 buah" Reference) + Desktop Filter/Sort Controls */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
+        <div className="flex items-center gap-3">
+          <p className="price-tabular text-[15px] font-medium text-primary">
+            {filtered.length} buah
+          </p>
+          {activeFilterCount > 0 && (
             <button
               type="button"
-              onClick={() => setShowFilters((prev) => !prev)}
-              aria-expanded={showFilters}
-              className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 border px-3.5 text-xs font-medium transition-colors ${
-                showFilters || activeSecondaryCount > 0
-                  ? 'border-primary bg-primary text-white'
-                  : 'border-border-subtle bg-pure text-primary hover:border-primary'
-              }`}
+              onClick={resetAll}
+              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 text-xs font-semibold text-ow-blue hover:underline"
             >
-              <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Filter</span>
-              {activeSecondaryCount > 0 && (
-                <span className="price-tabular text-[11px] opacity-85">
-                  ({activeSecondaryCount})
-                </span>
-              )}
-              <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform ${showFilters ? 'rotate-180' : ''}`}
-                aria-hidden="true"
-              />
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Reset ({activeFilterCount})</span>
             </button>
-
-            <span className="price-tabular hidden text-xs text-secondary sm:inline">
-              {filtered.length} model
-            </span>
-
-            {hasFilters && (
-              <button
-                type="button"
-                onClick={() => {
-                  setShapeFilter(initialShape);
-                  setPriceFilter('all');
-                  setFitFilter('all');
-                  setBrandFilter('all');
-                }}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 text-xs font-medium text-primary underline underline-offset-4"
-              >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Reset</span>
-              </button>
-            )}
-          </div>
-
-          <div className="flex items-center gap-2">
-            <label htmlFor="full-catalog-sort" className="sr-only sm:not-sr-only sm:text-xs sm:text-secondary">
-              Urutkan:
-            </label>
-            <select
-              id="full-catalog-sort"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortKey)}
-              className="h-[44px] cursor-pointer border border-border-subtle bg-pure px-3 py-0 text-[16px] leading-[42px] font-medium text-primary focus:border-primary focus:outline-none sm:text-xs"
-            >
-              <option value="featured">Paling Populer</option>
-              <option value="price-asc">Harga Terendah</option>
-              <option value="price-desc">Harga Tertinggi</option>
-              <option value="lightest">Paling Ringan</option>
-            </select>
-          </div>
+          )}
         </div>
 
-        {/* Clean Collapsible Architectural Filter Drawer */}
-        {showFilters && (
-          <div className="grid grid-cols-1 gap-5 border-b border-border-subtle bg-surface-alt p-4 sm:p-6 md:grid-cols-12">
-            <div className="space-y-2 md:col-span-5">
-              <p className="eyebrow-label">Rentang Harga</p>
-              <div className="flex flex-wrap gap-1.5">
-                {PRICE_PILLS.map((pill) => {
-                  const active = priceFilter === pill.id;
-                  return (
-                    <button
-                      key={pill.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setPriceFilter(pill.id)}
-                      className={`min-h-[40px] cursor-pointer border px-3 text-xs font-medium transition-colors ${
-                        active
-                          ? 'border-primary bg-primary text-white'
-                          : 'border-border-subtle bg-pure text-secondary hover:border-primary hover:text-primary'
-                      }`}
-                    >
-                      {pill.label}
-                    </button>
-                  );
-                })}
-              </div>
+        {/* Desktop Filter & Sort Bar */}
+        <div className="hidden items-center gap-3 md:flex">
+          {!hideShapeFilter && (
+            <div className="flex items-center gap-1.5">
+              {SHAPE_OPTIONS.map((opt) => {
+                const active = shapeFilter === opt.key;
+                return (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setShapeFilter(opt.key)}
+                    className={`min-h-[38px] cursor-pointer border px-3.5 text-xs font-semibold transition-colors ${
+                      active
+                        ? 'border-primary bg-primary text-white'
+                        : 'border-border-subtle bg-pure text-secondary hover:border-primary hover:text-primary'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
             </div>
+          )}
 
-            <div className="space-y-2 md:col-span-4">
-              <p className="eyebrow-label">Ukuran &amp; Bobot</p>
-              <div className="flex flex-wrap gap-1.5">
-                {FIT_PILLS.map((pill) => {
-                  const active = fitFilter === pill.id;
-                  return (
-                    <button
-                      key={pill.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setFitFilter(pill.id)}
-                      className={`min-h-[40px] cursor-pointer border px-3 text-xs font-medium transition-colors ${
-                        active
-                          ? 'border-primary bg-primary text-white'
-                          : 'border-border-subtle bg-pure text-secondary hover:border-primary hover:text-primary'
-                      }`}
-                    >
-                      {pill.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+          <button
+            type="button"
+            onClick={() => setDesktopFiltersOpen((prev) => !prev)}
+            aria-expanded={desktopFiltersOpen}
+            className={`inline-flex h-[38px] cursor-pointer items-center gap-1.5 rounded-[6px] border px-4 text-xs font-bold transition-colors ${
+              desktopFiltersOpen || activeFilterCount > 0
+                ? 'border-ink-dark bg-ink-dark text-white'
+                : 'border-border-mid bg-pure text-primary hover:border-primary'
+            }`}
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Filter</span>
+            {activeFilterCount > 0 && <span>({activeFilterCount})</span>}
+          </button>
 
-            <div className="space-y-2 md:col-span-3">
-              <label htmlFor="catalog-brand-select" className="eyebrow-label block">
-                Merek
-              </label>
-              <select
-                id="catalog-brand-select"
-                value={brandFilter}
-                onChange={(e) => setBrandFilter(e.target.value)}
-                className="min-h-[44px] w-full cursor-pointer border border-border-subtle bg-pure px-3 text-[16px] font-medium text-primary focus:border-primary focus:outline-none sm:text-xs"
-              >
-                <option value="all">Semua Merek ({availableBrands.length})</option>
-                {availableBrands.map((b) => (
-                  <option key={b} value={b}>
-                    {b}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-        )}
+          <select
+            id="desktop-catalog-sort"
+            aria-label="Urutkan produk"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as SortKey)}
+            className="h-[38px] cursor-pointer rounded-[6px] border border-border-mid bg-pure px-3 text-xs font-semibold text-primary focus:border-primary focus:outline-none"
+          >
+            {SORT_OPTIONS.map((opt) => (
+              <option key={opt.key} value={opt.key}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
-      {/* Pure Studio 2-Col Mobile / 3-Col Desktop Product Grid */}
+      {/* Collapsible Desktop Secondary Filter Panel */}
+      {desktopFiltersOpen && (
+        <div className="hidden grid-cols-12 gap-6 border border-border-subtle bg-surface p-6 md:grid">
+          <div className="col-span-4 space-y-2">
+            <p className="text-xs font-bold text-primary">Rentang Harga</p>
+            <div className="flex flex-wrap gap-1.5">
+              {PRICE_OPTIONS.map((opt) => (
+                <button
+                  key={opt.key}
+                  type="button"
+                  onClick={() => setPriceFilter(opt.key)}
+                  className={`min-h-[34px] cursor-pointer border px-3 text-xs font-medium transition-colors ${
+                    priceFilter === opt.key
+                      ? 'border-primary bg-primary text-white'
+                      : 'border-border-subtle bg-pure text-secondary hover:border-primary'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="col-span-4 space-y-2">
+            <p className="text-xs font-bold text-primary">Ukuran &amp; Berat</p>
+            <div className="flex flex-wrap gap-1.5">
+              {FIT_OPTIONS.map((opt) => (
+                <button
+                  key={opt.key}
+                  type="button"
+                  onClick={() => setFitFilter(opt.key)}
+                  className={`min-h-[34px] cursor-pointer border px-3 text-xs font-medium transition-colors ${
+                    fitFilter === opt.key
+                      ? 'border-primary bg-primary text-white'
+                      : 'border-border-subtle bg-pure text-secondary hover:border-primary'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="col-span-4 space-y-2">
+            <p className="text-xs font-bold text-primary">Merek</p>
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setBrandFilter('all')}
+                className={`min-h-[34px] cursor-pointer border px-3 text-xs font-medium transition-colors ${
+                  brandFilter === 'all'
+                    ? 'border-primary bg-primary text-white'
+                    : 'border-border-subtle bg-pure text-secondary hover:border-primary'
+                }`}
+              >
+                Semua
+              </button>
+              {brands.map((brand) => (
+                <button
+                  key={brand}
+                  type="button"
+                  onClick={() => setBrandFilter(brand)}
+                  className={`min-h-[34px] cursor-pointer border px-3 text-xs font-medium transition-colors ${
+                    brandFilter === brand
+                      ? 'border-primary bg-primary text-white'
+                      : 'border-border-subtle bg-pure text-secondary hover:border-primary'
+                  }`}
+                >
+                  {brand}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Product Grid: EXACT 1-Column Stacked Cards on Mobile (Reference PLP) -> 2/3-Col on Tablet/Desktop */}
       {filtered.length === 0 ? (
-        <div className="border border-border-subtle bg-surface-alt px-6 py-12 text-center">
-          <p className="text-sm font-medium text-primary">
-            Tidak ada model yang sesuai kombinasi filter tersebut.
+        <div className="border border-border-subtle bg-surface px-6 py-14 text-center">
+          <p className="text-base font-medium text-primary">
+            Belum ada frame yang cocok dengan kombinasi filter ini.
           </p>
           <button
             type="button"
-            onClick={() => {
-              setShapeFilter(initialShape);
-              setPriceFilter('all');
-              setFitFilter('all');
-              setBrandFilter('all');
-            }}
-            className="ow-btn-pill mt-4 cursor-pointer"
+            onClick={resetAll}
+            className="ow-btn-rect mt-5 cursor-pointer"
           >
-            Tampilkan Semua Model
+            Tampilkan Semua Frame
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-x-3.5 gap-y-8 sm:gap-x-6 sm:gap-y-11 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-y-10 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-12">
           {filtered.map((frame) => {
-            const activeVariantId = selectedVariantByFrame[frame.id] ?? frame.variants[0]?.id;
+            const activeVariantId = selectedVariants[frame.id] ?? frame.variants[0]?.id;
             const activeVariant =
               frame.variants.find((v) => v.id === activeVariantId) ?? frame.variants[0];
-            if (!activeVariant) return null;
+            const isSaved = tryOnSlugs.includes(frame.slug);
 
             return (
               <article key={frame.id} className="group flex flex-col">
-                <a
-                  href={`/koleksi/${frame.slug}`}
-                  aria-label={`Lihat detail ${frame.brand} ${frame.modelName}`}
-                  className="relative block aspect-[4/3] overflow-hidden rounded-lg bg-surface"
-                >
-                  <img
-                    src={activeVariant.frontImage}
-                    alt={`${frame.brand} ${frame.modelName} warna ${activeVariant.name}`}
-                    width="900"
-                    height="675"
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-opacity duration-400 group-hover:opacity-0"
-                  />
-                  <img
-                    src={activeVariant.angleImage}
-                    alt={`${frame.brand} ${frame.modelName} dipakai model`}
-                    width="900"
-                    height="675"
-                    loading="lazy"
-                    decoding="async"
-                    aria-hidden="true"
-                    className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-all duration-400 group-hover:scale-[1.03] group-hover:opacity-100"
-                  />
-                </a>
+                {/* Large #F8F8F8 Studio Photo Container + Bottom-Right Circular Favorite/Try-On Button */}
+                <div className="relative aspect-[4/3.6] overflow-hidden bg-surface">
+                  <a
+                    href={`/koleksi/${frame.slug}`}
+                    aria-label={`Lihat detail ${frame.brand} ${frame.modelName}`}
+                    className="flex h-full w-full items-center justify-center p-6"
+                  >
+                    <img
+                      src={activeVariant?.frontImage ?? ''}
+                      alt={`${frame.brand} ${frame.modelName} warna ${activeVariant?.name ?? ''}`}
+                      width="480"
+                      height="360"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </a>
 
-                <div className="mt-3 flex flex-1 flex-col justify-between space-y-1">
-                  <div>
-                    <p className="price-tabular truncate text-[10px] font-medium tracking-[0.12em] text-muted uppercase">
-                      {frame.brand} · {frame.dimensions.lensWidthMm}□{frame.dimensions.bridgeMm} ·{' '}
-                      {frame.dimensions.weightGrams}g
-                    </p>
-
-                    <h3 className="mt-0.5 line-clamp-2 text-[13px] font-medium leading-snug text-primary sm:line-clamp-1 sm:text-[15px]">
-                      <a href={`/koleksi/${frame.slug}`} className="hover:opacity-65">
-                        {frame.modelName}
-                      </a>
-                    </h3>
-
-                    <p className="price-tabular mt-0.5 text-[13.5px] font-semibold text-primary sm:text-[15px]">
-                      {formatRupiah(frame.basePrice)}
-                    </p>
-                  </div>
-
-                  {/* Accessible 44px-Tall Interactive Swatches */}
-                  <div className="-ml-2 flex items-center pt-0.5">
-                    {frame.variants.map((variant) => {
-                      const isSelected = variant.id === activeVariant.id;
-                      return (
-                        <button
-                          key={variant.id}
-                          type="button"
-                          onClick={() =>
-                            setSelectedVariantByFrame((prev) => ({
-                              ...prev,
-                              [frame.id]: variant.id,
-                            }))
-                          }
-                          aria-label={`Pilih warna ${variant.name}`}
-                          aria-pressed={isSelected}
-                          className="inline-flex h-11 w-9 cursor-pointer items-center justify-center"
-                        >
-                          <span
-                            style={{ backgroundColor: variant.hex }}
-                            className={`block h-3.5 w-3.5 rounded-full border border-black/20 ${
-                              isSelected ? 'ring-2 ring-primary ring-offset-2 ring-offset-pure' : ''
-                            }`}
-                          />
-                        </button>
-                      );
-                    })}
-                  </div>
+                  <button
+                    type="button"
+                    aria-pressed={isSaved}
+                    aria-label={
+                      isSaved
+                        ? `Hapus ${frame.brand} ${frame.modelName} dari daftar coba`
+                        : `Simpan ${frame.brand} ${frame.modelName} ke daftar coba`
+                    }
+                    onClick={() => toggleTryOnSlug(frame.slug)}
+                    className={`absolute right-3.5 bottom-3.5 inline-flex h-[48px] w-[48px] cursor-pointer flex-col items-center justify-center rounded-full border bg-pure shadow-[0_2px_10px_rgba(0,0,0,0.08)] transition-colors ${
+                      isSaved
+                        ? 'border-primary text-ow-red'
+                        : 'border-border-subtle text-primary hover:border-primary'
+                    }`}
+                  >
+                    <Heart
+                      className="h-4 w-4"
+                      fill={isSaved ? 'currentColor' : 'none'}
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
+                    <span className="price-tabular text-[10px] font-medium leading-none mt-0.5 text-secondary">
+                      {isSaved ? '1' : '0'}
+                    </span>
+                  </button>
                 </div>
+
+                {/* Circular 28x28px Color Swatches with #000000 Outer Active Ring */}
+                <div className="mt-4 flex flex-wrap items-center gap-2.5" role="group" aria-label={`Pilihan warna ${frame.modelName}`}>
+                  {frame.variants.map((variant) => {
+                    const selected = variant.id === activeVariant?.id;
+                    return (
+                      <button
+                        key={variant.id}
+                        type="button"
+                        aria-label={`Pilih warna ${variant.name}`}
+                        aria-pressed={selected}
+                        onClick={() =>
+                          setSelectedVariants((prev) => ({ ...prev, [frame.id]: variant.id }))
+                        }
+                        className={`inline-flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-full border transition-all ${
+                          selected
+                            ? 'border-primary p-[3px]'
+                            : 'border-transparent p-[3px] hover:border-border-mid'
+                        }`}
+                      >
+                        <span
+                          className="h-[26px] w-[26px] rounded-full border border-black/15"
+                          style={{ backgroundColor: variant.hex }}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Brand -> Model / Size -> Price */}
+                <a href={`/koleksi/${frame.slug}`} className="mt-3 block space-y-1">
+                  <p className="text-[15.5px] font-bold text-primary group-hover:underline underline-offset-4">
+                    {frame.brand}
+                  </p>
+                  <p className="text-[12.5px] text-secondary">
+                    {frame.modelName} · {activeVariant?.name} / Size: {FIT_SHORT[frame.fit]}
+                  </p>
+                  <p className="price-tabular pt-0.5 text-[15px] font-semibold text-primary">
+                    {formatRupiah(frame.basePrice)}
+                  </p>
+                  <p className="text-[11px] text-secondary">
+                    Sudah termasuk lensa standar CRMC Rp 0
+                  </p>
+                </a>
               </article>
             );
           })}
+        </div>
+      )}
+
+      {/* Mobile Floating Sticky Bottom 2-Button Bar (Opaque White Tray Prevents Text Peeking) */}
+      <div className="fixed inset-x-0 bottom-0 z-[42] border-t border-border-subtle bg-pure px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] md:hidden">
+        <div className="mx-auto flex w-full max-w-[360px] items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setMobileSheet('sort')}
+            className="inline-flex h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-[8px] border border-border-mid bg-pure px-4 text-[13px] font-bold text-primary"
+          >
+            <ArrowUpDown className="h-4 w-4" aria-hidden="true" />
+            <span>Atur urutan</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileSheet('filter')}
+            className="inline-flex h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-[8px] border border-ink-dark bg-ink-dark px-4 text-[13px] font-bold text-white"
+          >
+            <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+            <span>Filter{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Sort / Filter Bottom Sheet */}
+      {mobileSheet !== 'none' && (
+        <div
+          role="presentation"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setMobileSheet('none');
+          }}
+          className="fixed inset-0 z-[70] flex items-end bg-black/50 md:hidden"
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={mobileSheet === 'sort' ? 'Atur urutan produk' : 'Filter produk'}
+            className="flex max-h-[82dvh] w-full flex-col overflow-hidden rounded-t-2xl bg-pure"
+          >
+            <div className="flex items-center justify-between border-b border-border-subtle px-5 py-4">
+              <p className="text-[15px] font-bold text-primary">
+                {mobileSheet === 'sort' ? 'Atur urutan' : 'Filter kacamata'}
+              </p>
+              <button
+                type="button"
+                aria-label="Tutup panel"
+                onClick={() => setMobileSheet('none')}
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center text-primary"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="overflow-y-auto px-5 py-4">
+              {mobileSheet === 'sort' ? (
+                <div className="space-y-2">
+                  {SORT_OPTIONS.map((opt) => {
+                    const active = sortBy === opt.key;
+                    return (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        onClick={() => {
+                          setSortBy(opt.key);
+                          setMobileSheet('none');
+                        }}
+                        className={`flex min-h-[48px] w-full cursor-pointer items-center justify-between border px-4 text-sm font-semibold ${
+                          active
+                            ? 'border-primary bg-primary text-white'
+                            : 'border-border-subtle bg-pure text-primary'
+                        }`}
+                      >
+                        <span>{opt.label}</span>
+                        {active && <span className="text-xs">Aktif</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="space-y-5">
+                  {!hideShapeFilter && (
+                    <div className="space-y-2">
+                      <p className="text-xs font-bold text-primary">Tipe / Bentuk</p>
+                      <div className="flex flex-wrap gap-2">
+                        {SHAPE_OPTIONS.map((opt) => (
+                          <button
+                            key={opt.key}
+                            type="button"
+                            onClick={() => setShapeFilter(opt.key)}
+                            className={`min-h-[40px] cursor-pointer border px-3.5 text-xs font-semibold ${
+                              shapeFilter === opt.key
+                                ? 'border-primary bg-primary text-white'
+                                : 'border-border-subtle bg-pure text-secondary'
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="space-y-2">
+                    <p className="text-xs font-bold text-primary">Rentang Harga</p>
+                    <div className="flex flex-wrap gap-2">
+                      {PRICE_OPTIONS.map((opt) => (
+                        <button
+                          key={opt.key}
+                          type="button"
+                          onClick={() => setPriceFilter(opt.key)}
+                          className={`min-h-[40px] cursor-pointer border px-3.5 text-xs font-semibold ${
+                            priceFilter === opt.key
+                              ? 'border-primary bg-primary text-white'
+                              : 'border-border-subtle bg-pure text-secondary'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <p className="text-xs font-bold text-primary">Ukuran &amp; Berat</p>
+                    <div className="flex flex-wrap gap-2">
+                      {FIT_OPTIONS.map((opt) => (
+                        <button
+                          key={opt.key}
+                          type="button"
+                          onClick={() => setFitFilter(opt.key)}
+                          className={`min-h-[40px] cursor-pointer border px-3.5 text-xs font-semibold ${
+                            fitFilter === opt.key
+                              ? 'border-primary bg-primary text-white'
+                              : 'border-border-subtle bg-pure text-secondary'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <p className="text-xs font-bold text-primary">Merek</p>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setBrandFilter('all')}
+                        className={`min-h-[40px] cursor-pointer border px-3.5 text-xs font-semibold ${
+                          brandFilter === 'all'
+                            ? 'border-primary bg-primary text-white'
+                            : 'border-border-subtle bg-pure text-secondary'
+                        }`}
+                      >
+                        Semua
+                      </button>
+                      {brands.map((brand) => (
+                        <button
+                          key={brand}
+                          type="button"
+                          onClick={() => setBrandFilter(brand)}
+                          className={`min-h-[40px] cursor-pointer border px-3.5 text-xs font-semibold ${
+                            brandFilter === brand
+                              ? 'border-primary bg-primary text-white'
+                              : 'border-border-subtle bg-pure text-secondary'
+                          }`}
+                        >
+                          {brand}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {mobileSheet === 'filter' && (
+              <div className="flex items-center gap-2.5 border-t border-border-subtle bg-pure px-5 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+                <button
+                  type="button"
+                  onClick={resetAll}
+                  className="h-[46px] flex-1 cursor-pointer rounded-[6px] border border-border-mid bg-pure text-xs font-bold text-primary"
+                >
+                  Reset
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMobileSheet('none')}
+                  className="h-[46px] flex-[2] cursor-pointer rounded-[6px] bg-ink-dark text-xs font-bold text-white"
+                >
+                  Tampilkan ({filtered.length} buah)
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       )}
     </div>

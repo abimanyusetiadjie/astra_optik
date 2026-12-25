@@ -1,0 +1,125 @@
+---
+import { storeConfig } from '../../data/store';
+
+interface BrandTile {
+  prefix?: string;
+  title: string;
+  href: string;
+  image: string;
+  alt: string;
+}
+
+const brandTiles: readonly BrandTile[] = [
+  {
+    prefix: storeConfig.brandName.toUpperCase(),
+    title: 'ESSENTIAL',
+    href: '/kacamata?price=under-500',
+    image: '/images/categories/cat-optical.webp',
+    alt: 'Koleksi frame esensial harian mulai Rp250.000',
+  },
+  {
+    prefix: storeConfig.brandName.toUpperCase(),
+    title: 'AIR',
+    href: '/kacamata?fit=lightweight',
+    image: '/images/frames/new-balance-nb09284-ultralight-matte-charcoal-angle.webp',
+    alt: 'Koleksi frame ultra-ringan di bawah 15 gram',
+  },
+  {
+    prefix: storeConfig.brandName.toUpperCase(),
+    title: 'SUN',
+    href: '/kacamata-hitam',
+    image: '/images/categories/cat-sunglasses.webp',
+    alt: 'Koleksi kacamata hitam polarized UV400',
+  },
+  {
+    title: 'RAY-BAN',
+    href: '/kacamata?brand=Ray-Ban',
+    image: '/images/frames/rayban-rx5154-clubmaster-black-gold-detail.webp',
+    alt: 'Koleksi kacamata resmi Ray-Ban',
+  },
+  {
+    title: 'MOSCOT',
+    href: '/kacamata?brand=Moscot',
+    image: '/images/frames/moscot-lemtosh-optical-tortoise-detail.webp',
+    alt: 'Koleksi kacamata klasik Moscot',
+  },
+  {
+    title: 'OAKLEY',
+    href: '/kacamata?brand=Oakley',
+    image: '/images/frames/oakley-oo9102-holbrook-sun-matte-black-prizm-angle.webp',
+    alt: 'Koleksi sunglasses aktif Oakley',
+  },
+  {
+    title: 'BOSS',
+    href: '/kacamata?brand=Boss',
+    image: '/images/frames/boss-1458-titanium-champagne-gold-detail.webp',
+    alt: 'Koleksi frame titanium Boss',
+  },
+  {
+    title: 'LEVI’S',
+    href: '/kacamata?brand=Levi%27s',
+    image: '/images/frames/levis-lv5016-heritage-round-antique-bronze-detail.webp',
+    alt: 'Koleksi frame kasual Levi’s',
+  },
+];
+---
+
+<!-- Brand Populer: Exact 4x2 Desktop / 2x4 Mobile 1:1 Photo Tile Grid -->
+<section
+  id="brands"
+  aria-labelledby="popular-brands-heading"
+  class="w-full bg-pure py-12 md:py-16"
+>
+  <div class="mx-auto max-w-[1040px] px-4 md:px-6">
+    <h2
+      id="popular-brands-heading"
+      class="ow-section-title text-center text-[24px] md:text-[32px]"
+    >
+      Brand populer
+    </h2>
+
+    <div class="mt-8 grid grid-cols-2 gap-3 md:mt-10 md:grid-cols-4 md:gap-4">
+      {
+        brandTiles.map((tile) => (
+          <a
+            href={tile.href}
+            class="group relative aspect-square overflow-hidden bg-surface"
+          >
+            <img
+              src={tile.image}
+              alt={tile.alt}
+              width="250"
+              height="250"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div
+              aria-hidden="true"
+              class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"
+            />
+            <div class="absolute inset-x-3 bottom-3.5 flex items-center justify-center gap-2 text-center text-white">
+              {tile.prefix && (
+                <>
+                  <span class="text-[9px] font-bold tracking-[0.14em] text-white/90 uppercase">
+                    {tile.prefix}
+                  </span>
+                  <span aria-hidden="true" class="h-3.5 w-px bg-white/75" />
+                </>
+              )}
+              <span class="text-[14px] font-bold tracking-[0.16em] uppercase sm:text-[16px]">
+                {tile.title}
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="mt-9 flex justify-center md:mt-11">
+      <a href="/merek" class="ow-btn-rect">
+        VIEW MORE
+      </a>
+    </div>
+  </div>
+</section>

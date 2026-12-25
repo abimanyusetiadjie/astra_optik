@@ -4,43 +4,37 @@ import FullCatalogExplorer from '../components/catalog/FullCatalogExplorer';
 import { opticalEyeglasses } from '../data/frames';
 import { storeConfig } from '../data/store';
 
-const pageTitle = `Koleksi Kacamata Optik Multi-Brand — ${storeConfig.brandName}`;
-const pageDescription = `Jelajahi ${opticalEyeglasses.length} model kacamata optik original multi-brand mulai Rp250.000 sudah termasuk lensa standar CRMC gratis (+Rp0) di ${storeConfig.brandName}.`;
+const pageTitle = `Kacamata Daftar Produk — ${storeConfig.brandName}`;
+const pageDescription = `Jelajahi ${opticalEyeglasses.length} model kacamata optik original multi-brand mulai Rp250.000 sudah termasuk lensa standar CRMC Rp 0 di ${storeConfig.brandName}.`;
 ---
 
 <BaseLayout
   title={pageTitle}
   description={pageDescription}
   ogImage="/images/categories/cat-optical.webp"
+  hasMobileStickyBar={true}
 >
-  <!-- Compact Architectural Header so Row 1 of Glasses Appears Above the Fold on Mobile -->
-  <section class="border-b border-border-subtle bg-pure pt-5 pb-5 md:pt-10 md:pb-8">
-    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-      <div class="flex flex-col justify-between gap-3 md:flex-row md:items-end">
-        <div class="space-y-1">
-          <p class="eyebrow-label">KACAMATA OPTIK · {opticalEyeglasses.length} MODEL</p>
-          <h1 class="editorial-serif text-[26px] text-primary sm:text-[36px]">
-            Koleksi Kacamata Optik
-          </h1>
-          <p class="max-w-xl text-xs leading-relaxed text-secondary sm:text-[13.5px]">
-            Mulai <strong class="font-medium text-primary">Rp250.000</strong> termasuk lensa standar
-            CRMC Rp0 &amp; cek mata presisi gratis.
-          </p>
-        </div>
+  <section class="border-b border-border-subtle bg-pure pt-4 pb-6 md:pt-8 md:pb-8">
+    <div class="mx-auto max-w-[1140px] px-4 md:px-6">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[11px] text-muted">
+        <a href="/" class="hover:text-primary">TOP</a>
+        <span aria-hidden="true">&gt;</span>
+        <span class="font-bold text-primary">Kacamata Daftar produk</span>
+      </nav>
 
-        <button
-          type="button"
-          data-open-style-finder
-          class="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center self-start text-xs font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary md:self-auto"
-        >
-          Bingung pilih? Mulai Quiz Bentuk Wajah →
-        </button>
-      </div>
+      <h1 class="mt-4 text-[22px] font-bold tracking-tight text-primary sm:text-[28px]">
+        Kacamata Daftar produk
+      </h1>
+      <p class="mt-2.5 max-w-2xl text-[12.5px] leading-relaxed text-secondary sm:text-[13.5px]">
+        Seluruh kacamata {storeConfig.brandName} sudah termasuk lensa standar CRMC Rp 0 dengan
+        perlindungan sinar UV dan lapisan anti-pantul. Tersedia pilihan upgrade lensa Blueray,
+        Bluechromic, High-Index 1.67, dan Progresif sesuai kebutuhan Anda.
+      </p>
     </div>
   </section>
 
-  <section class="bg-pure py-5 pb-14 md:py-10 md:pb-20">
-    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+  <section class="bg-pure pt-5 pb-12 md:pt-8 md:pb-16">
+    <div class="mx-auto max-w-[1140px] px-4 md:px-6">
       <FullCatalogExplorer client:load frames={opticalEyeglasses} />
     </div>
   </section>

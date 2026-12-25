@@ -1,16 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/home/Hero.astro';
-import EyewearShowcase from '../components/home/EyewearShowcase';
-import CategorySplit from '../components/home/CategorySplit.astro';
-import JinsEyewearTech from '../components/home/JinsEyewearTech';
-import BrandStrip from '../components/home/BrandStrip.astro';
-import StoreLocation from '../components/home/StoreLocation.astro';
+import HeroShowcase from '../components/home/HeroShowcase';
+import RankingShowcase from '../components/home/RankingShowcase';
+import ServicesHighlight from '../components/home/ServicesHighlight.astro';
+import FrameSearchMatrix from '../components/home/FrameSearchMatrix';
+import PopularBrandsGrid from '../components/home/PopularBrandsGrid.astro';
+import StoreInformation from '../components/home/StoreInformation.astro';
+import StoreSearchMap from '../components/home/StoreSearchMap';
+import BentoCollections from '../components/home/BentoCollections.astro';
+import CarePromiseBanner from '../components/home/CarePromiseBanner.astro';
 import { sortedCuratedFrames } from '../data/frames';
-import { storeConfig } from '../data/store';
+import { storeBranches, storeConfig } from '../data/store';
 
-const pageTitle = `${storeConfig.brandName} — Kacamata Mulai Rp250rb Gratis Lensa CRMC`;
-const pageDescription = `${storeConfig.tagline}. Koleksi ${sortedCuratedFrames.length} kacamata optik & sunglasses original mulai Rp250.000 sudah termasuk lensa standar CRMC Rp0 dan cek mata gratis di 3 cabang Jabodetabek.`;
+const pageTitle = `${storeConfig.brandName} — Kacamata Mulai Rp250rb Gratis Lensa CRMC Rp 0`;
+const pageDescription = `${storeConfig.tagline}. Koleksi ${sortedCuratedFrames.length} kacamata optik & sunglasses original mulai Rp250.000 sudah termasuk lensa standar CRMC Rp 0 dan cek mata gratis di ${storeBranches.length} cabang Jabodetabek.`;
 ---
 
 <BaseLayout
@@ -18,21 +21,30 @@ const pageDescription = `${storeConfig.tagline}. Koleksi ${sortedCuratedFrames.l
   description={pageDescription}
   ogImage="/images/hero/hero-editorial.webp"
 >
-  <!-- 1. Full-Bleed Warby Parker Split Clean x JINS Editorial Hero + 3-Pillar Hairline Band -->
-  <Hero />
+  <!-- 1. Full-Bleed Campaign Hero Carousel + Mobile Rp 0 Card -->
+  <HeroShowcase client:load />
 
-  <!-- 2. Unified Flagship Eyewear Gallery (Terlaris / Optik / Sunglasses / Ringan) -->
-  <EyewearShowcase client:load frames={sortedCuratedFrames} />
+  <!-- 2. Weekly Ranking / Produk Baru / Rekomendasi Staf Slider (3-Col Desktop / 2-Col Mobile) -->
+  <RankingShowcase client:load frames={sortedCuratedFrames} />
 
-  <!-- 3. Full-Bleed Editorial Category Split (Optik vs Sunglasses) + 4-Col Shape Index -->
-  <CategorySplit />
+  <!-- 3. Full-Bleed #E3E3E3 Layanan Banner (Rp. 0 CRMC + Angled Frame Visual) -->
+  <ServicesHighlight />
 
-  <!-- 4. Full-Bleed Tokyo Cream Craftsmanship + Technical Optical Lens Blueprint Matrix -->
-  <JinsEyewearTech client:visible />
+  <!-- 4. Mencari Kacamata (4-Tab Rectangular Bar + 4x2 Desktop / 2x4 Mobile Shape SVG Grid) -->
+  <FrameSearchMatrix client:visible />
 
-  <!-- 5. Symmetrical 6-Partner Official Brand Strip -->
-  <BrandStrip />
+  <!-- 5. Brand Populer (4x2 Desktop / 2x4 Mobile Square Photo Tiles) -->
+  <PopularBrandsGrid />
 
-  <!-- 6. Full-Bleed Interactive 3-Branch Store Locator -->
-  <StoreLocation />
+  <!-- 6. Information (Left Intro + Link-Blue CTA | Right 3-Col Guide Cards) -->
+  <StoreInformation />
+
+  <!-- 7. Pencarian Toko (Vector Indonesia Map + Dark Store Badge + Floating White Card) -->
+  <StoreSearchMap client:visible />
+
+  <!-- 8. Berita Terbaru (1 Large Square + 2x2 Square Asymmetric Bento Grid) -->
+  <BentoCollections />
+
+  <!-- 9. Full-Bleed Editorial Care & Free Eye Check Banner -->
+  <CarePromiseBanner />
 </BaseLayout>

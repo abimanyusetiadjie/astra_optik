@@ -2,7 +2,7 @@
 import { storeBranches, storeConfig } from '../../data/store';
 import { sortedCuratedFrames } from '../../data/frames';
 import { upgradeLensPackages } from '../../data/lenses';
-import { formatAddonRupiah, formatRupiah } from '../../lib/format';
+import { formatAddonRupiah } from '../../lib/format';
 import { buildGeneralConsultUrl } from '../../lib/whatsapp';
 
 interface Props {
@@ -10,33 +10,50 @@ interface Props {
 }
 
 const { currentPath = '/' } = Astro.props;
-const featuredFrame = sortedCuratedFrames[0];
-const branchSummary = storeBranches.map((branch) => branch.shortLabel).join(' · ');
-const storeHoursShort = storeConfig.openingHours[0]?.hours ?? '10.00 – 21.00 WIB';
 const whatsappConsultUrl = buildGeneralConsultUrl();
 
-const mobilePrimaryLinks = [
-  { label: 'Kacamata', href: '/kacamata', matchPrefix: '/koleksi' },
-  { label: 'Sunglasses', href: '/kacamata-hitam' },
-  { label: 'Lensa', href: '/lensa-dan-layanan' },
-  { label: 'Softlens', href: '/softlens' },
-  { label: 'Merek', href: '/merek' },
-] as const;
-
-const navLinks = [
+const desktopNavLinks = [
   { id: 'kacamata', label: 'Kacamata', href: '/kacamata', hasMenu: true },
-  { id: 'sunglasses', label: 'Sunglasses', href: '/kacamata-hitam', hasMenu: false },
-  { id: 'lensa', label: 'Lensa & Softlens', href: '/lensa-dan-layanan', hasMenu: true },
-  { id: 'cabang', label: `Cabang (${storeBranches.length})`, href: '/lokasi', hasMenu: true },
+  { id: 'sunglasses', label: 'Kacamata hitam', href: '/kacamata-hitam', hasMenu: false },
+  { id: 'lensa', label: 'Lensa', href: '/lensa-dan-layanan', hasMenu: true },
+  { id: 'layanan', label: 'Layanan', href: '/softlens', hasMenu: true },
+  { id: 'toko', label: 'Pencarian toko', href: '/lokasi', hasMenu: true },
 ] as const;
 
-const mobileQuickStrip = [
-  { label: 'Kacamata', href: '/kacamata' },
-  { label: 'Sunglasses', href: '/kacamata-hitam' },
-  { label: 'Lensa', href: '/lensa-dan-layanan' },
-  { label: 'Softlens', href: '/softlens' },
-  { label: 'Cabang', href: '/lokasi' },
+const mobileBrandCards = [
+  {
+    title: 'ASTRA | ESSENTIAL',
+    href: '/kacamata?price=under-500',
+    image: '/images/frames/moscot-lemtosh-optical-tortoise-front.webp',
+  },
+  {
+    title: 'ASTRA | AIR RINGAN',
+    href: '/kacamata?fit=lightweight',
+    image: '/images/frames/new-balance-nb09284-ultralight-matte-charcoal-front.webp',
+  },
+  {
+    title: 'RAY-BAN',
+    href: '/kacamata?brand=Ray-Ban',
+    image: '/images/frames/rayban-rx5154-clubmaster-black-gold-front.webp',
+  },
+  {
+    title: 'MOSCOT',
+    href: '/kacamata?brand=Moscot',
+    image: '/images/frames/moscot-lemtosh-optical-black-front.webp',
+  },
+  {
+    title: 'BOSS TITANIUM',
+    href: '/kacamata?brand=Boss',
+    image: '/images/frames/boss-1458-titanium-champagne-gold-front.webp',
+  },
+  {
+    title: 'SUNGLASSES',
+    href: '/kacamata-hitam',
+    image: '/images/frames/oakley-oo9102-holbrook-sun-matte-black-prizm-front.webp',
+  },
 ] as const;
+
+const featuredOptical = sortedCuratedFrames.slice(0, 4);
 
 function isActive(prefix: string): boolean {
   return currentPath === prefix || currentPath.startsWith(`${prefix}/`);
@@ -46,236 +63,244 @@ function isActive(prefix: string): boolean {
 <header
   id="site-navbar"
   data-scrolled="false"
-  class="sticky top-0 z-40 w-full bg-pure pt-[env(safe-area-inset-top)] transition-shadow duration-200 data-[scrolled=true]:shadow-[0_4px_20px_rgba(17,17,17,0.06)]"
+  class="sticky top-0 z-50 w-full border-b border-border-subtle bg-pure pt-[env(safe-area-inset-top)] transition-shadow duration-200 data-[scrolled=true]:shadow-[0_2px_12px_rgba(0,0,0,0.06)]"
 >
-  <!-- Top Bar: Centered Wordmark on Mobile (JINS x Warby Parker Symmetry) | Full Editorial Bar on Desktop -->
-  <div class="border-b border-border-subtle">
-    <div class="relative mx-auto flex h-[54px] max-w-[1440px] items-center justify-between px-3 sm:px-6 lg:h-[68px] lg:px-10">
-      <!-- Mobile Left: Minimal 2-Line Hamburger (44x44px) -->
-      <div class="flex items-center md:hidden">
-        <button
-          id="mobile-menu-toggle"
-          type="button"
-          aria-label="Buka menu navigasi"
-          aria-expanded="false"
-          aria-controls="mobile-nav-drawer"
-          class="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-primary transition-opacity active:opacity-50"
-        >
-          <svg data-menu-icon-open width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
-            <line x1="3.5" y1="8" x2="20.5" y2="8" />
-            <line x1="3.5" y1="16" x2="20.5" y2="16" />
-          </svg>
-        </button>
-      </div>
+  <div class="mx-auto flex h-[66px] max-w-[1440px] items-center justify-between px-4 md:h-[75px] md:px-8 lg:px-10">
+    <!-- Left: Bold Monochrome Wide-Tracked Wordmark (Left-aligned on BOTH Mobile & Desktop) -->
+    <a
+      href="/"
+      class="inline-flex min-h-[44px] shrink-0 items-center text-primary transition-opacity hover:opacity-75"
+      aria-label={`${storeConfig.brandName} — Beranda`}
+    >
+      <span class="whitespace-nowrap font-sans text-[17px] font-extrabold tracking-[0.18em] text-primary uppercase md:text-[21px] md:tracking-[0.22em]">
+        {storeConfig.brandName}
+      </span>
+    </a>
 
-      <!-- Brand Wordmark: Symmetrical Center on 360px Android & 375px iOS, Left-Aligned on Desktop -->
-      <a
-        href="/"
-        class="group absolute left-1/2 inline-flex min-h-[44px] -translate-x-1/2 items-center gap-1.5 text-primary transition-opacity hover:opacity-70 sm:gap-2 md:static md:translate-x-0"
-        aria-label={`${storeConfig.brandName} — Beranda`}
-      >
-        <svg
-          width="20"
-          height="11"
-          viewBox="0 0 26 14"
-          fill="none"
-          aria-hidden="true"
-          class="shrink-0 text-primary sm:h-[12px] sm:w-[22px]"
-        >
-          <rect x="1.5" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="1.9" />
-          <rect x="15" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="1.9" />
-          <path d="M11 6.2H15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
-        </svg>
-        <span class="whitespace-nowrap font-sans text-[13px] font-semibold tracking-[0.16em] text-primary uppercase min-[380px]:text-[14px] min-[380px]:tracking-[0.2em] sm:text-[15px]">
-          {storeConfig.brandName}
-        </span>
-      </a>
-
-      <!-- Clean Desktop Navigation -->
-      <nav aria-label="Navigasi utama" class="hidden h-full md:flex md:items-center md:gap-7 lg:gap-9">
-        {
-          navLinks.map((item) =>
-            item.hasMenu ? (
-              <div class="relative flex h-full items-center" data-mega-group={item.id}>
-                <a
-                  href={item.href}
-                  data-mega-trigger={item.id}
-                  aria-expanded="false"
-                  aria-controls={`mega-menu-${item.id}`}
-                  class:list={[
-                    'inline-flex h-full items-center border-b-2 text-[13px] tracking-[0.02em] transition-colors hover:text-primary',
-                    isActive(item.href) || (item.id === 'kacamata' && isActive('/koleksi'))
-                      ? 'border-primary font-medium text-primary'
-                      : 'border-transparent font-normal text-secondary',
-                  ]}
-                >
-                  <span>{item.label}</span>
-                </a>
-              </div>
-            ) : (
+    <!-- Desktop Center: 5 Core Categories -->
+    <nav aria-label="Navigasi utama" class="hidden h-full md:flex md:items-center md:gap-7 lg:gap-9">
+      {
+        desktopNavLinks.map((item) =>
+          item.hasMenu ? (
+            <div class="relative flex h-full items-center" data-mega-group={item.id}>
               <a
                 href={item.href}
+                data-mega-trigger={item.id}
+                aria-expanded="false"
+                aria-controls={`mega-menu-${item.id}`}
                 class:list={[
-                  'inline-flex h-full items-center border-b-2 text-[13px] tracking-[0.02em] transition-colors hover:text-primary',
-                  isActive(item.href)
-                    ? 'border-primary font-medium text-primary'
-                    : 'border-transparent font-normal text-secondary',
+                  'inline-flex h-full items-center border-b-2 text-[13.5px] font-bold tracking-[0.01em] transition-colors hover:text-secondary',
+                  isActive(item.href) || (item.id === 'kacamata' && isActive('/koleksi'))
+                    ? 'border-primary text-primary'
+                    : 'border-transparent text-primary',
                 ]}
               >
                 {item.label}
               </a>
-            )
+            </div>
+          ) : (
+            <a
+              href={item.href}
+              class:list={[
+                'inline-flex h-full items-center border-b-2 text-[13.5px] font-bold tracking-[0.01em] transition-colors hover:text-secondary',
+                isActive(item.href)
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-primary',
+              ]}
+            >
+              {item.label}
+            </a>
           )
-        }
-      </nav>
+        )
+      }
+    </nav>
 
-      <!-- Right Actions: Single Balanced Icon on Mobile (Perfect Symmetry with Left Hamburger!) | Refined Button on Desktop -->
-      <div class="flex shrink-0 items-center md:gap-3">
-        <button
-          type="button"
-          data-open-booking
-          aria-label="Booking Cek Mata Gratis"
-          class="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-primary transition-opacity active:opacity-50 md:hidden"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="18" rx="2" />
-            <line x1="16" y1="2" x2="16" y2="6" />
-            <line x1="8" y1="2" x2="8" y2="6" />
-            <line x1="3" y1="10" x2="21" y2="10" />
-          </svg>
-        </button>
+    <!-- Desktop Right: Signature Rounded Outline CTA (180x43px) + Clean Utility Icons -->
+    <div class="hidden shrink-0 items-center gap-4 md:flex">
+      <button
+        type="button"
+        data-open-booking
+        class="inline-flex h-[43px] min-w-[168px] cursor-pointer items-center justify-center rounded-[6px] border border-border-mid bg-pure px-5 text-[13px] font-bold text-ink-dark transition-colors hover:border-primary hover:bg-primary hover:text-white"
+      >
+        Booking Cek Mata
+      </button>
 
-        <button
-          type="button"
-          data-open-booking
-          class="hidden min-h-[40px] cursor-pointer items-center justify-center rounded-full border border-primary bg-primary px-5 py-2 text-[12px] font-medium tracking-[0.02em] text-white transition-colors hover:bg-accent-hover md:inline-flex"
+      <a
+        href="/lokasi"
+        aria-label={`Lokasi ${storeBranches.length} Cabang ${storeConfig.brandName}`}
+        class="inline-flex h-10 w-10 items-center justify-center text-primary transition-opacity hover:opacity-65"
+      >
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+      </a>
+
+      <button
+        type="button"
+        data-open-tryon
+        aria-label="Buka Daftar Coba Frame"
+        class="relative inline-flex h-10 w-10 cursor-pointer items-center justify-center text-primary transition-opacity hover:opacity-65"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+        </svg>
+        <span
+          data-tryon-count-badge
+          class="price-tabular absolute top-0.5 right-0 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-ink-dark px-1 text-[10px] font-bold text-white"
         >
-          Booking Cek Mata
-        </button>
-      </div>
+          0
+        </span>
+      </button>
+    </div>
+
+    <!-- Mobile Right: Clean Utility Icons + 3-Line Thin Hamburger (No Sub-Bar Underneath!) -->
+    <div class="flex shrink-0 items-center gap-0.5 md:hidden">
+      <a
+        href="/lokasi"
+        aria-label="Lokasi Cabang"
+        class="inline-flex h-11 w-10 items-center justify-center text-primary transition-opacity active:opacity-50"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+      </a>
+
+      <button
+        type="button"
+        data-open-booking
+        aria-label="Booking Cek Mata Gratis"
+        class="inline-flex h-11 w-10 cursor-pointer items-center justify-center text-primary transition-opacity active:opacity-50"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        data-open-tryon
+        aria-label="Daftar Coba Frame"
+        class="relative inline-flex h-11 w-10 cursor-pointer items-center justify-center text-primary transition-opacity active:opacity-50"
+      >
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+        </svg>
+        <span
+          data-tryon-count-badge
+          class="price-tabular absolute top-1.5 right-0.5 inline-flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-ink-dark px-1 text-[10px] font-bold text-white"
+        >
+          0
+        </span>
+      </button>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        class="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-primary transition-opacity active:opacity-50"
+      >
+        <!-- Exact 3-line thin hamburger morphing to thin X -->
+        <svg data-menu-icon-open width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        <svg data-menu-icon-close width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" aria-hidden="true" class="hidden">
+          <line x1="5" y1="5" x2="19" y2="19" />
+          <line x1="19" y1="5" x2="5" y2="19" />
+        </svg>
+      </button>
     </div>
   </div>
 
-  <!-- Warby Parker Signature Mobile Category Rail (Spacious 5-Col Even on 320px/360px Phones) -->
-  <nav
-    aria-label="Kategori cepat mobile"
-    class="border-b border-border-subtle bg-pure md:hidden"
-  >
-    <div class="mx-auto grid h-[42px] max-w-md grid-cols-5 items-center px-1.5 text-center">
-      {
-        mobileQuickStrip.map((item) => (
-          <a
-            href={item.href}
-            class:list={[
-              'inline-flex h-full items-center justify-center whitespace-nowrap text-[11px] tracking-[0.01em] transition-colors min-[375px]:text-[11.5px]',
-              isActive(item.href)
-                ? 'font-semibold text-primary underline decoration-primary decoration-2 underline-offset-[11px]'
-                : 'font-normal text-secondary hover:text-primary',
-            ]}
-          >
-            {item.label}
-          </a>
-        ))
-      }
-    </div>
-  </nav>
-
-  <!-- Full-Width Architectural Mega Dropdown 1: Kacamata -->
+  <!-- Desktop Mega Menu 1: Kacamata -->
   <div
     id="mega-menu-kacamata"
     data-mega-panel="kacamata"
     hidden
-    class="absolute inset-x-0 top-full z-50 border-b border-border-subtle bg-pure shadow-[0_20px_48px_rgba(17,17,17,0.08)]"
+    class="absolute inset-x-0 top-full z-50 border-b border-border-subtle bg-pure shadow-[0_16px_40px_rgba(0,0,0,0.08)]"
   >
-    <div class="mx-auto grid max-w-[1440px] grid-cols-12 gap-8 px-10 py-8">
-      <div class="col-span-3 space-y-3 border-r border-border-subtle pr-6">
-        <p class="eyebrow-label">Bentuk Frame</p>
-        <div class="space-y-1.5">
-          <a href="/kacamata" data-mega-close class="block py-1 text-sm font-medium text-primary hover:underline underline-offset-4">
-            Semua Kacamata Optik →
-          </a>
-          <a href="/kacamata?shape=kotak" data-mega-close class="block py-1 text-sm text-secondary hover:text-primary">
-            Kotak &amp; Browline
-          </a>
-          <a href="/kacamata?shape=bulat" data-mega-close class="block py-1 text-sm text-secondary hover:text-primary">
-            Bundar &amp; Panto
-          </a>
-          <a href="/kacamata?shape=aviator" data-mega-close class="block py-1 text-sm text-secondary hover:text-primary">
-            Aviator &amp; Titanium
-          </a>
-          <a href="/kacamata?fit=lightweight" data-mega-close class="block py-1 text-sm text-secondary hover:text-primary">
-            Seri Ultra-Ringan ≤ 15g
-          </a>
+    <div class="mx-auto grid max-w-[1200px] grid-cols-12 gap-8 px-8 py-8">
+      <div class="col-span-3 space-y-2 border-r border-border-subtle pr-6">
+        <p class="text-xs font-bold text-primary">Mencari Kacamata</p>
+        <ul class="space-y-2 pt-1 text-[13px] text-secondary">
+          <li><a href="/kacamata" data-mega-close class="font-semibold text-primary hover:underline">Daftar semua produk</a></li>
+          <li><a href="/kacamata?shape=kotak" data-mega-close class="hover:text-primary">Kotak &amp; Browline</a></li>
+          <li><a href="/kacamata?shape=bulat" data-mega-close class="hover:text-primary">Bundar &amp; Boston</a></li>
+          <li><a href="/kacamata?shape=aviator" data-mega-close class="hover:text-primary">Aviator &amp; Titanium</a></li>
+          <li><a href="/kacamata?fit=lightweight" data-mega-close class="hover:text-primary">Seri Ringan ≤ 15g</a></li>
+          <li><a href="/merek" data-mega-close class="hover:text-primary">Mencari Merek Resmi</a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-6 border-r border-border-subtle pr-6">
+        <p class="text-xs font-bold text-primary">Pilihan Populer</p>
+        <div class="mt-3 grid grid-cols-2 gap-3">
+          {
+            featuredOptical.map((frame) => (
+              <a
+                href={`/koleksi/${frame.slug}`}
+                data-mega-close
+                class="group flex items-center gap-3 border border-border-subtle bg-surface p-2.5 transition-colors hover:border-primary"
+              >
+                <div class="h-14 w-20 shrink-0 overflow-hidden bg-pure p-1">
+                  <img
+                    src={frame.variants[0]?.frontImage ?? ''}
+                    alt={`${frame.brand} ${frame.modelName}`}
+                    width="80"
+                    height="56"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div class="min-w-0">
+                  <p class="truncate text-xs font-bold text-primary">{frame.brand}</p>
+                  <p class="truncate text-[11px] text-secondary">{frame.modelName}</p>
+                </div>
+              </a>
+            ))
+          }
         </div>
       </div>
 
-      <div class="col-span-4 space-y-3 border-r border-border-subtle pr-6">
-        <p class="eyebrow-label">Eksplorasi</p>
-        <div class="space-y-1.5">
-          <a href="/merek" data-mega-close class="block py-1 text-sm text-secondary hover:text-primary">
-            Direktori Merek Resmi
-          </a>
-          <a href="/kacamata-hitam" data-mega-close class="block py-1 text-sm text-secondary hover:text-primary">
-            Sunglasses Polarized UV400
-          </a>
-          <button
-            type="button"
-            data-open-style-finder
-            data-mega-close
-            class="block w-full cursor-pointer py-1 text-left text-sm font-medium text-primary hover:underline underline-offset-4"
-          >
-            Quiz Bentuk Wajah (30 Detik) →
-          </button>
+      <div class="col-span-3 flex flex-col justify-between bg-surface p-5">
+        <div>
+          <p class="text-xs font-bold text-primary">Gratis Lensa Standar CRMC</p>
+          <p class="mt-2 text-xs leading-relaxed text-secondary">
+            Setiap pembelian frame mulai Rp250.000 sudah termasuk lensa CRMC Rp 0 dan pemeriksaan mata gratis.
+          </p>
         </div>
+        <button
+          type="button"
+          data-open-style-finder
+          data-mega-close
+          class="mt-4 w-full cursor-pointer border border-border-mid bg-pure px-4 py-2.5 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
+        >
+          Quiz Bentuk Wajah
+        </button>
       </div>
-
-      {
-        featuredFrame && (
-          <div class="col-span-5">
-            <a
-              href={`/koleksi/${featuredFrame.slug}`}
-              data-mega-close
-              class="group grid grid-cols-12 items-center gap-5 bg-surface p-4 transition-colors hover:bg-surface-mid"
-            >
-              <div class="col-span-6 aspect-[4/3] overflow-hidden bg-pure">
-                <img
-                  src={featuredFrame.variants[0]?.frontImage ?? ''}
-                  alt={`${featuredFrame.brand} ${featuredFrame.modelName}`}
-                  width="360"
-                  height="270"
-                  loading="lazy"
-                  decoding="async"
-                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div class="col-span-6 space-y-1">
-                <p class="eyebrow-label">{featuredFrame.brand}</p>
-                <p class="text-base font-medium text-primary">{featuredFrame.modelName}</p>
-                <p class="price-tabular text-xs text-secondary">
-                  {formatRupiah(featuredFrame.basePrice)} · Gratis CRMC
-                </p>
-                <span class="inline-block pt-2 text-xs font-medium text-primary underline underline-offset-4">
-                  Lihat Detail
-                </span>
-              </div>
-            </a>
-          </div>
-        )
-      }
     </div>
   </div>
 
-  <!-- Full-Width Architectural Mega Dropdown 2: Lensa & Softlens -->
+  <!-- Desktop Mega Menu 2: Lensa -->
   <div
     id="mega-menu-lensa"
     data-mega-panel="lensa"
     hidden
-    class="absolute inset-x-0 top-full z-50 border-b border-border-subtle bg-pure shadow-[0_20px_48px_rgba(17,17,17,0.08)]"
+    class="absolute inset-x-0 top-full z-50 border-b border-border-subtle bg-pure shadow-[0_16px_40px_rgba(0,0,0,0.08)]"
   >
-    <div class="mx-auto grid max-w-[1440px] grid-cols-12 gap-8 px-10 py-8">
-      <div class="col-span-7 space-y-4 border-r border-border-subtle pr-8">
-        <p class="eyebrow-label">Paket Lensa (Gratis CRMC Sepaket Frame)</p>
-        <div class="grid grid-cols-2 gap-3">
+    <div class="mx-auto grid max-w-[1200px] grid-cols-12 gap-8 px-8 py-8">
+      <div class="col-span-8 border-r border-border-subtle pr-8">
+        <p class="text-xs font-bold text-primary">Daftar Paket Lensa (CRMC Standar Rp 0)</p>
+        <div class="mt-3 grid grid-cols-2 gap-3">
           {
             upgradeLensPackages.slice(0, 4).map((pkg) => (
               <a
@@ -283,82 +308,92 @@ function isActive(prefix: string): boolean {
                 data-mega-close
                 class="flex items-center justify-between gap-3 border border-border-subtle px-4 py-3 transition-colors hover:border-primary"
               >
-                <span class="truncate text-xs font-medium text-primary">{pkg.name.replace('Upgrade ', '')}</span>
-                <span class="price-tabular shrink-0 text-xs font-semibold text-primary">
-                  {pkg.addonPrice === 0 ? 'Rp0' : formatAddonRupiah(pkg.addonPrice)}
+                <span class="truncate text-xs font-semibold text-primary">{pkg.name.replace('Upgrade ', '')}</span>
+                <span class="price-tabular shrink-0 text-xs font-bold text-ow-red">
+                  {pkg.addonPrice === 0 ? 'Rp 0' : formatAddonRupiah(pkg.addonPrice)}
                 </span>
               </a>
             ))
           }
         </div>
-        <div class="flex flex-wrap gap-5 pt-1 text-xs">
-          <a href="/lensa-dan-layanan#simulasi-lensa" data-mega-close class="font-medium text-primary underline underline-offset-4">
-            Simulasi Ketipisan Minus
-          </a>
-          <a href="/lensa-dan-layanan#panduan-resep" data-mega-close class="text-secondary hover:text-primary">
-            Cara Baca Resep
-          </a>
-          <a href="/lensa-dan-layanan#asuransi-reimburse" data-mega-close class="text-secondary hover:text-primary">
-            Reimburse Kantor
-          </a>
-        </div>
       </div>
-
-      <div class="col-span-5 flex flex-col justify-between bg-surface p-6">
-        <div class="space-y-1.5">
-          <p class="eyebrow-label">Softlens &amp; Ganti Lensa</p>
-          <p class="editorial-serif text-2xl text-primary">Lensa Kontak &amp; Ganti Lensa Frame Lama</p>
-          <p class="text-xs leading-relaxed text-secondary">
-            Bawa frame kesayangan Anda untuk ganti lensa saja, atau konsultasi softlens harian &amp; bulanan.
-          </p>
-        </div>
-        <div class="mt-4 flex items-center gap-4 text-xs font-medium">
-          <a href="/softlens" data-mega-close class="text-primary underline underline-offset-4">
-            Lihat Softlens →
-          </a>
-          <a href="/panduan" data-mega-close class="text-secondary hover:text-primary">
-            Panduan Optik →
-          </a>
-        </div>
+      <div class="col-span-4 space-y-2.5 text-[13px] text-secondary">
+        <p class="text-xs font-bold text-primary">Panduan &amp; Simulasi</p>
+        <a href="/lensa-dan-layanan#simulasi-lensa" data-mega-close class="block hover:text-primary">Simulasi Ketipisan &amp; Lapisan Lensa</a>
+        <a href="/lensa-dan-layanan#ganti-lensa" data-mega-close class="block hover:text-primary">Layanan Penggantian Lensa Frame Lama</a>
+        <a href="/lensa-dan-layanan#panduan-resep" data-mega-close class="block hover:text-primary">Cara Membaca Resep Mata</a>
+        <a href="/lensa-dan-layanan#faq-lensa" data-mega-close class="block hover:text-primary">FAQ Seputar Lensa</a>
       </div>
     </div>
   </div>
 
-  <!-- Full-Width Architectural Mega Dropdown 3: Cabang -->
+  <!-- Desktop Mega Menu 3: Layanan -->
   <div
-    id="mega-menu-cabang"
-    data-mega-panel="cabang"
+    id="mega-menu-layanan"
+    data-mega-panel="layanan"
     hidden
-    class="absolute inset-x-0 top-full z-50 border-b border-border-subtle bg-pure shadow-[0_20px_48px_rgba(17,17,17,0.08)]"
+    class="absolute inset-x-0 top-full z-50 border-b border-border-subtle bg-pure shadow-[0_16px_40px_rgba(0,0,0,0.08)]"
   >
-    <div class="mx-auto max-w-[1440px] px-10 py-8">
+    <div class="mx-auto grid max-w-[1200px] grid-cols-12 gap-8 px-8 py-8">
+      <div class="col-span-4 space-y-2 border-r border-border-subtle pr-6 text-[13px] text-secondary">
+        <p class="text-xs font-bold text-primary">Layanan Gerai</p>
+        <a href="/softlens" data-mega-close class="block hover:text-primary">Softlens &amp; Cairan</a>
+        <a href="/lensa-dan-layanan#ganti-lensa" data-mega-close class="block hover:text-primary">Ganti Lensa Frame Lama</a>
+        <a href="/lensa-dan-layanan#asuransi-reimburse" data-mega-close class="block hover:text-primary">Reimburse Asuransi &amp; Kantor</a>
+        <a href="/panduan" data-mega-close class="block hover:text-primary">Panduan &amp; Artikel Optik</a>
+      </div>
+      <div class="col-span-4 space-y-2 border-r border-border-subtle pr-6 text-[13px] text-secondary">
+        <p class="text-xs font-bold text-primary">Tentang {storeConfig.brandName}</p>
+        <a href="/tentang-kami" data-mega-close class="block hover:text-primary">Profil &amp; Standar Pemeriksaan</a>
+        <a href="/merek" data-mega-close class="block hover:text-primary">Direktori Merek Resmi</a>
+        <a href="/lensa-dan-layanan#faq-lensa" data-mega-close class="block hover:text-primary">Garansi Adaptasi 14 Hari</a>
+      </div>
+      <div class="col-span-4 bg-surface p-5">
+        <p class="text-xs font-bold text-primary">Cek Mata &amp; Servis Gratis</p>
+        <p class="mt-2 text-xs leading-relaxed text-secondary">
+          Pemeriksaan refraksi, cuci ultrasonik, penggantian nosepad, dan stel gagang gratis di seluruh cabang.
+        </p>
+        <button
+          type="button"
+          data-open-booking
+          data-mega-close
+          class="mt-4 w-full cursor-pointer border border-border-mid bg-pure px-4 py-2.5 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
+        >
+          Booking Cek Mata Gratis
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop Mega Menu 4: Pencarian Toko -->
+  <div
+    id="mega-menu-toko"
+    data-mega-panel="toko"
+    hidden
+    class="absolute inset-x-0 top-full z-50 border-b border-border-subtle bg-pure shadow-[0_16px_40px_rgba(0,0,0,0.08)]"
+  >
+    <div class="mx-auto max-w-[1200px] px-8 py-8">
       <div class="flex items-center justify-between border-b border-border-subtle pb-4">
-        <p class="eyebrow-label">Jaringan Cabang {storeConfig.brandName}</p>
-        <a href="/lokasi" data-mega-close class="text-xs font-medium text-primary underline underline-offset-4">
-          Lihat Semua Peta &amp; Rute →
+        <p class="text-xs font-bold text-primary">
+          Jaringan {storeBranches.length} Cabang {storeConfig.brandName}
+        </p>
+        <a href="/lokasi" data-mega-close class="text-xs font-semibold text-ow-blue hover:underline">
+          Lihat laman daftar toko &gt;
         </a>
       </div>
-
-      <div class="mt-5 grid grid-cols-3 gap-6">
+      <div class="mt-5 grid grid-cols-3 gap-5">
         {
           storeBranches.map((branch) => (
             <a
               href={`/lokasi?cabang=${branch.id}`}
               data-mega-close
-              class="group border border-border-subtle bg-surface/50 p-5 transition-colors hover:border-primary hover:bg-pure"
+              class="border border-border-subtle bg-surface p-4 transition-colors hover:border-primary hover:bg-pure"
             >
-              <div class="flex items-center justify-between gap-2">
-                <span class="eyebrow-label">{branch.cityArea}</span>
-                {branch.isPrimary && (
-                  <span class="text-[10px] font-semibold tracking-[0.12em] text-primary uppercase">
-                    Cabang Utama
-                  </span>
-                )}
-              </div>
-              <p class="mt-2 text-base font-medium text-primary">{branch.shortLabel}</p>
-              <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-secondary">{branch.address}</p>
-              <p class="price-tabular mt-3 text-xs font-medium text-primary">
-                {branch.displayPhone ?? 'Buka Setiap Hari · 10.00–21.00'}
+              <p class="text-[11px] font-semibold text-secondary">{branch.cityArea}</p>
+              <p class="mt-1 text-sm font-bold text-primary">{branch.shortLabel}</p>
+              <p class="mt-1 line-clamp-2 text-xs text-secondary">{branch.address}</p>
+              <p class="price-tabular mt-2.5 text-xs font-semibold text-primary">
+                {branch.displayPhone ?? branch.hoursLabel}
               </p>
             </a>
           ))
@@ -366,194 +401,348 @@ function isActive(prefix: string): boolean {
       </div>
     </div>
   </div>
-
 </header>
 
-<!-- Full-Screen JINS-Inspired Minimalist Mobile Menu Overlay (Independent Layer Above Header & WA FAB) -->
+<!-- Exact Right-Aligned 2-Level Slide-Over Mobile Drawer (Below 66px Header + Left Dimmed Strip) -->
 <div
   id="mobile-nav-drawer"
   role="dialog"
   aria-modal="true"
   aria-label={`Menu navigasi ${storeConfig.brandName}`}
   hidden
-  class="fixed inset-0 z-[60] hidden flex-col overscroll-contain bg-pure pt-[env(safe-area-inset-top)] md:hidden"
+  class="fixed inset-x-0 top-[calc(66px+env(safe-area-inset-top))] bottom-0 z-[60] hidden md:hidden"
 >
-  <!-- Matching Top Bar: Close X Aligned 1:1 with Hamburger Button, Zero Sub-Strip Duplication -->
-  <div class="relative flex h-[54px] shrink-0 items-center justify-between px-3">
-    <button
-      id="mobile-menu-close"
-      type="button"
-      aria-label="Tutup menu navigasi"
-      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-primary transition-opacity active:opacity-50"
+  <!-- Left ~12% Dimmed Backdrop (Tap to Close) -->
+  <div
+    data-mobile-backdrop
+    class="h-full flex-1 bg-black/45"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Right-Aligned Pure White Panel (~88%, max 336px) -->
+  <div class="relative h-full w-[88%] max-w-[336px] overflow-hidden bg-pure shadow-[-8px_0_28px_rgba(0,0,0,0.16)]">
+    <!-- LEVEL 1 PANEL -->
+    <div
+      data-drawer-panel="root"
+      class="flex h-full flex-col overflow-y-auto overscroll-contain px-6 pt-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))]"
     >
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
-        <line x1="18" y1="6" x2="6" y2="18" />
-        <line x1="6" y1="6" x2="18" y2="18" />
-      </svg>
-    </button>
+      <nav aria-label="Menu utama mobile" class="space-y-1">
+        <button
+          type="button"
+          data-drawer-open="kacamata"
+          class="flex min-h-[48px] w-full cursor-pointer items-center justify-between text-left text-[15px] font-bold text-primary"
+        >
+          <span>Kacamata</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
 
-    <a
-      href="/"
-      data-mobile-nav-link
-      class="absolute left-1/2 inline-flex min-h-[44px] -translate-x-1/2 items-center gap-1.5 text-primary transition-opacity active:opacity-60"
-      aria-label={`${storeConfig.brandName} — Beranda`}
-    >
-      <svg
-        width="20"
-        height="11"
-        viewBox="0 0 26 14"
-        fill="none"
-        aria-hidden="true"
-        class="shrink-0 text-primary"
-      >
-        <rect x="1.5" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="1.9" />
-        <rect x="15" y="2" width="9.5" height="9.5" rx="4.75" stroke="currentColor" stroke-width="1.9" />
-        <path d="M11 6.2H15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
-      </svg>
-      <span class="whitespace-nowrap font-sans text-[13px] font-semibold tracking-[0.16em] text-primary uppercase min-[380px]:text-[14px] min-[380px]:tracking-[0.2em]">
-        {storeConfig.brandName}
-      </span>
-    </a>
+        <a
+          href="/kacamata-hitam"
+          data-mobile-nav-link
+          class="flex min-h-[48px] w-full items-center justify-between text-[15px] font-bold text-primary"
+        >
+          <span>Kacamata hitam</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </a>
 
-    <span class="h-11 w-11 shrink-0" aria-hidden="true"></span>
-  </div>
+        <button
+          type="button"
+          data-drawer-open="lensa"
+          class="flex min-h-[48px] w-full cursor-pointer items-center justify-between text-left text-[15px] font-bold text-primary"
+        >
+          <span>Lensa</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
 
-  <!-- Pure White Airy Canvas: Crisp Top-Level Navigation + Useful Bottom Utilities -->
-  <div class="flex min-h-0 flex-1 flex-col justify-between overflow-y-auto px-8 pt-6 pb-[calc(1.75rem+env(safe-area-inset-bottom))]">
-    <nav aria-label="Navigasi utama mobile" class="space-y-1">
-      {
-        mobilePrimaryLinks.map((item) => {
-          const active =
-            isActive(item.href) || ('matchPrefix' in item && isActive(item.matchPrefix));
-          return (
-            <a
-              href={item.href}
-              data-mobile-nav-link
-              aria-current={active ? 'page' : undefined}
-              class:list={[
-                'group flex min-h-[50px] w-full items-center gap-2 text-[18px] tracking-[0.05em] uppercase transition-opacity active:opacity-50',
-                active ? 'font-bold text-primary' : 'font-semibold text-primary',
-              ]}
-            >
-              <span
-                class:list={[
-                  active ? 'underline decoration-[1.5px] underline-offset-[6px]' : undefined,
-                ]}
-              >
-                {item.label}
-              </span>
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-                class="text-muted transition-transform duration-150 group-active:translate-x-0.5"
-              >
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </a>
-          );
-        })
-      }
-    </nav>
+        <a
+          href="/kacamata"
+          data-mobile-nav-link
+          class="flex min-h-[46px] w-full items-center text-[15px] font-bold text-primary"
+        >
+          Daftar semua produk
+        </a>
 
-    <!-- Bottom Useful Actions (Zero Clutter, Zero Accordion Cards) -->
-    <div class="mt-auto pt-10">
-      <div class="space-y-1">
+        <button
+          type="button"
+          data-drawer-open="layanan"
+          class="flex min-h-[48px] w-full cursor-pointer items-center justify-between text-left text-[15px] font-bold text-primary"
+        >
+          <span>Layanan</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Divider + Mencari Toko (Pin Icon) -->
+      <div class="my-4 border-t border-border-subtle pt-4">
         <a
           href="/lokasi"
           data-mobile-nav-link
-          class="flex min-h-[50px] items-center gap-3.5 py-1.5 text-primary transition-opacity active:opacity-60"
+          class="flex min-h-[46px] items-center gap-3 text-[15px] font-bold text-primary"
         >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.65"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            class="shrink-0 text-primary"
-          >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
             <circle cx="12" cy="10" r="3" />
           </svg>
-          <div class="min-w-0">
-            <span class="block text-[14.5px] font-medium leading-tight text-primary">
-              Lokasi {storeBranches.length} Cabang
-            </span>
-            <span class="mt-0.5 block truncate text-[12px] text-secondary">
-              {branchSummary}
-            </span>
-          </div>
+          <span>Mencari Toko ({storeBranches.length})</span>
+        </a>
+      </div>
+
+      <!-- Divider + Info & Support -->
+      <div class="border-t border-border-subtle pt-4 space-y-1">
+        <button
+          type="button"
+          data-drawer-open="tentang"
+          class="flex min-h-[46px] w-full cursor-pointer items-center justify-between text-left text-[14.5px] font-bold text-primary"
+        >
+          <span>Tentang {storeConfig.brandName}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+
+        <a
+          href="/lensa-dan-layanan#faq-lensa"
+          data-mobile-nav-link
+          class="flex min-h-[44px] items-center text-[14.5px] font-bold text-primary"
+        >
+          FAQ
         </a>
 
         <button
           type="button"
           data-open-booking
-          class="flex min-h-[46px] w-full cursor-pointer items-center gap-3.5 py-1.5 text-left text-primary transition-opacity active:opacity-60"
+          class="flex min-h-[44px] w-full cursor-pointer items-center text-left text-[14.5px] font-bold text-primary"
         >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.65"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            class="shrink-0 text-primary"
-          >
-            <rect x="3" y="4" width="18" height="18" rx="2" />
-            <line x1="16" y1="2" x2="16" y2="6" />
-            <line x1="8" y1="2" x2="8" y2="6" />
-            <line x1="3" y1="10" x2="21" y2="10" />
-          </svg>
-          <span class="text-[14.5px] font-medium text-primary">Booking Cek Mata Gratis</span>
+          Booking Cek Mata
         </button>
+      </div>
 
+      <!-- Divider + Contact Us Phone Block -->
+      <div class="mt-4 border-t border-border-subtle pt-5">
+        <p class="text-[12px] font-bold text-primary">Hubungi Kami</p>
+        <a
+          href={`tel:${storeConfig.displayPhone.replace(/[^0-9+]/g, '')}`}
+          class="price-tabular mt-1 inline-flex min-h-[40px] items-center text-[22px] font-bold tracking-tight text-primary"
+        >
+          {storeConfig.displayPhone}
+        </a>
         <a
           href={whatsappConsultUrl}
           target="_blank"
           rel="noopener noreferrer"
           data-mobile-nav-link
-          class="flex min-h-[46px] items-center gap-3.5 py-1.5 text-primary transition-opacity active:opacity-60"
+          class="mt-1 block text-xs font-semibold text-ow-blue underline underline-offset-4"
         >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.65"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            class="shrink-0 text-primary"
-          >
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-          </svg>
-          <div class="flex min-w-0 flex-wrap items-baseline gap-x-2">
-            <span class="text-[14.5px] font-medium text-primary">Chat WhatsApp</span>
-            <span class="price-tabular text-[12px] text-secondary">{storeHoursShort}</span>
-          </div>
+          Chat WhatsApp Optometris →
         </a>
       </div>
 
-      <div class="mt-5 flex items-center gap-6 border-t border-border-subtle pt-4 text-[13px] text-secondary">
-        <a href="/panduan" data-mobile-nav-link class="inline-flex min-h-[40px] items-center hover:text-primary">
-          Panduan
+      <!-- Divider + Indonesia Region Indicator -->
+      <div class="mt-5 border-t border-border-subtle pt-4">
+        <a
+          href="/lokasi"
+          data-mobile-nav-link
+          class="flex min-h-[44px] items-center justify-between text-[14px] font-medium text-primary"
+        >
+          <span class="inline-flex items-center gap-2.5">
+            <span aria-hidden="true" class="inline-flex h-4 w-6 flex-col overflow-hidden border border-border-subtle">
+              <span class="h-1/2 w-full bg-[#CE1126]"></span>
+              <span class="h-1/2 w-full bg-pure"></span>
+            </span>
+            <span>Indonesia · Jabodetabek</span>
+          </span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
         </a>
-        <a href="/tentang-kami" data-mobile-nav-link class="inline-flex min-h-[40px] items-center hover:text-primary">
-          Tentang Kami
+      </div>
+    </div>
+
+    <!-- LEVEL 2 SUB-PANEL: Kacamata (With 2-Col Visual Brand Thumbnails Matching Live Reference) -->
+    <div
+      data-drawer-panel="kacamata"
+      hidden
+      class="flex h-full flex-col overflow-y-auto overscroll-contain bg-pure px-6 pt-4 pb-[calc(2.5rem+env(safe-area-inset-bottom))]"
+    >
+      <button
+        type="button"
+        data-drawer-back
+        class="mb-4 flex min-h-[46px] w-full cursor-pointer items-center gap-3 border-b border-border-subtle pb-3 text-left text-[16px] font-bold text-primary"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        <span>Kacamata</span>
+      </button>
+
+      <div class="space-y-1">
+        <a href="/kacamata" data-mobile-nav-link class="flex min-h-[44px] items-center text-[14px] font-bold text-primary">
+          SEMUA KACAMATA
+        </a>
+        <a href="/kacamata?shape=kotak" data-mobile-nav-link class="flex min-h-[44px] items-center text-[14px] font-bold text-primary">
+          KOTAK &amp; BROWLINE
+        </a>
+        <a href="/kacamata?shape=bulat" data-mobile-nav-link class="flex min-h-[44px] items-center text-[14px] font-bold text-primary">
+          BUNDAR &amp; BOSTON
+        </a>
+        <a href="/kacamata?fit=lightweight" data-mobile-nav-link class="flex min-h-[44px] items-center text-[14px] font-bold text-primary">
+          ULTRA-RINGAN ≤ 15G
+        </a>
+      </div>
+
+      <p class="mt-5 mb-3 text-[13px] font-bold text-primary">Mencari Merek</p>
+      <div class="grid grid-cols-2 gap-3">
+        {
+          mobileBrandCards.map((card) => (
+            <a
+              href={card.href}
+              data-mobile-nav-link
+              class="block"
+            >
+              <div class="aspect-square overflow-hidden bg-surface p-2">
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  width="140"
+                  height="140"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-contain"
+                />
+              </div>
+              <p class="mt-1.5 text-[12px] font-bold leading-snug text-primary">{card.title}</p>
+            </a>
+          ))
+        }
+      </div>
+
+      <a
+        href="/merek"
+        data-mobile-nav-link
+        class="mt-5 inline-flex min-h-[44px] items-center text-xs font-bold text-ow-blue underline underline-offset-4"
+      >
+        Lihat semua merek resmi →
+      </a>
+    </div>
+
+    <!-- LEVEL 2 SUB-PANEL: Lensa -->
+    <div
+      data-drawer-panel="lensa"
+      hidden
+      class="flex h-full flex-col overflow-y-auto overscroll-contain bg-pure px-6 pt-4 pb-[calc(2.5rem+env(safe-area-inset-bottom))]"
+    >
+      <button
+        type="button"
+        data-drawer-back
+        class="mb-4 flex min-h-[46px] w-full cursor-pointer items-center gap-3 border-b border-border-subtle pb-3 text-left text-[16px] font-bold text-primary"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        <span>Lensa</span>
+      </button>
+
+      <div class="space-y-1">
+        <a href="/lensa-dan-layanan" data-mobile-nav-link class="flex min-h-[46px] items-center justify-between text-[14.5px] font-bold text-primary">
+          <span>Lensa Standar CRMC</span>
+          <span class="price-tabular text-xs font-bold text-ow-red">Rp 0</span>
+        </a>
+        <a href="/lensa-dan-layanan#perbandingan-lensa" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-semibold text-primary">
+          Blueray, Bluechromic &amp; 1.67
+        </a>
+        <a href="/lensa-dan-layanan#simulasi-lensa" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-semibold text-primary">
+          Simulasi Ketipisan Minus
+        </a>
+        <a href="/lensa-dan-layanan#ganti-lensa" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-semibold text-primary">
+          Ganti Lensa Frame Lama
+        </a>
+        <a href="/lensa-dan-layanan#panduan-resep" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-semibold text-primary">
+          Cara Baca Resep Mata
+        </a>
+      </div>
+    </div>
+
+    <!-- LEVEL 2 SUB-PANEL: Layanan -->
+    <div
+      data-drawer-panel="layanan"
+      hidden
+      class="flex h-full flex-col overflow-y-auto overscroll-contain bg-pure px-6 pt-4 pb-[calc(2.5rem+env(safe-area-inset-bottom))]"
+    >
+      <button
+        type="button"
+        data-drawer-back
+        class="mb-4 flex min-h-[46px] w-full cursor-pointer items-center gap-3 border-b border-border-subtle pb-3 text-left text-[16px] font-bold text-primary"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        <span>Layanan</span>
+      </button>
+
+      <div class="space-y-1">
+        <a href="/softlens" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-bold text-primary">
+          Softlens &amp; Cairan
+        </a>
+        <a href="/lensa-dan-layanan#ganti-lensa" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-semibold text-primary">
+          Layanan Penggantian Lensa
+        </a>
+        <a href="/lensa-dan-layanan#asuransi-reimburse" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-semibold text-primary">
+          Reimburse Asuransi &amp; Kantor
+        </a>
+        <button
+          type="button"
+          data-open-style-finder
+          class="flex min-h-[46px] w-full cursor-pointer items-center text-left text-[14.5px] font-semibold text-primary"
+        >
+          Quiz Bentuk Wajah
+        </button>
+        <button
+          type="button"
+          data-open-booking
+          class="flex min-h-[46px] w-full cursor-pointer items-center text-left text-[14.5px] font-bold text-ow-blue"
+        >
+          Booking Cek Mata Gratis →
+        </button>
+      </div>
+    </div>
+
+    <!-- LEVEL 2 SUB-PANEL: Tentang Optik Astra -->
+    <div
+      data-drawer-panel="tentang"
+      hidden
+      class="flex h-full flex-col overflow-y-auto overscroll-contain bg-pure px-6 pt-4 pb-[calc(2.5rem+env(safe-area-inset-bottom))]"
+    >
+      <button
+        type="button"
+        data-drawer-back
+        class="mb-4 flex min-h-[46px] w-full cursor-pointer items-center gap-3 border-b border-border-subtle pb-3 text-left text-[16px] font-bold text-primary"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        <span>Tentang {storeConfig.brandName}</span>
+      </button>
+
+      <div class="space-y-1">
+        <a href="/tentang-kami" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-bold text-primary">
+          Profil &amp; Standar Layanan
+        </a>
+        <a href="/merek" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-semibold text-primary">
+          Direktori Merek Resmi
+        </a>
+        <a href="/panduan" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-semibold text-primary">
+          Panduan &amp; Informasi Optik
+        </a>
+        <a href="/lokasi" data-mobile-nav-link class="flex min-h-[46px] items-center text-[14.5px] font-semibold text-primary">
+          Daftar {storeBranches.length} Lokasi Cabang
         </a>
       </div>
     </div>
@@ -561,20 +750,35 @@ function isActive(prefix: string): boolean {
 </div>
 
 <script>
+  import { getTryOnSlugs } from '../../lib/tryOnStore';
+
   type NavWindow = Window & {
     __optikAstraGlobalClickBound?: boolean;
     __optikAstraCloseMobileMenu?: () => void;
   };
 
+  function syncTryOnBadges(count: number) {
+    document.querySelectorAll<HTMLElement>('[data-tryon-count-badge]').forEach((badge) => {
+      badge.textContent = String(count);
+    });
+  }
+
   function initNavbarControls() {
     const navbar = document.getElementById('site-navbar');
     const toggleBtn = document.getElementById('mobile-menu-toggle');
-    const closeBtn = document.getElementById('mobile-menu-close');
     const drawer = document.getElementById('mobile-nav-drawer');
+    const iconOpen = toggleBtn?.querySelector('[data-menu-icon-open]');
+    const iconClose = toggleBtn?.querySelector('[data-menu-icon-close]');
+    const backdrop = drawer?.querySelector('[data-mobile-backdrop]');
+    const drawerPanels = Array.from(
+      drawer?.querySelectorAll<HTMLElement>('[data-drawer-panel]') ?? []
+    );
 
     const megaTriggers = Array.from(document.querySelectorAll<HTMLElement>('[data-mega-trigger]'));
     const megaPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-mega-panel]'));
     let closeTimer: number | null = null;
+
+    syncTryOnBadges(getTryOnSlugs().length);
 
     function openMega(id: string) {
       if (closeTimer) {
@@ -619,6 +823,16 @@ function isActive(prefix: string): boolean {
       panel.addEventListener('mouseleave', scheduleCloseMega);
     });
 
+    function showDrawerPanel(name: string) {
+      drawerPanels.forEach((panel) => {
+        const match = panel.getAttribute('data-drawer-panel') === name;
+        panel.hidden = !match;
+        panel.classList.toggle('hidden', !match);
+        panel.classList.toggle('flex', match);
+        if (match) panel.scrollTop = 0;
+      });
+    }
+
     function setDrawerOpen(open: boolean) {
       if (!drawer || !toggleBtn) return;
       drawer.hidden = !open;
@@ -626,14 +840,15 @@ function isActive(prefix: string): boolean {
       drawer.classList.toggle('flex', open);
       toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggleBtn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+      iconOpen?.classList.toggle('hidden', open);
+      iconClose?.classList.toggle('hidden', !open);
       document.documentElement.style.overflow = open ? 'hidden' : '';
       document.body.style.overflow = open ? 'hidden' : '';
       if (open) {
-        closeBtn?.focus();
+        showDrawerPanel('root');
       }
     }
 
-    // Ensure clean unlocked scroll state on every route load
     setDrawerOpen(false);
     (window as NavWindow).__optikAstraCloseMobileMenu = () => setDrawerOpen(false);
 
@@ -642,12 +857,20 @@ function isActive(prefix: string): boolean {
       setDrawerOpen(!open);
     });
 
-    closeBtn?.addEventListener('click', () => {
-      setDrawerOpen(false);
-      toggleBtn?.focus();
+    backdrop?.addEventListener('click', () => setDrawerOpen(false));
+
+    drawer?.querySelectorAll<HTMLElement>('[data-drawer-open]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-drawer-open');
+        if (target) showDrawerPanel(target);
+      });
     });
 
-    document.querySelectorAll('[data-mobile-nav-link]').forEach((el) => {
+    drawer?.querySelectorAll<HTMLElement>('[data-drawer-back]').forEach((btn) => {
+      btn.addEventListener('click', () => showDrawerPanel('root'));
+    });
+
+    drawer?.querySelectorAll('[data-mobile-nav-link]').forEach((el) => {
       el.addEventListener('click', () => setDrawerOpen(false));
     });
 
@@ -666,6 +889,13 @@ function isActive(prefix: string): boolean {
   const navWin = window as NavWindow;
   if (!navWin.__optikAstraGlobalClickBound) {
     navWin.__optikAstraGlobalClickBound = true;
+
+    window.addEventListener('try-on-list-changed', (event) => {
+      const detail = (event as CustomEvent<{ slugs?: string[] }>).detail;
+      const count = Array.isArray(detail?.slugs) ? detail.slugs.length : getTryOnSlugs().length;
+      syncTryOnBadges(count);
+    });
+
     document.addEventListener('click', (event) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
@@ -676,9 +906,14 @@ function isActive(prefix: string): boolean {
         });
       }
 
+      if (target.closest('[data-open-tryon]')) {
+        navWin.__optikAstraCloseMobileMenu?.();
+        window.dispatchEvent(new CustomEvent('open-try-on-drawer', { detail: { tab: 'list' } }));
+        return;
+      }
+
       const bookingTrigger = target.closest('[data-open-booking]');
       if (bookingTrigger) {
-        // Always close mobile menu & unlock scroll BEFORE BookingModal captures overflow
         navWin.__optikAstraCloseMobileMenu?.();
         const purpose = bookingTrigger.getAttribute('data-booking-purpose');
         window.dispatchEvent(

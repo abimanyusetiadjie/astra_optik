@@ -7,25 +7,32 @@ import { buildGeneralConsultUrl } from '../lib/whatsapp';
 
 const sunRxWaUrl = buildGeneralConsultUrl('pemasangan lensa minus berwarna (sunglasses resep)');
 
-const pageTitle = `Kacamata Hitam & Sunglasses Polarized UV 400 — ${storeConfig.brandName}`;
-const pageDescription = `Koleksi kacamata hitam polarized original (Oakley, Ray-Ban, Astra Sun) dengan perlindungan UV 400 dan dukungan lensa minus berwarna di ${storeConfig.brandName}.`;
+const pageTitle = `Kacamata Hitam Daftar Produk — ${storeConfig.brandName}`;
+const pageDescription = `Koleksi kacamata hitam polarized UV 400 original di ${storeConfig.brandName} dengan dukungan pemasangan lensa minus berwarna.`;
 ---
 
 <BaseLayout
   title={pageTitle}
   description={pageDescription}
   ogImage="/images/categories/cat-sunglasses.webp"
+  hasMobileStickyBar={true}
 >
-  <section class="border-b border-border-subtle bg-pure pt-5 pb-5 md:pt-10 md:pb-8">
-    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-      <div class="flex flex-col justify-between gap-3 md:flex-row md:items-end">
-        <div class="space-y-1">
-          <p class="eyebrow-label">SUN COLLECTION · UV 400 POLARIZED</p>
-          <h1 class="editorial-serif text-[26px] text-primary sm:text-[36px]">
-            Sunglasses Polarized
+  <section class="border-b border-border-subtle bg-pure pt-4 pb-6 md:pt-8 md:pb-8">
+    <div class="mx-auto max-w-[1140px] px-4 md:px-6">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[11px] text-muted">
+        <a href="/" class="hover:text-primary">TOP</a>
+        <span aria-hidden="true">&gt;</span>
+        <span class="font-bold text-primary">Kacamata hitam Daftar produk</span>
+      </nav>
+
+      <div class="mt-4 flex flex-col justify-between gap-3 md:flex-row md:items-end">
+        <div>
+          <h1 class="text-[22px] font-bold tracking-tight text-primary sm:text-[28px]">
+            Kacamata hitam Daftar produk
           </h1>
-          <p class="max-w-xl text-xs leading-relaxed text-secondary sm:text-[13.5px]">
-            Blokir 99,9% sinar UVA/UVB dengan opsi pasang lensa minus berwarna atau Bluechromic 2-in-1.
+          <p class="mt-2.5 max-w-2xl text-[12.5px] leading-relaxed text-secondary sm:text-[13.5px]">
+            Blokir 99,9% sinar UVA/UVB dengan lensa polarized UV 400, plus opsi pemasangan lensa
+            minus berwarna atau Bluechromic 2-in-1.
           </p>
         </div>
 
@@ -33,52 +40,22 @@ const pageDescription = `Koleksi kacamata hitam polarized original (Oakley, Ray-
           href={sunRxWaUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex min-h-[40px] shrink-0 items-center self-start text-xs font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary md:self-auto"
+          class="inline-flex min-h-[40px] shrink-0 items-center self-start text-xs font-bold text-ow-blue hover:underline md:self-auto"
         >
-          Tanya Sunglasses Minus via WA →
+          Tanya Sunglasses Minus via WA &gt;
         </a>
       </div>
     </div>
   </section>
 
-  <section class="bg-pure py-5 pb-14 md:py-10 md:pb-20">
-    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+  <section class="bg-pure pt-5 pb-12 md:pt-8 md:pb-16">
+    <div class="mx-auto max-w-[1140px] px-4 md:px-6">
       <FullCatalogExplorer
         client:load
         frames={sunglassesCollection}
         initialShape="sunglasses"
         hideShapeFilter={true}
       />
-
-      <div class="mt-14 grid grid-cols-1 divide-y divide-border-subtle border border-border-subtle bg-surface-alt md:grid-cols-2 md:divide-x md:divide-y-0">
-        <article class="p-6 sm:p-8">
-          <p class="eyebrow-label">OPSI 01 · SUNGLASSES RESEP</p>
-          <h2 class="editorial-serif mt-2 text-2xl text-primary">
-            Punya Minus Tapi Ingin Kacamata Hitam?
-          </h2>
-          <p class="mt-2 text-xs leading-relaxed text-secondary sm:text-sm">
-            Anda dapat memesan lensa resep minus/silinder dengan tint gelap (Grey, Brown, atau G-15
-            Green) maupun polarized langsung pada hampir semua model sunglasses kami.
-          </p>
-        </article>
-
-        <article class="p-6 sm:p-8">
-          <p class="eyebrow-label">OPSI 02 · BLUECHROMIC 2-IN-1</p>
-          <h2 class="editorial-serif mt-2 text-2xl text-primary">
-            Atau Pilih Frame Optik + Lensa Bluechromic
-          </h2>
-          <p class="mt-2 text-xs leading-relaxed text-secondary sm:text-sm">
-            Cukup 1 kacamata untuk kerja indoor sekaligus berkendara siang hari — otomatis menggelap
-            di bawah sinar UV dan kembali bening di dalam ruangan.
-          </p>
-          <a
-            href="/lensa-dan-layanan#simulasi-lensa"
-            class="mt-4 inline-flex min-h-[40px] items-center text-xs font-medium text-primary underline underline-offset-4"
-          >
-            Coba Simulasi Bluechromic →
-          </a>
-        </article>
-      </div>
     </div>
   </section>
 </BaseLayout>

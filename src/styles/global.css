@@ -1,53 +1,58 @@
 @import "tailwindcss";
 
 @theme {
-  /* Architectural Flagship Eyewear System — JINS x Warby Parker Warm Gallery Precision */
+  /* 100% Precision Monochrome Optical Design System (Exact Live Reference Tokens) */
   --color-canvas: #FFFFFF;
-  --color-surface: #F5F4F0;
-  --color-surface-alt: #FAF9F6;
-  --color-surface-mid: #ECEAE3;
-  --color-surface-cool: #F3F4F2;
-  --color-surface-editorial: #F7F5EE;
-  --color-slate-tint: #EEF1EF;
-  --color-slate-ink: #1F3631;
   --color-pure: #FFFFFF;
-  --color-ink-dark: #111111;
-  --color-primary: #111111;
-  --color-secondary: #5C5B57;
-  --color-muted: #84827C;
-  --color-accent-primary: #111111;
-  --color-accent-hover: #2A2927;
-  --color-accent-warm: #7D6240;
-  --color-border-subtle: #E6E4DE;
-  --color-border-mid: #CFCBC2;
+  --color-surface: #F8F8F8;
+  --color-surface-alt: #F4F4F4;
+  --color-surface-mid: #E3E3E3;
+  --color-surface-cool: #F6F5F8;
+  --color-surface-editorial: #F8F8F8;
+  --color-slate-tint: #F4F4F4;
+  --color-slate-ink: #333333;
+  --color-ink-dark: #333333;
+  --color-primary: #000000;
+  --color-secondary: #666666;
+  --color-muted: #999999;
+  --color-accent-primary: #000000;
+  --color-accent-hover: #333333;
+  --color-accent-warm: #B47E00;
+  --color-ow-red: #BF0000;
+  --color-ow-blue: #0094C8;
+  --color-border-subtle: #E3E3E3;
+  --color-border-mid: #999999;
   --color-whatsapp: #25D366;
   --color-whatsapp-hover: #1EBE57;
 
-  --font-serif: "DM Serif Display", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Lato", "Plus Jakarta Sans", sans-serif;
 }
 
 :root {
   color-scheme: light;
 
   --bg-canvas: #FFFFFF;
-  --bg-surface: #F5F4F0;
-  --bg-surface-alt: #FAF9F6;
-  --bg-surface-mid: #ECEAE3;
+  --bg-surface: #F8F8F8;
+  --bg-surface-alt: #F4F4F4;
+  --bg-surface-mid: #E3E3E3;
   --bg-pure: #FFFFFF;
-  --bg-dark: #111111;
-  --text-primary: #111111;
-  --text-secondary: #5C5B57;
-  --text-muted: #84827C;
-  --accent-primary: #111111;
-  --accent-hover: #2A2927;
-  --accent-warm: #7D6240;
-  --border-subtle: #E6E4DE;
-  --border-mid: #CFCBC2;
+  --bg-dark: #333333;
+  --text-primary: #000000;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --accent-primary: #000000;
+  --accent-hover: #333333;
+  --accent-red: #BF0000;
+  --accent-blue: #0094C8;
+  --accent-warm: #B47E00;
+  --border-subtle: #E3E3E3;
+  --border-mid: #999999;
   --whatsapp-green: #25D366;
 
-  --font-serif: "DM Serif Display", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Lato", "Plus Jakarta Sans", sans-serif;
 }
 
 @layer base {
@@ -56,7 +61,7 @@
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     font-family: var(--font-sans);
-    letter-spacing: -0.005em;
+    letter-spacing: 0.2px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%;
@@ -83,17 +88,18 @@
   h1,
   h2 {
     color: var(--text-primary);
-    letter-spacing: -0.02em;
+    font-weight: 300;
+    line-height: 1.2;
   }
 
   h3 {
     font-family: var(--font-sans);
     color: var(--text-primary);
-    font-weight: 500;
+    font-weight: 600;
   }
 
   ::selection {
-    background-color: rgba(17, 17, 17, 0.12);
+    background-color: rgba(0, 0, 0, 0.12);
     color: var(--text-primary);
   }
 
@@ -108,63 +114,91 @@
 }
 
 @layer components {
-  /* Signature Flagship Editorial Typography */
+  /* Light-Weight Grotesque Section Headings (.c-title parity: weight 300, line-height 1.2) */
   .editorial-serif {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    letter-spacing: -0.015em;
-    line-height: 1.08;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
   }
 
   .ow-section-title {
     font-family: var(--font-sans);
-    font-weight: 500;
-    letter-spacing: -0.02em;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
     color: var(--text-primary);
   }
 
   .eyebrow-label {
     font-family: var(--font-sans);
-    font-size: 0.65625rem;
+    font-size: 0.6875rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--text-secondary);
   }
 
   .price-tabular {
-    font-family: var(--font-sans);
+    font-family: var(--font-display);
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Signature Sharp 0px Rectangular Outline CTA (298x50px desktop / full-width mobile) */
+  .ow-btn-rect {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 50px;
+    width: 100%;
+    max-width: 298px;
+    border-radius: 0px;
+    border: 1px solid #999999;
+    background-color: transparent;
+    color: #333333;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-align: center;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .ow-btn-rect:hover {
+    background-color: #000000;
+    border-color: #000000;
+    color: #FFFFFF;
   }
 }
 
-/* Crisp Surgical Flagship Buttons */
+/* Primary Dark Action Button (Crisp 6px radius matching live utility/filter/CTA buttons) */
 .ow-btn-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
   min-height: 44px;
-  border-radius: 9999px;
-  border: 1px solid #111111;
-  background-color: #111111;
+  border-radius: 6px;
+  border: 1px solid #000000;
+  background-color: #000000;
   color: #FFFFFF;
-  padding: 0.65rem 1.65rem;
+  padding: 0.65rem 1.5rem;
   font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   transition:
-    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
 }
 
 .ow-btn-pill:hover {
-  background-color: #2A2927;
-}
-
-.ow-btn-pill:active {
-  transform: scale(0.985);
+  background-color: #333333;
+  border-color: #333333;
 }
 
 .ow-btn-pill-outline {
@@ -173,36 +207,33 @@
   justify-content: center;
   gap: 0.45rem;
   min-height: 44px;
-  border-radius: 9999px;
-  border: 1px solid #111111;
+  border-radius: 6px;
+  border: 1px solid #999999;
   background-color: transparent;
-  color: #111111;
-  padding: 0.65rem 1.65rem;
+  color: #333333;
+  padding: 0.65rem 1.5rem;
   font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   transition:
-    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
 }
 
 .ow-btn-pill-outline:hover {
-  background-color: #111111;
+  background-color: #000000;
+  border-color: #000000;
   color: #FFFFFF;
-}
-
-.ow-btn-pill-outline:active {
-  transform: scale(0.985);
 }
 
 /* Smooth Scroll-Reveal Micro-Motion */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
   transition:
-    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 420ms ease,
+    transform 420ms ease;
   will-change: opacity, transform;
 }
 
@@ -228,7 +259,7 @@ input[type="range"].owndays-range {
   -webkit-appearance: none;
   appearance: none;
   height: 4px;
-  background: #DAD8D1;
+  background: #E3E3E3;
   border-radius: 9999px;
   outline: none;
 }
@@ -239,7 +270,7 @@ input[type="range"].owndays-range::-webkit-slider-thumb {
   width: 22px;
   height: 22px;
   border-radius: 9999px;
-  background: #111111;
+  background: #000000;
   border: 3px solid #FFFFFF;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
   cursor: pointer;
@@ -254,16 +285,20 @@ input[type="range"].owndays-range::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 9999px;
-  background: #111111;
+  background: #000000;
   border: 3px solid #FFFFFF;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
   cursor: pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

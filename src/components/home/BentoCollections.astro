@@ -1,0 +1,121 @@
+---
+const rightTiles = [
+  {
+    eyebrow: 'SUNGLASSES',
+    title: 'Polarized UV400',
+    href: '/kacamata-hitam',
+    image: '/images/categories/cat-sunglasses.webp',
+    alt: 'Koleksi kacamata hitam polarized UV400',
+  },
+  {
+    eyebrow: 'LENSA TIPIS',
+    title: 'High-Index 1.67',
+    href: '/lensa-dan-layanan#simulasi-lensa',
+    image: '/images/categories/cat-lens.webp',
+    alt: 'Simulasi ketipisan lensa High-Index 1.67 untuk minus tinggi',
+  },
+  {
+    eyebrow: 'SOFTLENS',
+    title: 'Harian & Bulanan',
+    href: '/softlens',
+    image: '/images/categories/cat-optical.webp',
+    alt: 'Lensa kontak dan cairan pembersih original',
+  },
+  {
+    eyebrow: 'REIMBURSE',
+    title: 'Klaim Kantor & Asuransi',
+    href: '/lensa-dan-layanan#asuransi-reimburse',
+    image: '/images/hero/store-experience.webp',
+    alt: 'Kwitansi resmi untuk reimburse asuransi dan kantor',
+  },
+] as const;
+---
+
+<!-- Berita Terbaru: Exact 1 Large Square + 2x2 Grid Asymmetric Bento Layout -->
+<section
+  id="pickup"
+  aria-labelledby="bento-heading"
+  class="w-full bg-pure py-14 md:py-20"
+>
+  <div class="mx-auto max-w-[1040px] px-4 md:px-6">
+    <h2
+      id="bento-heading"
+      class="ow-section-title text-center text-[24px] md:text-[32px]"
+    >
+      Berita Terbaru
+    </h2>
+
+    <div class="mt-8 grid grid-cols-1 gap-3 md:mt-10 md:grid-cols-2">
+      <!-- Left: 1 Large 1:1 Hero Bento Tile -->
+      <a
+        href="/lensa-dan-layanan#ganti-lensa"
+        class="group relative aspect-square overflow-hidden bg-surface"
+      >
+        <img
+          src="/images/categories/cat-ganti-lensa.webp"
+          alt="Layanan ganti lensa menggunakan frame lama kesayangan Anda"
+          width="512"
+          height="512"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
+        />
+        <div class="absolute inset-x-6 bottom-6 text-white">
+          <p class="text-[11px] font-bold tracking-[0.2em] text-white/85 uppercase">
+            GANTI LENSA FRAME LAMA
+          </p>
+          <p class="mt-1.5 text-[22px] font-bold leading-tight sm:text-[26px]">
+            Pakai Lagi Frame Kesayangan Anda
+          </p>
+          <p class="mt-1.5 text-[12.5px] text-white/90">
+            Cek mata gratis + cuci ultrasonik + pemasangan lensa presisi mulai Rp150.000.
+          </p>
+        </div>
+      </a>
+
+      <!-- Right: 2x2 Grid of 1:1 Square Tiles -->
+      <div class="grid grid-cols-2 gap-3">
+        {
+          rightTiles.map((tile) => (
+            <a
+              href={tile.href}
+              class="group relative aspect-square overflow-hidden bg-surface"
+            >
+              <img
+                src={tile.image}
+                alt={tile.alt}
+                width="250"
+                height="250"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"
+              />
+              <div class="absolute inset-x-3 bottom-3.5 text-center text-white">
+                <p class="text-[9.5px] font-bold tracking-[0.18em] text-white/85 uppercase">
+                  {tile.eyebrow}
+                </p>
+                <p class="mt-0.5 text-[13px] font-bold leading-snug sm:text-[15px]">
+                  {tile.title}
+                </p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mt-9 flex justify-center md:mt-11">
+      <a href="/lensa-dan-layanan" class="ow-btn-rect">
+        VIEW MORE
+      </a>
+    </div>
+  </div>
+</section>

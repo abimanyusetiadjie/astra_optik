@@ -1,0 +1,57 @@
+---
+import { opticalGuideArticles } from '../../data/guides';
+
+const latestGuides = opticalGuideArticles.slice(0, 3);
+
+function formatOwDate(iso: string): string {
+  return iso.replace(/-/g, '.');
+}
+---
+
+<!-- Information Section: Left Heading + Link-Blue CTA | Right 3-Col Article Cards -->
+<section
+  id="information"
+  aria-labelledby="information-heading"
+  class="w-full bg-pure py-12 md:py-16"
+>
+  <div class="mx-auto grid max-w-[1040px] grid-cols-1 gap-8 px-4 md:grid-cols-12 md:gap-8 md:px-6">
+    <div class="flex items-baseline justify-between md:col-span-3 md:block">
+      <h2 id="information-heading" class="ow-section-title text-[24px] md:text-[28px]">
+        Information
+      </h2>
+      <a
+        href="/panduan"
+        class="inline-flex min-h-[40px] items-center gap-1 text-[13px] font-medium text-ow-blue hover:underline md:mt-4"
+      >
+        <span>Daftar informasi</span>
+        <span aria-hidden="true">&gt;</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-3 md:col-span-9 md:gap-5">
+      {
+        latestGuides.map((article) => (
+          <a href={`/panduan/${article.slug}`} class="group block">
+            <div class="aspect-[16/10] overflow-hidden bg-surface">
+              <img
+                src={article.coverImage}
+                alt={article.coverAlt}
+                width="320"
+                height="200"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <p class="price-tabular mt-3 text-[11px] text-muted">
+              {formatOwDate(article.publishedDate)} <span aria-hidden="true" class="mx-1">|</span> {article.category}
+            </p>
+            <h3 class="mt-1.5 line-clamp-2 text-[13.5px] font-medium leading-snug text-primary group-hover:underline underline-offset-4">
+              {article.title}
+            </h3>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

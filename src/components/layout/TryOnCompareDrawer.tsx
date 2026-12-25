@@ -33,7 +33,7 @@ const FACE_LABEL: Record<FaceShape, string> = {
 };
 
 export default function TryOnCompareDrawer({
-  hasMobileStickyBar = false,
+  hasMobileStickyBar: _hasMobileStickyBar = false,
 }: TryOnCompareDrawerProps) {
   const [slugs, setSlugs] = useState<string[]>([]);
   const [isOpen, setIsOpen] = useState(false);
@@ -81,7 +81,7 @@ export default function TryOnCompareDrawer({
       .filter((f): f is NonNullable<typeof f> => Boolean(f));
   }, [slugs]);
 
-  if (savedFrames.length === 0 && !isOpen) {
+  if (!isOpen) {
     return null;
   }
 
@@ -92,40 +92,11 @@ export default function TryOnCompareDrawer({
   };
 
   return (
-    <>
-      {/* Subtle Floating Try-On & Compare Pill (Bottom-Left — Only Visible When >= 1 Frame Saved) */}
-      {savedFrames.length > 0 && !isOpen && (
-        <div
-          className={`fixed left-4 z-30 md:left-6 ${
-            hasMobileStickyBar
-              ? 'bottom-[calc(5.65rem+env(safe-area-inset-bottom))] md:bottom-6'
-              : 'bottom-[calc(1rem+env(safe-area-inset-bottom))] md:bottom-6'
-          }`}
-        >
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab(savedFrames.length >= 2 ? 'compare' : 'list');
-              setIsOpen(true);
-            }}
-            aria-label={`Buka daftar coba di gerai (${savedFrames.length} frame tersimpan)`}
-            className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full border border-primary bg-primary px-4 py-2 text-xs font-medium text-white shadow-[0_8px_22px_rgba(0,0,0,0.22)] transition-transform hover:-translate-y-0.5 sm:px-5"
-          >
-            <Bookmark className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>
-              Daftar Coba <strong className="price-tabular">({savedFrames.length})</strong>
-            </span>
-          </button>
-        </div>
-      )}
-
-      {/* Drawer / Modal */}
-      {isOpen && (
-        <div
-          role="presentation"
-          onClick={handleBackdrop}
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-0 sm:items-center sm:p-5"
-        >
+    <div
+      role="presentation"
+      onClick={handleBackdrop}
+      className="fixed inset-0 z-[70] flex items-end justify-center bg-black/55 p-0 sm:items-center sm:p-5"
+    >
           <div
             role="dialog"
             aria-modal="true"
@@ -397,7 +368,5 @@ export default function TryOnCompareDrawer({
             )}
           </div>
         </div>
-      )}
-    </>
   );
 }
