@@ -43,7 +43,7 @@ const mobileBrandCards = [
   },
   {
     title: 'BOSS TITANIUM',
-    href: '/kacamata?brand=Boss',
+    href: '/kacamata?brand=BOSS',
     image: '/images/frames/boss-1458-titanium-champagne-gold-front.webp',
   },
   {
@@ -378,7 +378,7 @@ function isActive(prefix: string): boolean {
           Jaringan {storeBranches.length} Cabang {storeConfig.brandName}
         </p>
         <a href="/lokasi" data-mega-close class="text-xs font-semibold text-ow-blue hover:underline">
-          Lihat laman daftar toko &gt;
+          Lihat semua cabang &gt;
         </a>
       </div>
       <div class="mt-5 grid grid-cols-3 gap-5">
@@ -916,9 +916,16 @@ function isActive(prefix: string): boolean {
       if (bookingTrigger) {
         navWin.__optikAstraCloseMobileMenu?.();
         const purpose = bookingTrigger.getAttribute('data-booking-purpose');
+        const branchId = bookingTrigger.getAttribute('data-booking-branch');
         window.dispatchEvent(
           new CustomEvent('open-booking-modal', {
-            detail: purpose ? { purpose } : undefined,
+            detail:
+              purpose || branchId
+                ? {
+                    ...(purpose ? { purpose } : {}),
+                    ...(branchId ? { branchId } : {}),
+                  }
+                : undefined,
           })
         );
         return;

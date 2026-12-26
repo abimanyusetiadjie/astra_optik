@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { storeBranches, storeConfig } from '../../data/store';
+import { buildGeneralConsultUrl } from '../../lib/whatsapp';
 
 export default function StoreSearchMap() {
   const [selectedId, setSelectedId] = useState<string>(storeBranches[0]?.id ?? 'poris-indah');
@@ -128,12 +129,33 @@ export default function StoreSearchMap() {
                   </p>
                 </div>
 
-                <a
-                  href={`/lokasi?cabang=${activeBranch.id}`}
-                  className="inline-flex h-[42px] shrink-0 items-center justify-center bg-ink-dark px-5 text-[12px] font-bold text-white transition-colors hover:bg-primary"
-                >
-                  Pencarian
-                </a>
+                <div className="flex shrink-0 flex-col gap-2 sm:items-end">
+                  <a
+                    href={`/lokasi?cabang=${activeBranch.id}`}
+                    className="inline-flex h-[40px] w-full items-center justify-center bg-ink-dark px-5 text-[12px] font-bold text-white transition-colors hover:bg-primary sm:w-auto"
+                  >
+                    Lihat Detail
+                  </a>
+                  <div className="flex items-center gap-3 text-[11.5px] font-semibold">
+                    <a
+                      href={activeBranch.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-ow-blue hover:underline"
+                    >
+                      Google Maps ↗
+                    </a>
+                    <span aria-hidden="true" className="text-border-mid">|</span>
+                    <a
+                      href={buildGeneralConsultUrl(`kunjungan ke cabang ${activeBranch.shortLabel} (${activeBranch.cityArea})`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-primary hover:underline"
+                    >
+                      Chat WA
+                    </a>
+                  </div>
+                </div>
               </div>
             )}
           </div>
@@ -143,7 +165,7 @@ export default function StoreSearchMap() {
               href="/lokasi"
               className="ow-btn-rect !max-w-none"
             >
-              Klik di sini untuk laman daftar toko
+              Lihat Semua Cabang
             </a>
           </div>
         </div>

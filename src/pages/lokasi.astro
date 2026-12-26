@@ -13,18 +13,21 @@ const pageDescription = `Alamat lengkap, peta Google Maps, jam operasional haria
   description={pageDescription}
   ogImage="/images/hero/store-experience.webp"
 >
-  <section class="border-b border-border-subtle bg-pure pt-5 pb-5 md:pt-10 md:pb-8">
-    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-      <div class="max-w-2xl space-y-1.5">
-        <p class="eyebrow-label">STORE LOCATOR · {storeBranches.length} CABANG JABODETABEK</p>
-        <h1 class="editorial-serif text-[26px] text-primary sm:text-[36px]">
-          Lokasi Cabang &amp; Jadwal Optometris
-        </h1>
-        <p class="text-xs leading-relaxed text-secondary sm:text-[13.5px]">
-          Pilih cabang {storeConfig.brandName} terdekat untuk coba langsung seluruh frame, cek mata
-          presisi gratis, maupun ganti lensa &amp; cuci ultrasonik.
-        </p>
-      </div>
+  <section class="border-b border-border-subtle bg-pure pt-4 pb-6 md:pt-8 md:pb-8">
+    <div class="mx-auto max-w-[1140px] px-4 md:px-6">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[11px] text-muted">
+        <a href="/" class="hover:text-primary">TOP</a>
+        <span aria-hidden="true">&gt;</span>
+        <span class="font-bold text-primary">Pencarian Toko</span>
+      </nav>
+
+      <h1 class="mt-4 text-[22px] font-bold tracking-tight text-primary sm:text-[28px]">
+        Lokasi {storeBranches.length} Cabang &amp; Jadwal Optometris
+      </h1>
+      <p class="mt-2.5 max-w-2xl text-[12.5px] leading-relaxed text-secondary sm:text-[13.5px]">
+        Pilih cabang {storeConfig.brandName} terdekat untuk coba langsung seluruh frame, cek mata
+        presisi gratis, maupun ganti lensa &amp; cuci ultrasonik.
+      </p>
     </div>
   </section>
 

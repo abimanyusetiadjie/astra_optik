@@ -164,6 +164,7 @@ export type BookingPurpose =
 
 export interface BookingRequest {
   customerName: string;
+  branchName?: string;
   preferredDate: string;
   session: BookingSession;
   purpose: BookingPurpose;

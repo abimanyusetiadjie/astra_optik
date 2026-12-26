@@ -85,7 +85,10 @@ export default function FullCatalogExplorer({
     const qShape = params.get('shape');
     const qPrice = params.get('price');
     const qFit = params.get('fit');
-    if (qBrand && brands.includes(qBrand)) setBrandFilter(qBrand);
+    if (qBrand) {
+      const matchedBrand = brands.find((b) => b.toLowerCase() === qBrand.toLowerCase());
+      if (matchedBrand) setBrandFilter(matchedBrand);
+    }
     if (qShape && ['kotak', 'bulat', 'aviator', 'sunglasses'].includes(qShape)) {
       setShapeFilter(qShape as FrameShape);
     }
@@ -160,7 +163,7 @@ export default function FullCatalogExplorer({
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
         <div className="flex items-center gap-3">
           <p className="price-tabular text-[15px] font-medium text-primary">
-            {filtered.length} buah
+            {filtered.length} produk
           </p>
           {activeFilterCount > 0 && (
             <button
@@ -613,7 +616,7 @@ export default function FullCatalogExplorer({
                   onClick={() => setMobileSheet('none')}
                   className="h-[46px] flex-[2] cursor-pointer rounded-[6px] bg-ink-dark text-xs font-bold text-white"
                 >
-                  Tampilkan ({filtered.length} buah)
+                  Tampilkan ({filtered.length} produk)
                 </button>
               </div>
             )}

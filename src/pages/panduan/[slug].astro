@@ -45,13 +45,13 @@ const articleSchema: Record<string, unknown> = {
 >
   <article class="bg-canvas py-10 md:py-16">
     <div class="mx-auto max-w-3xl px-5 md:px-8">
-      <nav aria-label="Breadcrumb" class="text-xs text-secondary">
+      <nav aria-label="Breadcrumb" class="text-[11px] text-muted">
         <ol class="flex flex-wrap items-center gap-2">
-          <li><a href="/" class="hover:text-primary">Beranda</a></li>
-          <li aria-hidden="true" class="text-border-mid">/</li>
-          <li><a href="/panduan" class="hover:text-primary">Panduan Optik</a></li>
-          <li aria-hidden="true" class="text-border-mid">/</li>
-          <li aria-current="page" class="font-medium text-primary">{article.category}</li>
+          <li><a href="/" class="hover:text-primary">TOP</a></li>
+          <li aria-hidden="true">&gt;</li>
+          <li><a href="/panduan" class="hover:text-primary">Panduan &amp; Informasi</a></li>
+          <li aria-hidden="true">&gt;</li>
+          <li aria-current="page" class="font-bold text-primary">{article.category}</li>
         </ol>
       </nav>
 

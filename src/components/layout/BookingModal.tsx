@@ -6,8 +6,8 @@ import {
   type MouseEvent,
   type SyntheticEvent,
 } from 'react';
-import { Calendar, Clock, MessageCircle, X } from 'lucide-react';
-import { storeConfig } from '../../data/store';
+import { Calendar, Clock, MapPin, MessageCircle, X } from 'lucide-react';
+import { storeBranches, storeConfig } from '../../data/store';
 import { buildBookingUrl } from '../../lib/whatsapp';
 import type { BookingPurpose, BookingSession } from '../../types/optical';
 
@@ -26,6 +26,7 @@ const PURPOSE_CHOICES: readonly { value: BookingPurpose; shortLabel: string }[] 
 
 interface OpenBookingEventDetail {
   purpose?: BookingPurpose;
+  branchId?: string;
 }
 
 function getTodayLocalIso(): string {
@@ -61,6 +62,7 @@ export default function BookingModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [todayIso, setTodayIso] = useState<string>('');
   const [customerName, setCustomerName] = useState('');
+  const [branchId, setBranchId] = useState<string>(storeBranches[0]?.id ?? 'poris-indah');
   const [preferredDate, setPreferredDate] = useState<string>('');
   const [session, setSession] = useState<BookingSession>('Pagi 09:00-12:00');
   const [purpose, setPurpose] = useState<BookingPurpose>('Cek Mata & Cari Frame');
@@ -78,6 +80,7 @@ export default function BookingModal() {
     const handleOpenEvent = (event: Event) => {
       const customEvent = event as CustomEvent<OpenBookingEventDetail | undefined>;
       const requestedPurpose = customEvent.detail?.purpose;
+      const requestedBranchId = customEvent.detail?.branchId;
       const freshToday = getTodayLocalIso();
 
       lastFocusedRef.current =
@@ -87,6 +90,9 @@ export default function BookingModal() {
       setPreferredDate((current) => (current && current >= freshToday ? current : freshToday));
       if (isBookingPurpose(requestedPurpose)) {
         setPurpose(requestedPurpose);
+      }
+      if (requestedBranchId && storeBranches.some((b) => b.id === requestedBranchId)) {
+        setBranchId(requestedBranchId);
       }
       setErrorMessage(null);
       setIsOpen(true);
@@ -140,8 +146,10 @@ export default function BookingModal() {
     const effectiveDate = preferredDate && preferredDate >= todayIso ? preferredDate : todayIso;
     const formattedDate = formatIndonesianDate(effectiveDate);
 
+    const activeBranch = storeBranches.find((b) => b.id === branchId) ?? storeBranches[0];
     const waUrl = buildBookingUrl({
       customerName: trimmedName,
+      branchName: activeBranch ? `${activeBranch.shortLabel} (${activeBranch.cityArea})` : undefined,
       preferredDate: formattedDate,
       session,
       purpose,
@@ -198,9 +206,44 @@ export default function BookingModal() {
           </div>
         </div>
 
-        {/* Scrollable Compact Form Fields */}
-        <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4 sm:px-7 sm:py-5">
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        {/* Scrollable Compact Form Fields (Fits 100% Inside 360x800 & 375x812 with Sticky Submit Bar) */}
+        <div className="flex-1 space-y-3.5 overflow-y-auto px-5 py-3.5 sm:px-7 sm:py-5">
+          {/* 3-Column Single-Row Branch Selector (Poris Indah | Pondok Petir | PGC Cililitan) */}
+          <fieldset className="space-y-1.5">
+            <legend className="eyebrow-label inline-flex items-center gap-1 text-primary">
+              <MapPin className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
+              <span>Pilih Cabang Gerai</span>
+            </legend>
+            <div className="grid grid-cols-3 gap-2">
+              {storeBranches.map((branch) => {
+                const isSelected = branchId === branch.id;
+                return (
+                  <button
+                    key={branch.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setBranchId(branch.id)}
+                    className={`flex min-h-[44px] cursor-pointer flex-col items-center justify-center rounded-lg border px-1.5 py-1.5 text-center transition-colors ${
+                      isSelected
+                        ? 'border-primary bg-primary text-white'
+                        : 'border-border-subtle bg-pure text-primary hover:border-primary'
+                    }`}
+                  >
+                    <span className="text-[11.5px] font-semibold leading-tight">{branch.shortLabel}</span>
+                    <span
+                      className={`text-[10px] leading-tight ${
+                        isSelected ? 'text-white/80' : 'text-secondary'
+                      }`}
+                    >
+                      {branch.cityArea}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
               <label htmlFor={nameInputId} className="eyebrow-label block text-primary">
                 Nama Lengkap

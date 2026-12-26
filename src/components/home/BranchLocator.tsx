@@ -175,10 +175,16 @@ export default function BranchLocator({ showDirectoryGrid = false }: BranchLocat
           <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
             <button
               type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent('open-booking-modal'))}
+              onClick={() =>
+                window.dispatchEvent(
+                  new CustomEvent('open-booking-modal', {
+                    detail: { branchId: activeBranch.id },
+                  })
+                )
+              }
               className="ow-btn-pill flex-1 cursor-pointer"
             >
-              <span>Booking Cek Mata Gratis</span>
+              <span>Booking di {activeBranch.shortLabel}</span>
             </button>
 
             <a

@@ -74,6 +74,7 @@ export function buildTryOnListUrl(frames: FrameProduct[]): string {
  */
 export function buildBookingUrl({
   customerName,
+  branchName,
   preferredDate,
   session,
   purpose,
@@ -81,9 +82,11 @@ export function buildBookingUrl({
 }: BookingRequest): string {
   const cleanName = customerName.trim() || 'Pelanggan';
   const cleanDate = preferredDate.trim() || 'Menyesuaikan jadwal tersedia';
+  const cleanBranch = branchName?.trim();
   const lines = [
-    `Halo ${storeConfig.brandName}, saya ingin reservasi kunjungan di gerai ${storeConfig.cityArea}:`,
+    `Halo ${storeConfig.brandName}, saya ingin reservasi kunjungan${cleanBranch ? ` di cabang ${cleanBranch}` : ` di gerai ${storeConfig.cityArea}`}:`,
     `- Nama: ${cleanName}`,
+    ...(cleanBranch ? [`- Cabang Tujuan: ${cleanBranch}`] : []),
     `- Hari/Tanggal: ${cleanDate}`,
     `- Sesi Jam: ${session}`,
     `- Keperluan: ${purpose}`,

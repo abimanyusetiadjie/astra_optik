@@ -12,18 +12,23 @@ const pageDescription = `Mengenal standar pemeriksaan mata Refraksionis Optisien
   description={pageDescription}
   ogImage="/images/hero/store-experience.webp"
 >
-  <section class="border-b border-border-subtle bg-surface-editorial py-8 md:py-16">
-    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-      <div class="grid grid-cols-1 items-center gap-7 lg:grid-cols-12">
+  <section class="border-b border-border-subtle bg-pure pt-4 pb-8 md:pt-8 md:pb-12">
+    <div class="mx-auto max-w-[1140px] px-4 md:px-6">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[11px] text-muted">
+        <a href="/" class="hover:text-primary">TOP</a>
+        <span aria-hidden="true">&gt;</span>
+        <span class="font-bold text-primary">Tentang {storeConfig.brandName}</span>
+      </nav>
+
+      <div class="mt-5 grid grid-cols-1 items-center gap-7 lg:grid-cols-12">
         <div class="space-y-3 lg:col-span-6">
-          <p class="eyebrow-label text-accent-warm">TENTANG {storeConfig.brandName.toUpperCase()}</p>
-          <h1 class="editorial-serif text-[28px] text-primary sm:text-[42px]">
-            Penglihatan jernih dimulai dari konsultasi yang jujur.
+          <h1 class="text-[24px] font-bold leading-snug tracking-tight text-primary sm:text-[32px]">
+            Tentang {storeConfig.brandName}
           </h1>
-          <p class="text-[13.5px] leading-relaxed text-secondary sm:text-[15px]">
+          <p class="text-[13.5px] leading-relaxed text-secondary sm:text-[14.5px]">
             {storeConfig.brandName} menjembatani kualitas optik profesional dengan suasana gerai
-            yang santai dan harga terbuka — tanpa biaya tersembunyi dan selalu gratis pemeriksaan
-            mata presisi.
+            yang santai dan harga terbuka — lensa standar CRMC <strong class="font-bold text-ow-red">Rp 0</strong>,
+            tanpa biaya tersembunyi, dan selalu gratis pemeriksaan mata presisi.
           </p>
         </div>
 
@@ -42,10 +47,10 @@ const pageDescription = `Mengenal standar pemeriksaan mata Refraksionis Optisien
     </div>
   </section>
 
-  <!-- 4 Core Standards (Flat Hairline Grid — Zero Squeezed Nested Cards!) -->
+  <!-- 4 Core Standards -->
   <section class="bg-pure py-10 md:py-16">
-    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-      <h2 class="editorial-serif text-[26px] text-primary sm:text-[32px]">
+    <div class="mx-auto max-w-[1140px] px-4 md:px-6">
+      <h2 class="ow-section-title text-[24px] text-primary sm:text-[30px]">
         Standar Pelayanan {storeConfig.brandName}
       </h2>
 

@@ -77,8 +77,8 @@ const pageDescription = `${frame.shortDescription} Harga frame mulai ${formatRup
 >
   <ProductWorkspace client:load frame={frame} lenses={lensPackages} />
 
-  <div class="border-t border-border-subtle bg-surface py-14 md:py-20">
-    <div class="mx-auto max-w-7xl px-5 md:px-8">
+  <div class="border-t border-border-subtle bg-surface py-12 md:py-16">
+    <div class="mx-auto max-w-[1140px] px-4 md:px-6">
       <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
         <div class="lg:col-span-7">
           <FrameDimensionSvg
@@ -103,17 +103,17 @@ const pageDescription = `${frame.shortDescription} Harga frame mulai ${formatRup
   <!-- Koleksi Terkurasi Lainnya -->
   <section
     aria-labelledby="related-frames-heading"
-    class="border-t border-border-subtle bg-canvas py-16 pb-28 md:py-24 md:pb-24"
+    class="border-t border-border-subtle bg-canvas py-14 pb-28 md:py-20 md:pb-20"
   >
-    <div class="mx-auto max-w-7xl px-5 md:px-8">
+    <div class="mx-auto max-w-[1140px] px-4 md:px-6">
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div class="space-y-1.5">
-          <p class="eyebrow-label">MORE CURATED FRAMES</p>
+        <div class="space-y-1">
+          <p class="text-[11px] font-bold tracking-[0.1em] text-muted uppercase">Rekomendasi Serupa</p>
           <h2
             id="related-frames-heading"
-            class="ow-section-title text-2xl md:text-[30px]"
+            class="ow-section-title text-[24px] md:text-[30px]"
           >
-            Koleksi Terkurasi Lainnya
+            Koleksi Lainnya
           </h2>
         </div>
 
@@ -126,7 +126,7 @@ const pageDescription = `${frame.shortDescription} Harga frame mulai ${formatRup
         </a>
       </div>
 
-      <div class="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:mt-10 md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-10 md:overflow-visible md:px-0 md:pb-0">
+      <div class="no-scrollbar -mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:mt-10 md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-10 md:overflow-visible md:px-0 md:pb-0">
         {
           relatedFrames.map((item) => {
             const previewVariant = item.variants.find((v) => v.inStock) ?? item.variants[0];
@@ -136,7 +136,7 @@ const pageDescription = `${frame.shortDescription} Harga frame mulai ${formatRup
                 <a
                   href={`/koleksi/${item.slug}`}
                   aria-label={`Lihat detail ${item.brand} ${item.modelName}`}
-                  class="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-surface"
+                  class="relative block aspect-[4/3] overflow-hidden border border-border-subtle bg-surface"
                 >
                   <img
                     src={previewVariant.frontImage}

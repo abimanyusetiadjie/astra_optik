@@ -36,7 +36,7 @@ const STYLE_CARDS: readonly { title: string; subtitle: string; href: string }[] 
 
 const MATERIAL_CARDS: readonly { title: string; subtitle: string; href: string }[] = [
   { title: 'Acetate', subtitle: 'Kaya warna & kokoh', href: '/kacamata?brand=Moscot' },
-  { title: 'Beta-Titanium', subtitle: 'Anti karat & super tipis', href: '/kacamata?brand=Boss' },
+  { title: 'Beta-Titanium', subtitle: 'Anti karat & super tipis', href: '/kacamata?brand=BOSS' },
   { title: 'Ultem / TR90', subtitle: 'Lentur & ultra-ringan', href: '/kacamata?fit=lightweight' },
   { title: 'Kombinasi Metal', subtitle: 'Tampilan rapi profesional', href: '/kacamata?brand=Ray-Ban' },
 ];
@@ -257,7 +257,7 @@ export default function FrameSearchMatrix() {
         {/* Centered Sharp 0px Outline CTA */}
         <div className="mt-9 flex justify-center md:mt-11">
           <a href="/kacamata" className="ow-btn-rect">
-            Klik di sini untuk mencari produk
+            Cari Semua Produk
           </a>
         </div>
       </div>

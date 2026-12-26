@@ -209,15 +209,15 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
 
   return (
     <>
-      <section className="bg-canvas pt-4 pb-12 md:pt-12 md:pb-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-5 md:px-8">
-          <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start lg:gap-12">
+      <section className="bg-canvas pt-4 pb-12 md:pt-8 md:pb-16">
+        <div className="mx-auto max-w-[1140px] px-4 md:px-6">
+          <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start lg:gap-10">
             {/* ========== KOLOM KIRI: GALERI PRODUK (TOUCH-SWIPEABLE) + LIGHTBOX ZOOM (6 KOLOM) ========== */}
             <div className="space-y-3 lg:sticky lg:top-24 lg:col-span-6">
               <div
                 onTouchStart={(e) => handleGalleryTouchStart(e.touches[0]?.clientX)}
                 onTouchEnd={(e) => handleGalleryTouchEnd(e.changedTouches[0]?.clientX)}
-                className="group relative aspect-[4/3] overflow-hidden rounded-3xl bg-surface select-none"
+                className="group relative aspect-[4/3] overflow-hidden border border-border-subtle bg-surface select-none"
               >
                 <img
                   key={`${activeVariant.id}-${activeGalleryItem.id}`}
@@ -289,7 +289,7 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setSelectedView(item.id)}
-                      className={`group flex cursor-pointer flex-col overflow-hidden rounded-2xl border bg-pure transition-colors ${
+                      className={`group flex cursor-pointer flex-col overflow-hidden border bg-pure transition-colors ${
                         isActive
                           ? 'border-primary ring-1 ring-primary'
                           : 'border-border-subtle hover:border-primary/50'
@@ -324,21 +324,21 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
             {/* ========== KOLOM KANAN: STEP-BY-STEP CONFIGURATOR (6 KOLOM) ========== */}
             <div className="space-y-7 lg:col-span-6">
               {/* Breadcrumb */}
-              <nav aria-label="Breadcrumb" className="text-xs text-secondary">
+              <nav aria-label="Breadcrumb" className="text-[11px] text-muted">
                 <ol className="flex flex-wrap items-center gap-2">
                   <li>
                     <a href="/" className="transition-colors hover:text-primary">
-                      Beranda
+                      TOP
                     </a>
                   </li>
-                  <li aria-hidden="true" className="text-border-mid">/</li>
+                  <li aria-hidden="true">&gt;</li>
                   <li>
                     <a href={backHref} className="transition-colors hover:text-primary">
                       {backLabel}
                     </a>
                   </li>
-                  <li aria-hidden="true" className="text-border-mid">/</li>
-                  <li aria-current="page" className="font-semibold text-primary">
+                  <li aria-hidden="true">&gt;</li>
+                  <li aria-current="page" className="font-bold text-primary">
                     {frame.brand}
                   </li>
                 </ol>
@@ -374,19 +374,21 @@ export default function ProductWorkspace({ frame, lenses }: ProductWorkspaceProp
                 </div>
 
                 <div className="flex flex-wrap items-baseline justify-between gap-2 pt-1">
-                  <div className="flex items-baseline gap-2">
+                  <div className="flex flex-wrap items-baseline gap-2">
                     <span className="price-tabular text-2xl font-extrabold text-primary">
                       {formatRupiah(frame.basePrice)}
                     </span>
-                    <span className="text-xs text-secondary">Harga frame saja</span>
+                    <span className="text-xs font-semibold text-ow-red">
+                      Termasuk lensa standar CRMC Rp 0
+                    </span>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => window.dispatchEvent(new CustomEvent('open-style-finder'))}
-                    className="inline-flex min-h-[36px] cursor-pointer items-center text-xs font-medium text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+                    className="inline-flex min-h-[36px] cursor-pointer items-center text-xs font-semibold text-ow-blue hover:underline"
                   >
-                    Cek kecocokan bentuk wajah ›
+                    Cek kecocokan bentuk wajah &gt;
                   </button>
                 </div>
               </div>

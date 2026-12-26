@@ -16,36 +16,39 @@ const pageDescription = `Pilihan lensa kontak harian, bulanan, softlens warna na
   description={pageDescription}
   ogImage="/images/categories/cat-lens.webp"
 >
-  <!-- Compact Architectural Header so Softlens Products Appear Immediately on Mobile -->
-  <section class="border-b border-border-subtle bg-pure pt-5 pb-5 md:pt-10 md:pb-8">
-    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-      <div class="max-w-2xl space-y-1.5">
-        <p class="eyebrow-label">CONTACT LENSES &amp; CARE</p>
-        <h1 class="editorial-serif text-[26px] text-primary sm:text-[36px]">
-          Softlens &amp; Cairan Perawatan
-        </h1>
-        <p class="text-xs leading-relaxed text-secondary sm:text-[13.5px]">
-          Lensa kontak harian, bulanan silicone hydrogel, warna natural, dan cairan resmi — gratis
-          konversi resep &amp; pendampingan pemula di gerai.
-        </p>
-      </div>
+  <!-- Unified OWNDAYS Page Header -->
+  <section class="border-b border-border-subtle bg-pure pt-4 pb-6 md:pt-8 md:pb-8">
+    <div class="mx-auto max-w-[1140px] px-4 md:px-6">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[11px] text-muted">
+        <a href="/" class="hover:text-primary">TOP</a>
+        <span aria-hidden="true">&gt;</span>
+        <span class="font-bold text-primary">Softlens &amp; Cairan</span>
+      </nav>
+
+      <h1 class="mt-4 text-[22px] font-bold tracking-tight text-primary sm:text-[28px]">
+        Softlens &amp; Cairan Perawatan
+      </h1>
+      <p class="mt-2.5 max-w-2xl text-[12.5px] leading-relaxed text-secondary sm:text-[13.5px]">
+        Lensa kontak harian, bulanan silicone hydrogel, warna natural, dan cairan resmi — gratis
+        konversi resep &amp; pendampingan pemula di gerai.
+      </p>
     </div>
   </section>
 
   <!-- Interactive Softlens Catalog -->
   <section class="bg-pure py-6 pb-14 md:py-10 md:pb-16">
-    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+    <div class="mx-auto max-w-[1140px] px-4 md:px-6">
       <SoftlensCatalog client:visible products={contactLensProducts} />
     </div>
   </section>
 
   <!-- Comfort & New Wearer Guidance -->
-  <section class="border-t border-border-subtle bg-surface-editorial py-10 md:py-16">
-    <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+  <section class="border-t border-border-subtle bg-surface py-10 md:py-16">
+    <div class="mx-auto max-w-[1140px] px-4 md:px-6">
       <div class="grid grid-cols-1 items-center gap-7 lg:grid-cols-12">
         <div class="space-y-3 lg:col-span-7">
-          <p class="eyebrow-label text-accent-warm">PENDAMPINGAN PEMULA GRATIS</p>
-          <h2 class="editorial-serif text-[26px] text-primary md:text-[34px]">
+          <p class="text-[11px] font-bold tracking-[0.1em] text-ow-red uppercase">Pendampingan Pemula Gratis</p>
+          <h2 class="ow-section-title text-[24px] text-primary md:text-[32px]">
             Baru Pertama Kali Mencoba Softlens? Kami Bimbing di Gerai.
           </h2>
           <p class="text-[13.5px] leading-relaxed text-secondary sm:text-sm">
